@@ -34,8 +34,16 @@ function enviar(tabla, fila) {
     body: JSON.stringify(fila),
   }).then((r) => r.ok).catch(() => false);
 }
+// Tipo de dispositivo, en grueso y sin identificar a nadie: ancho de la ventana y si la pantalla es táctil (1/12/2026).
+// No se guarda el navegador ni el modelo. Va en cada evento, así se puede leer por partida.
+function dispositivo() {
+  try {
+    const w = Math.min(window.innerWidth, window.screen?.width || window.innerWidth), tactil = matchMedia("(pointer: coarse)").matches;
+    return { disp: w < 600 ? "telefono" : w < 1024 && tactil ? "tableta" : "computadora", tactil };
+  } catch (e) { return {}; }
+}
 export function evento(nombre, extra = {}) {
-  return enviar("auditor_eventos", { sesion: sesion(), nombre, extra, origen: ORIGEN, version: VERSION });
+  return enviar("auditor_eventos", { sesion: sesion(), nombre, extra: { ...extra, ...dispositivo() }, origen: ORIGEN, version: VERSION });
 }
 export function guardarResultado(R, S, tema) {
   return enviar("auditor_resultados", {
