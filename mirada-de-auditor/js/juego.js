@@ -194,7 +194,9 @@ function practica() {
     <h1 class="consigna" id="consigna"><span class="grande">${PRACTICA.pide}</span></h1>
     <div class="pr-obj"><p class="rotulo" aria-hidden="true">${PRACTICA.rotulo}</p>
       <div class="mini-scr" role="group" aria-label="${PRACTICA.rotulo}">${PRACTICA.partes.map((x) => `<div class="ms-${x.id}" data-p="${x.id}" role="button" tabindex="0" aria-pressed="false">${x.t}</div>`).join("")}</div></div>
+    <p class="ayuda" id="pr-pista" role="status"></p>
     <div class="pr-fin" hidden><p class="ayuda">${PRACTICA.hecho}</p><div><button class="btn p grande" id="empezar-juego">${PRACTICA.boton}${ic("flecha")}</button></div></div>
+    <div id="pr-saltar" hidden><button class="btn s" id="saltar-practica">${PRACTICA.saltar || "Saltar la práctica"}</button></div>
   </section>`;
   const mini = main.querySelector(".mini-scr"), fin = main.querySelector(".pr-fin");
   const tocar = (el) => {
@@ -203,7 +205,14 @@ function practica() {
     mini.querySelectorAll(".pin").forEach((x) => x.remove());
     mini.querySelectorAll('[aria-pressed="true"]').forEach((x, i) => x.insertAdjacentHTML("beforeend", `<span class="pin" aria-hidden="true">${i + 1}</span>`));
     avisar(on ? "Marcada." : "Marca quitada.", false);
-    if (on) fin.hidden = false;
+    // «Empezar» aparece recién con todo lo que falla marcado y nada de más: así se aprende que una pantalla puede tener varias fallas.
+    const marcadas = [...mini.querySelectorAll('[aria-pressed="true"]')].map((x) => PRACTICA.partes.find((q) => q.id === x.dataset.p));
+    const bien = marcadas.filter((q) => q.falla).length, mal = marcadas.length - bien, total = PRACTICA.partes.filter((q) => q.falla).length;
+    // Si el navegador guardó el contenido anterior (sin fallas señaladas), la práctica se comporta como antes: una marca alcanza.
+    const completo = total ? bien === total && mal === 0 : marcadas.length > 0;
+    fin.hidden = !completo;
+    main.querySelector("#pr-pista").textContent = completo || !total ? "" : mal ? PRACTICA.sobra : bien ? PRACTICA.falta : "";
+    if (completo) main.querySelector("#pr-saltar").hidden = true;
   };
   mini.addEventListener("click", (e) => { const el = e.target.closest("[data-p]"); if (el) tocar(el); });
   mini.addEventListener("keydown", (e) => {
@@ -212,6 +221,9 @@ function practica() {
     e.preventDefault(); tocar(el);
   });
   main.querySelector("#empezar-juego").addEventListener("click", siguiente);
+  // Salida por si alguien no encuentra la segunda falla: a los 20 segundos aparece «Saltar la práctica». Nadie queda trabado antes del juego.
+  main.querySelector("#saltar-practica").addEventListener("click", () => { evento("paso", { id: "practica-saltada" }); siguiente(); });
+  setTimeout(() => { const x = main.querySelector("#pr-saltar"); if (x && fin.hidden) x.hidden = false; }, 20000);
   arriba(); enfocar(main.querySelector("#consigna"));
 }
 // En la recomendación se ve el aviso del que se habla: nadie tiene que acordarse de la pantalla (prueba del 20/11/2026).

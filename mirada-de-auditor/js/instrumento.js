@@ -8,7 +8,7 @@
 
 // Versión PÚBLICA. La 1.0 es la que salió al público el 19/11/2026.
 // En el proceso interno de diseño esa misma versión se llamó 3.6 (ver README, «Versiones»).
-export const VERSION = "1.2";
+export const VERSION = "1.2.1";
 
 export const NOMBRE = "Mirada de auditor";
 
@@ -47,7 +47,7 @@ export const PANTALLAS = [
     // Quien llega desde un anuncio no vio el mensaje de Sofía: el encargo va en la primera consigna.
     contextoAnuncio: "Patitas lanzó la alerta de mascota perdida y solo 2 de cada 10 personas la publican. Una usuaria perdió a su gata y quiere publicarla.",
     consigna: "¿Qué la frena en esta pantalla?",
-    ayuda: "Toca solo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
     regiones: [
       { id: "foto-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de mascota perdida»" },
       { id: "foto-pasos", etiqueta: "Indicador: paso 1 de 3, Foto y contacto" },
@@ -97,7 +97,7 @@ export const PANTALLAS = [
     nombre: "Alerta de mascota perdida - Zona",
     contexto: "Ahora la usuaria tiene que marcar la zona.",
     consigna: "¿Qué la frena en esta pantalla?",
-    ayuda: "Toca solo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
     regiones: [
       { id: "zona-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de mascota perdida»" },
       { id: "zona-pasos", etiqueta: "Indicador: paso 2 de 3, Zona" },
@@ -135,11 +135,13 @@ export const PANTALLAS = [
         porque: "La usuaria toca el botón grande creyendo que avanza y llega a una pantalla de precios. Varias personas entienden que publicar la alerta se paga, y abandonan.",
         severidad: "media",
         pregunta: "¿Por qué los dos controles de abajo son un problema?",
+        // 1.2.1 (2/12/2026): de las 4 primeras personas que marcaron esta falla, 3 eligieron mal el porqué. Las opciones nombran
+        // ahora los controles como se ven en la pantalla, sin «peso visual», y todas se pueden comprobar mirándola (Anita).
         opciones: [
-          { t: "Seguir con la alerta pesa menos a la vista que ver los planes", ok: true },
-          { t: "Seguir con la alerta queda más lejos del pulgar que ver los planes", nota: "Los dos están abajo, a mano. El problema es cuál pesa más a la vista." },
-          { t: "Seguir con la alerta y ver los planes quedan pegados y se tocan por error", nota: "Cada uno tiene su propia área para tocar, de 44 px de alto. El problema es cuál pesa más a la vista." },
-          { t: "Seguir con la alerta y ver los planes dicen lo mismo con otras palabras", nota: "Dicen cosas distintas: uno publica la alerta y el otro vende. El problema es cuál pesa más." },
+          { t: "«Ver planes de difusión» se ve más que «Siguiente», que es lo que ella necesita", ok: true },
+          { t: "«Siguiente» queda más lejos del pulgar que «Ver planes de difusión»", nota: "Los dos están abajo, a mano. El problema es cuál se ve más." },
+          { t: "«Ver planes de difusión» y «Siguiente» quedan pegados y se tocan por error", nota: "Cada uno tiene su propia área para tocar, de 44 px de alto. El problema es cuál se ve más." },
+          { t: "«Siguiente» y «Ver planes de difusión» tienen el mismo color y se confunden", nota: "Uno es un botón verde y el otro, un texto gris. El problema es que el más visible es el que vende." },
         ],
       },
     ],
@@ -150,7 +152,7 @@ export const PANTALLAS = [
     nombre: "Alerta de mascota perdida - Revisar",
     contexto: "Último paso antes de publicar.",
     consigna: "¿Algo la frena?",
-    ayuda: "Toca solo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
     regiones: [
       { id: "rev-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de mascota perdida»" },
       { id: "rev-pasos", etiqueta: "Indicador: paso 3 de 3, Revisar" },
@@ -172,7 +174,7 @@ export const PANTALLAS = [
     nombre: "Alerta de Luna - Posible coincidencia",
     contexto: "Dos horas después, Patitas le avisa esto.",
     consigna: "¿Qué la puede llevar a un error?",
-    ayuda: "Toca solo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
     regiones: [
       { id: "ia-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de Luna»" },
       { id: "ia-titular", problema: "certeza", etiqueta: "Titular grande: «¡Encontramos a Luna!»" },
@@ -396,16 +398,22 @@ export const AVISO_ORIENTACION =
 export const PRACTICA = {
   // Habla el juego, no Sofía (Anita, 22/11/2026): va en su propia pantalla, después del chat.
   sobre: "Antes de ver el encargo de Sofía, una práctica",
-  pide: "Toca lo que falla en esta pantalla.",
+  pide: "Toca todo lo que falla en esta pantalla.",
   rotulo: "Pantalla de práctica",
   // Sin botón en la pantalla de práctica: «Entrar» se confundía con el botón para empezar.
+  // 1.2.1: dos fallas, las dos evidentes, para enseñar haciendo que se puede marcar más de una cosa (Anita, 2/12/2026).
+  // La consigna no dice cuántas son. El botón dice «Lorem ipsum», el texto de relleno que nadie cambió: se reconoce al instante (Anita).
   partes: [
     { id: "titulo", t: "Iniciar sesión" },
     { id: "campo", t: "Correo" },
-    { id: "error", t: "Error 0x88F3" },
+    { id: "error", t: "Error 0x88F3", falla: true },
+    { id: "boton", t: "Lorem ipsum", falla: true },
   ],
-  hecho: "Falla marcada. En el juego, marca solo lo que falla: alguna pantalla puede estar bien.",
+  falta: "Marcada. Hay algo más que falla.",
+  sobra: "Marcaste algo que funciona. Tócalo otra vez para quitar la marca.",
+  hecho: "Marcaste todo lo que falla. En el juego, una pantalla puede tener varias fallas o ninguna.",
   boton: "Empezar",
+  saltar: "Saltar la práctica",
 };
 // Quien marcó un problema por un motivo que no está entre las opciones lo dice con sus palabras. No suma ni resta.
 export const OTRA_RAZON = "Lo marqué por otra razón";

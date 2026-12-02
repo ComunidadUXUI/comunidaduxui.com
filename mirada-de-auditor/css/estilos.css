@@ -522,3 +522,6 @@ details ul{color:var(--humo);padding-left:1.1rem;display:flex;flex-direction:col
 
 /* Llegada desde el classroom: solo el botón para volver */
 .cta.vuelta{background:none;padding:0}
+
+/* 1.2.1: pista de la práctica */
+#pr-pista:empty{display:none}
