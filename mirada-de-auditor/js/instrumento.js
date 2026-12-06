@@ -8,7 +8,7 @@
 
 // Versión PÚBLICA. La 1.0 es la que salió al público el 19/11/2026.
 // En el proceso interno de diseño esa misma versión se llamó 3.6 (ver README, «Versiones»).
-export const VERSION = "1.2.2";
+export const VERSION = "1.2.3";
 
 export const NOMBRE = "Mirada de auditor";
 
@@ -257,9 +257,10 @@ export const DECIR = [
     contexto: "Ahora le cuentas lo que encontraste a Sofía, líder de producto. Tiene solo 2 minutos para escucharte.",
     consigna: "¿Con qué frase abres tu resumen?",
     opciones: [
-      { t: "62 de cada 100 personas se van en el primer paso: la foto no sube y nadie dice por qué.", ok: true },
+      // 1.2.3 (6/12/2026): «ahí» ubica el problema en el paso sin afirmar que es la causa del abandono (revisión externa + dos lecturas de redacción).
+      { t: "62 de cada 100 personas no pasan del primer paso: ahí la foto no sube, sin explicación de por qué.", ok: true },
       { t: "80 de cada 100 personas no publican la alerta: el recorrido tiene demasiados pasos.", nota: "Sofía ya sabe que 80 no publican. Y los números dicen otra cosa: 62 se van en el primer paso, y el recorrido tiene tres." },
-      { t: "4 pantallas revisadas de punta a punta: cada problema quedó anotado con su severidad.", nota: "Cuenta el trabajo hecho. Quien decide necesita primero qué pasa y cuánto le cuesta." },
+      { t: "4 pantallas revisadas de principio a fin: cada problema quedó anotado con su severidad.", nota: "Cuenta el trabajo hecho. Quien decide necesita primero qué pasa y cuánto le cuesta." },
     ],
     porque: "Abre con el número que le importa a quien decide, dónde pasa y por qué. Lo demás es respaldo.",
   },

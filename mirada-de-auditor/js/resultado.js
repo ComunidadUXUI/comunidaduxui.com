@@ -80,7 +80,7 @@ function bloqueCalculo(propio, alRepetirTexto) {
           <li>Ver: un punto por cada problema marcado en Foto y en Zona, y uno por dejar sin marcas la pantalla Revisar, que estaba bien. Se pasa con 3 de 4.</li>
           <li>Nombrar: el porqué correcto en cada problema que marcaste en esas pantallas.</li>
           <li>Priorizar: tres decisiones del orden. Se pasa con 2.</li>
-          <li>Revisar la IA: un punto por cada problema marcado en el aviso de la IA y uno por cada porqué correcto. Se pasa con 3 de 6.</li>
+          <li>Revisar la IA: un punto por cada problema marcado en el aviso de la IA y uno por cada porqué correcto. Se pasa con 3 de 6 y al menos un porqué correcto.</li>
           <li>Defender: las dos frases para Sofía.</li>
           <li>Tu siguiente paso es el primero que no pasaste. Marcar algo que funciona solo cuenta en la pantalla que estaba bien.</li>
         </ul>

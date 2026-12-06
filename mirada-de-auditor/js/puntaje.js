@@ -90,7 +90,9 @@ export function puntuar(r) {
       nivel = "ordenas";
       // 1.2.2: la IA va antes de defender, como en el juego y en la formación, y tiene su estación en el dibujo del camino.
       // IA: 3 problemas vistos + 3 porqués = 6; se pasa con 3 (antes 2 de 4).
-      if (ia < 3) salto = "ia";
+      // 1.2.3 (6/12/2026): además hace falta al menos un porqué correcto. Con solo marcar los tres avisos se pasaba
+      // «Revisar la IA» aunque los tres porqués estuvieran mal (revisión externa del 6/12).
+      if (ia < 3 || iaNombres < 1) salto = "ia";
       else if (decir < 2) salto = "decir";
       else nivel = "defiendes";
     }
@@ -137,7 +139,7 @@ export function puntuar(r) {
     : salto === "ver" && limpiaTocada && ver + 1 >= 3 ? TITULAR_LIMPIA
     : TITULARES[`${nivel}/${salto}`];
   return {
-    puntos, maximos: MAXIMOS, nivel, salto, titular, logros,
+    puntos, maximos: MAXIMOS, nivel, salto, titular, logros, iaPorques: iaNombres,
     ruta, empiezaEn, detalle, orden: ord, hallados, sembrados,
     falsas,
   };
