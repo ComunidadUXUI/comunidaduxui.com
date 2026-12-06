@@ -1,7 +1,8 @@
 // Mirada de auditor · puntuación (funciones puras, sin DOM).
-import { PANTALLAS, ORDENAR, DECIR, MAXIMOS, TITULARES, TITULAR_CERO, TITULAR_DE_MAS, MARCAS_DE_MAS, RUTA, RUTA_JUNTA } from "./instrumento.js";
+import { PANTALLAS, ORDENAR, DECIR, MAXIMOS, TITULARES, TITULAR_CERO, TITULAR_LIMPIA, RUTA, RUTA_JUNTA } from "./instrumento.js";
 
-const PENA_FALSA = 0.5; // por cada marca sobre algo que funciona
+// 1.2.2 (6/12/2026): marcar algo que funciona no resta en las pantallas con fallas. Solo cuenta en la pantalla limpia,
+// donde tocar algo hace perder el punto de esa pantalla. Las marcas de más se siguen contando (falsas) para medir.
 
 // respuestas = {
 //   marcas:   { [pantallaId]: [regionId, ...] }   // [] = "esta pantalla está bien"
@@ -67,8 +68,7 @@ export function puntuar(r) {
       iaNombres += nombres;
     }
   }
-  ver = Math.max(0, ver - PENA_FALSA * falsasVer);
-  ia = Math.max(0, ia - PENA_FALSA * falsasIa) + iaNombres;
+  ia += iaNombres; // fallas vistas en el aviso de la IA + porqués correctos
 
   const ord = revisarOrden(r.orden);
   const ordenar = Object.values(ord).filter(Boolean).length;
@@ -80,15 +80,18 @@ export function puntuar(r) {
   // Compuertas en el orden del camino: cada nivel exige el anterior.
   let nivel = "ves", salto = "certificar";
   if (ver < 3) salto = "ver";
-  // Nombrar se mide sobre lo que vio: pasa con todos sus criterios bien, o con 3 de 4 si vio los cuatro.
+  // Ver: 3 fallas en las tres primeras pantallas + la pantalla limpia = 4; pasa con 3.
+  // Nombrar se mide sobre lo que vio: pasa con todos sus criterios bien (con 3 vistos, ceil(0,75 × 3) = 3).
   else if (baseNombrar === 0 || nombrar < Math.ceil(0.75 * baseNombrar)) salto = "nombrar";
   else {
     nivel = "nombras";
     if (ordenar < 2) salto = "ordenar";
     else {
       nivel = "ordenas";
-      if (decir < 2) salto = "decir";
-      else if (ia < 2) salto = "ia";
+      // 1.2.2: la IA va antes de defender, como en el juego y en la formación, y tiene su estación en el dibujo del camino.
+      // IA: 3 problemas vistos + 3 porqués = 6; se pasa con 3 (antes 2 de 4).
+      if (ia < 3) salto = "ia";
+      else if (decir < 2) salto = "decir";
       else nivel = "defiendes";
     }
   }
@@ -119,7 +122,8 @@ export function puntuar(r) {
 
   const falsas = falsasVer + falsasIa;
   // Logros por habilidad, sin compuertas: lo que la persona demostró en este caso, aunque le falte un paso anterior.
-  // El dibujo del camino tilda estos logros y marca el salto; ya no dice «estás aquí» (Anita, 19/11/2026:
+  // Desde la 1.2.2 el dibujo del camino ya no usa estos logros: tilda en orden, hasta el salto (ver resultado.js). Se guardan para medir.
+  // Antes: el dibujo tildaba estos logros y marcaba el salto, sin «estás aquí» (Anita, 19/11/2026:
   // con 5 de 6, «estás en Ves» frenaba justo a quien más sabe).
   const logros = {
     ves: ver >= 3,
@@ -127,8 +131,10 @@ export function puntuar(r) {
     ordenas: ordenar >= 2,
     defiendes: decir >= 2,
   };
+  // Si lo único que le faltó para «Ves» fue dejar sin marcas la pantalla que estaba bien, el titular lo dice.
+  const limpiaTocada = PANTALLAS.some((p) => p.problemas.length === 0 && !detalle[p.id].limpiaBien);
   const titular = hallados === 0 ? TITULAR_CERO
-    : salto === "ver" && falsas >= MARCAS_DE_MAS ? TITULAR_DE_MAS(hallados, falsas)
+    : salto === "ver" && limpiaTocada && ver + 1 >= 3 ? TITULAR_LIMPIA
     : TITULARES[`${nivel}/${salto}`];
   return {
     puntos, maximos: MAXIMOS, nivel, salto, titular, logros,

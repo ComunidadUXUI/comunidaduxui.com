@@ -8,7 +8,7 @@
 
 // Versión PÚBLICA. La 1.0 es la que salió al público el 19/11/2026.
 // En el proceso interno de diseño esa misma versión se llamó 3.6 (ver README, «Versiones»).
-export const VERSION = "1.2.1";
+export const VERSION = "1.2.2";
 
 export const NOMBRE = "Mirada de auditor";
 
@@ -47,14 +47,14 @@ export const PANTALLAS = [
     // Quien llega desde un anuncio no vio el mensaje de Sofía: el encargo va en la primera consigna.
     contextoAnuncio: "Patitas lanzó la alerta de mascota perdida y solo 2 de cada 10 personas la publican. Una usuaria perdió a su gata y quiere publicarla.",
     consigna: "¿Qué la frena en esta pantalla?",
-    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Marca todo lo que falla. Si no falla nada, elige «Esta pantalla está bien».",
     regiones: [
       { id: "foto-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de mascota perdida»" },
       { id: "foto-pasos", etiqueta: "Indicador: paso 1 de 3, Foto y contacto" },
       { id: "foto-mascota", etiqueta: "Tarjeta de Luna, todavía sin foto: gata negra y blanca, 3 años, vista hoy a las 18:40" },
       { id: "foto-archivo", problema: "error-codigo", etiqueta: "Foto de Luna: archivo IMG_2291.HEIC con borde rojo, mensaje «Error: upload_failed (415)» y enlace «Reintentar»" },
       { id: "foto-telefono", etiqueta: "Teléfono de contacto: 600 000 000. Ayuda: «Solo lo ve quien toque Vi a esta mascota»" },
-      { id: "foto-boton", problema: "boton-apagado", etiqueta: "Botón «Siguiente», apagado en gris. La pantalla no muestra ningún otro mensaje" },
+      { id: "foto-boton", etiqueta: "Botón «Siguiente», apagado en gris mientras la foto no sube" },
     ],
     problemas: [
       {
@@ -73,22 +73,6 @@ export const PANTALLAS = [
           { t: "El aviso no separa el nombre del archivo ni lo distingue del error", nota: "Van en dos líneas y con dos colores. El problema está en lo que dice el error." },
         ],
       },
-      {
-        id: "boton-apagado",
-        titulo: "Nada dice por qué el botón no responde",
-        que: "«Siguiente» aparece en gris y no responde. La pantalla no indica qué falta para activarlo.",
-        donde: "Alerta de mascota perdida - Foto y contacto, botón «Siguiente».",
-        criterio: "El sistema informa su estado y qué necesita para avanzar (heurística 1 de Nielsen).",
-        porque: "La alerta no avanza sin foto, pero la usuaria no lo sabe. Cree que la app se rompió y sale a buscar a Luna sin publicar.",
-        severidad: "alta",
-        pregunta: "¿Por qué el botón «Siguiente» es un problema?",
-        opciones: [
-          { t: "Nada en la pantalla dice qué falta para que el botón se active", ok: true },
-          { t: "El gris del botón no alcanza el contraste mínimo de lectura", nota: "A un control apagado no se le exige contraste: la norma lo exceptúa. Lo que falta es decir por qué está apagado." },
-          { t: "El botón queda lejos del campo que la usuaria acaba de tocar", nota: "Abajo es donde se espera el botón para avanzar. El problema es que nadie explica por qué no responde." },
-          { t: "El texto del botón no anticipa cuál es el paso que sigue", nota: "El indicador de arriba ya dice que es el paso 1 de 3. El problema es otro." },
-        ],
-      },
     ],
   },
   {
@@ -97,7 +81,7 @@ export const PANTALLAS = [
     nombre: "Alerta de mascota perdida - Zona",
     contexto: "Ahora la usuaria tiene que marcar la zona.",
     consigna: "¿Qué la frena en esta pantalla?",
-    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Marca todo lo que falla. Si no falla nada, elige «Esta pantalla está bien».",
     regiones: [
       { id: "zona-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de mascota perdida»" },
       { id: "zona-pasos", etiqueta: "Indicador: paso 2 de 3, Zona" },
@@ -152,7 +136,7 @@ export const PANTALLAS = [
     nombre: "Alerta de mascota perdida - Revisar",
     contexto: "Último paso antes de publicar.",
     consigna: "¿Algo la frena?",
-    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Marca todo lo que falla. Si no falla nada, elige «Esta pantalla está bien».",
     regiones: [
       { id: "rev-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de mascota perdida»" },
       { id: "rev-pasos", etiqueta: "Indicador: paso 3 de 3, Revisar" },
@@ -174,7 +158,7 @@ export const PANTALLAS = [
     nombre: "Alerta de Luna - Posible coincidencia",
     contexto: "Dos horas después, Patitas le avisa esto.",
     consigna: "¿Qué la puede llevar a un error?",
-    ayuda: "Toca todo lo que falla. Marcar algo que funciona resta.",
+    ayuda: "Marca todo lo que falla. Si no falla nada, elige «Esta pantalla está bien».",
     regiones: [
       { id: "ia-barra", etiqueta: "Barra superior: flecha para volver y título «Alerta de Luna»" },
       { id: "ia-titular", problema: "certeza", etiqueta: "Titular grande: «¡Encontramos a Luna!»" },
@@ -182,6 +166,8 @@ export const PANTALLAS = [
       { id: "ia-foto", etiqueta: "Foto de una gata negra y blanca comiendo de la mano de alguien. Pie: foto de Marcos R., hace 20 minutos, a 1,4 km" },
       { id: "ia-cerrar", problema: "cierre", etiqueta: "Botón grande verde, el más visible: «Cerrar mi alerta»" },
       { id: "ia-enlaces", problema: "cierre", etiqueta: "Un enlace de texto chico: «Escribirle a Marcos»" },
+      // 1.2.2: va al final de la lista para que los enlaces ya compartidos (que guardan la posición de cada marca) sigan abriendo igual.
+      { id: "ia-auto", problema: "auto-cierre", etiqueta: "Aviso con un reloj, arriba del botón: «Tu alerta se cerrará sola en 10 minutos»" },
     ],
     problemas: [
       {
@@ -214,6 +200,24 @@ export const PANTALLAS = [
           { t: "Cerrar la alerta tapa la flecha, y la pantalla no deja volver atrás", nota: "La flecha para volver está arriba, a la vista. El riesgo es cuál es la acción principal." },
           { t: "Cerrar la alerta queda pegado al enlace, y se toca por error", nota: "Hay espacio entre el botón y el enlace. El riesgo es que cerrar sea la acción principal." },
           { t: "Cerrar la alerta usa otro verde, y no parece un botón principal", nota: "Es el mismo verde de toda la app, y por eso mismo invita a tocarlo antes de comprobar." },
+        ],
+      },
+      {
+        // 1.2.2 (6/12/2026): reemplaza al botón apagado de Foto, que nadie marcó en 12 partidas. El total sigue en 6 (Anita):
+        // quien ya compartió un «de 6» no ve cambiar el número. Es algo que se ve y se toca, no algo que falta.
+        id: "auto-cierre",
+        titulo: "La alerta se cierra sola, sin que ella lo decida",
+        que: "Arriba del botón dice «Tu alerta se cerrará sola en 10 minutos». Si la usuaria no hace nada, Patitas da por encontrada a Luna.",
+        donde: "Alerta de Luna - Posible coincidencia, aviso arriba del botón.",
+        criterio: "Lo que la IA supone lo confirma una persona: una acción que cuesta deshacer no se ejecuta sola.",
+        porque: "La usuaria puede estar en la calle, buscando, sin mirar el teléfono. En 10 minutos se queda sin alerta por una coincidencia del 62 %.",
+        severidad: "alta",
+        pregunta: "¿Por qué el aviso «Tu alerta se cerrará sola en 10 minutos» es un problema?",
+        opciones: [
+          { t: "El aviso cierra la alerta sin que la usuaria confirme que es su gata", ok: true },
+          { t: "El aviso no muestra los segundos, y la usuaria no sabe cuánto falta", nota: "Dice cuánto falta: 10 minutos. El riesgo es que la alerta se cierre sin que ella lo decida." },
+          { t: "El aviso usa un color distinto, y la usuaria lo confunde con un error", nota: "Se lee como un aviso. El riesgo está en lo que hace: cerrar la alerta sin que ella lo decida." },
+          { t: "El aviso queda lejos del botón, y la usuaria no lo relaciona con cerrar", nota: "Está justo arriba del botón. El riesgo es que la alerta se cierre sola." },
         ],
       },
     ],
@@ -286,8 +290,9 @@ export const PERFIL = [
 export const PRECIOS = { premiumMes: 39, vipAnio: 468, vipDespues: 648, actualizado: "2026-11-18" };
 
 // Máximos por acto (ver puntaje.js).
-export const MAXIMOS = { ver: 5, nombrar: 4, ordenar: 3, ia: 4, decir: 2 };
-export const MARCAS_MAX = 3;
+export const MAXIMOS = { ver: 4, nombrar: 3, ordenar: 3, ia: 6, decir: 2 };
+// 4 marcas: la pantalla de la IA tiene tres fallas y dos de ellas se pueden marcar en dos partes.
+export const MARCAS_MAX = 4;
 
 export const ACTOS = [
   { id: "ver", nombre: "Ver", mide: "Pasos 1 y 2", ic: "mira" },
@@ -297,14 +302,26 @@ export const ACTOS = [
   { id: "decir", nombre: "Defender", mide: "Paso 6", ic: "voz" },
 ];
 
+// 1.2.2 (6/12/2026): las estaciones van en infinitivo. En segunda persona («Nombras · Sabes decir por qué») se leían como algo
+// que la persona ya hace, justo en la estación que le falta (Anita, y tres lecturas en frío para Latinoamérica y España).
+// Los titulares siguen en segunda persona: ahí sí describen lo que hizo.
 export const NIVELES = [
-  { id: "ves", nombre: "Ves", corto: "Notas que algo falla", ic: "mira" },
-  { id: "nombras", nombre: "Nombras", corto: "Sabes decir por qué", ic: "etiqueta" },
-  { id: "ordenas", nombre: "Priorizas", corto: "Sabes qué va primero", ic: "lista" },
-  { id: "defiendes", nombre: "Defiendes", corto: "Lo presentas a quien decide", ic: "voz" },
+  { id: "ves", nombre: "Ver", corto: "Encontrar lo que falla", ic: "mira" },
+  { id: "nombras", nombre: "Nombrar", corto: "Explicar por qué falla", ic: "etiqueta" },
+  { id: "ordenas", nombre: "Priorizar", corto: "Decidir qué va primero", ic: "lista" },
+  { id: "defiendes", nombre: "Defender", corto: "Presentarlo a quien decide", ic: "voz" },
+];
+// El dibujo del camino suma «Revisar la IA» como estación propia, en el orden del juego y de la formación (entre priorizar y defender).
+// Sin ella, quien fallaba solo en la IA veía todo tildado con 3 de 6 (Anita, 6/12/2026). No es un nivel nuevo: `nivel` sigue con cuatro valores.
+export const CAMINO = [
+  ...NIVELES.slice(0, 3),
+  { id: "ia", nombre: "Revisar la IA", corto: "Detectar dónde se equivoca", ic: "chispa" },
+  NIVELES[3],
 ];
 // El destino del camino: lo que vende la Formación en auditoría UX/UI.
-export const DESTINO = { nombre: "Cobras", corto: "Por evaluar productos", ic: "meta" };
+export const DESTINO = { nombre: "Cobrar", corto: "Por evaluar productos", ic: "meta" };
+// La etiqueta de la primera estación que falta. «Tu salto» se leía a la vez como «adónde voy» y, por el aro, como «estoy aquí».
+export const ETIQUETA_SALTO = "Siguiente paso";
 
 // Lo que trae el desglose que se envía por correo (se nombra antes de pedir el correo).
 // Al jugar no se muestra qué estaba bien: eso es lo que llega.
@@ -315,7 +332,7 @@ export const DESGLOSE = {
   titulo: (faltan) => faltan === 0 ? "Encontraste los 6. Te enviamos si acertaste el porqué y el orden."
     : faltan === 1 ? "Te faltó 1. Te enviamos cuál era y por qué."
     : `Te faltaron ${faltan}. Te enviamos cuáles eran y por qué.`,
-  trae: ["Las respuestas correctas, una por una", "Tus 5 habilidades, medidas"],
+  trae: ["Las respuestas correctas, una por una", "Tus 5 habilidades, con su nivel"],
   plantilla: "Y una plantilla de Notion para medir la severidad en tu próxima auditoría",
   plantillaTitulo: "Tu plantilla para tu próxima auditoría",
   plantillaBoton: "Abrir la plantilla",
@@ -351,9 +368,10 @@ export const TITULARES = {
 
 // Si no encontró ninguno, «viste una parte» sería falso.
 export const TITULAR_CERO = "En este caso no encontraste los problemas. Tu salto profesional está en aprender a verlos.";
-// Quien marca de más ve un número alto: el titular dice también lo que marcó sin que fuera una falla.
-export const MARCAS_DE_MAS = 3;
-export const TITULAR_DE_MAS = (hallados, falsas) => `Encontraste ${hallados} y también marcaste ${falsas} cosas que funcionaban. Tu salto profesional está en distinguir qué es una falla.`;
+// 1.2.2 (6/12/2026): marcar algo que funciona ya no resta en las pantallas con fallas (Anita): dejaba a casi todos en el primer paso.
+// Solo cuenta en la pantalla que estaba bien. Si eso es lo único que separa a la persona de «Ves», el titular se lo dice.
+// «Problemas», no «fallas»: es la palabra del marcador, y en España «fallas» como sustantivo suena ajeno.
+export const TITULAR_LIMPIA = "Marcaste problemas en una pantalla que estaba bien. Tu salto profesional está en distinguir qué es un problema.";
 
 // Ruta por el camino: cada bloque dice lo que la persona puede hacer al terminarlo.
 // "alto" = ya lo hace en este caso. Las filas "alto" seguidas se juntan en una sola.

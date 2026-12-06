@@ -81,6 +81,7 @@ export const PANTALLA_HTML = {
         <div class="pt-chip" data-r="ia-porcentaje"><b>Coincidencia: 62 %</b><small>Comparado con IA</small></div>
       </div>
       <div class="pt-foto" data-r="ia-foto"><div class="pt-fim"><img src="assets/luna-marcos.jpg" alt=""></div><small>Foto de Marcos R. · hace 20 min · a 1,4 km</small></div>
+      <div class="pt-auto" data-r="ia-auto" data-lente="auto-cierre"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Tu alerta se cerrará sola en <b>10 minutos</b></span></div>
     </div>
     <div class="pt-foot" data-lente="cierre">
       <div class="pt-btn" data-r="ia-cerrar">Cerrar mi alerta</div>

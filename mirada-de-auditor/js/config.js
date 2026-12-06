@@ -14,4 +14,7 @@ export const CONFIG = {
   skool: "https://www.skool.com/comunidaduxui/about",
   classroom: "https://www.skool.com/comunidaduxui/classroom",
   legales: "https://legales.comunidaduxui.com/",
+  // Hotjar (grabaciones y mapas de calor). 0 = apagado. Encendido el 6/12/2026 con el sí de Anita;
+  // ese mismo día se sumó a la página de privacidad y de cookies (legales-netlify). No carga en Europa ni en local: ver datos.js.
+  hotjarId: 2609082,
 };

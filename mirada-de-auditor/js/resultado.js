@@ -1,7 +1,7 @@
 // Mirada de auditor · resultado (a la vista) y desglose (se abre desde el correo).
 // Resultado: cuántos problemas encontró, dónde está en el camino y el pedido del desglose. Poco texto, a propósito.
 // Desglose: problema por problema, las cinco habilidades y la ruta.
-import { PANTALLAS, ORDENAR, DECIR, ACTOS, NIVELES, DESTINO, DESGLOSE, PUENTE, OFERTA, AVISO_ORIENTACION, ETIQUETAS_BANDA, PERFIL, PRECIOS, NOMBRE } from "./instrumento.js";
+import { PANTALLAS, ORDENAR, DECIR, ACTOS, NIVELES, CAMINO, DESTINO, ETIQUETA_SALTO, DESGLOSE, PUENTE, OFERTA, AVISO_ORIENTACION, ETIQUETAS_BANDA, PERFIL, PRECIOS, NOMBRE } from "./instrumento.js";
 import { temaActual } from "./tema.js";
 import { puntuar } from "./puntaje.js";
 import { CONFIG } from "./config.js";
@@ -58,7 +58,7 @@ function bloqueCamino(R, id, conVip = false) {
   const vip = conVip && altos ? `<p class="precio">La certificación se obtiene solo con el plan VIP: ${PRECIOS.vipAnio} USD al año, precio de fundadores para las primeras 10 personas. Después, ${PRECIOS.vipDespues} USD al año.</p>` : "";
   return `
     <section class="cta" aria-labelledby="${id}t">
-      <h2 id="${id}t">De aquí a cobrar por evaluar productos</h2>
+      <h2 id="${id}t">Cómo llegar a cobrar por evaluar productos</h2>
       <p class="puente">${PUENTE[R.salto]}</p>
       <ul class="trae">${OFERTA.map((t) => `<li>${ic("check")}${t}</li>`).join("")}</ul>
       <div class="fila">${botonCamino(id)}</div>
@@ -66,17 +66,23 @@ function bloqueCamino(R, id, conVip = false) {
     </section>`;
 }
 function bloqueCalculo(propio, alRepetirTexto) {
+  // Quien abre el resultado de otra persona todavía no jugó: el cálculo nombra la pantalla que estaba bien, así que no se le muestra.
+  if (!propio) return `
+    <section class="cierre">
+      <p class="nota">${AVISO_ORIENTACION}</p>
+    </section>`;
   return `
     <section class="cierre">
       <p class="nota">${AVISO_ORIENTACION}</p>
       <details><summary>${ic("chevron", "abre")}Cómo se calculó ${propio ? "tu" : "este"} resultado</summary>
         <ul>
-          <li>Ver: un punto por cada problema marcado en Foto y en Zona, más uno por decir que Revisar estaba bien. Cada marca sobre algo que funciona resta medio punto.</li>
-          <li>Nombrar: un punto por cada problema que marcaste en esas dos pantallas y al que le pusiste el criterio correcto.</li>
-          <li>Priorizar: tres decisiones del orden, un punto cada una.</li>
-          <li>Revisar la IA: un punto por cada problema marcado y uno por cada criterio correcto. Las marcas de más también restan.</li>
-          <li>Defender: un punto por cada frase.</li>
-          <li>Los puntos de partida van en el orden del camino. «Nombras» pide 3 o más en Ver y el criterio correcto en lo que marcaste (con los cuatro marcados, alcanza con 3); «Priorizas» suma 2 o más en Priorizar; «Defiendes» suma las dos frases y 2 o más en la IA.</li>
+          <li>El número grande: cuántos de los 6 problemas marcaste.</li>
+          <li>Ver: un punto por cada problema marcado en Foto y en Zona, y uno por dejar sin marcas la pantalla Revisar, que estaba bien. Se pasa con 3 de 4.</li>
+          <li>Nombrar: el porqué correcto en cada problema que marcaste en esas pantallas.</li>
+          <li>Priorizar: tres decisiones del orden. Se pasa con 2.</li>
+          <li>Revisar la IA: un punto por cada problema marcado en el aviso de la IA y uno por cada porqué correcto. Se pasa con 3 de 6.</li>
+          <li>Defender: las dos frases para Sofía.</li>
+          <li>Tu siguiente paso es el primero que no pasaste. Marcar algo que funciona solo cuenta en la pantalla que estaba bien.</li>
         </ul>
       </details>
       ${alRepetirTexto ? `<div><button class="btn s" id="otra">${ic("repite")}${alRepetirTexto}</button></div>` : ""}
@@ -85,14 +91,18 @@ function bloqueCalculo(propio, alRepetirTexto) {
 // El camino: cuatro estaciones y el destino. Se reconoce antes de leerlo.
 // El camino: cada estación se tilda si la persona la demostró en este caso, y la del salto lleva la marca «Tu salto».
 // Sin «estás aquí»: con 5 de 6, decirle a alguien que está al principio la frenaba (Anita, 19/11/2026).
-const ESTACION_DEL_SALTO = { ver: "ves", nombrar: "nombras", ordenar: "ordenas", decir: "defiendes" };
+const ESTACION_DEL_SALTO = { ver: "ves", nombrar: "nombras", ordenar: "ordenas", ia: "ia", decir: "defiendes" };
 function caminoHTML(R) {
   const salto = ESTACION_DEL_SALTO[R.salto];
-  const est = NIVELES.map((n) => {
-    const hecha = R.logros[n.id] && n.id !== salto, aqui = n.id === salto;
-    return `<li class="${aqui ? "aqui" : hecha ? "hecha" : ""}"><span class="nodo" aria-hidden="true">${ic(hecha ? "check" : n.ic)}</span><div>${aqui ? `<span class="tu">Tu salto</span>` : ""}<b>${n.nombre}</b><small>${n.corto}</small>${hecha ? '<span class="sr"> (logrado)</span>' : ""}</div></li>`;
+  // 1.2.2 (6/12/2026): el camino es un indicador de pasos, y se lee en orden: tilde en los pasos que pasó, el siguiente
+  // resaltado y los demás sin marcar. Antes se tildaba todo lo demostrado, aunque quedara después del paso que faltaba:
+  // a quien lo leía en frío le parecía un error (Anita). Si el salto es certificar, van todas tildadas.
+  const iSalto = salto ? CAMINO.findIndex((n) => n.id === salto) : CAMINO.length;
+  const est = CAMINO.map((n, i) => {
+    const hecha = i < iSalto, aqui = i === iSalto;
+    return `<li class="${aqui ? "aqui" : hecha ? "hecha" : ""}"><span class="nodo" aria-hidden="true">${ic(hecha ? "check" : n.ic)}</span><div>${aqui ? `<span class="tu">${ETIQUETA_SALTO}</span>` : ""}<b>${n.nombre}</b><small>${n.corto}</small>${hecha ? '<span class="sr"> (logrado)</span>' : ""}</div></li>`;
   }).join("");
-  return `<div class="camino-caja"><ol class="camino" aria-label="Tu camino: lo que lograste en este caso, tu salto y el destino">${est}<li class="meta"><span class="nodo" aria-hidden="true">${ic(DESTINO.ic)}</span><div><span class="tu">Destino</span><b>${DESTINO.nombre}</b><small>${DESTINO.corto}</small></div></li></ol><span class="foco" aria-hidden="true"></span></div>`;
+  return `<div class="camino-caja"><ol class="camino" aria-label="Tu camino: lo que lograste en este caso, tu siguiente paso y el destino">${est}<li class="meta"><span class="nodo" aria-hidden="true">${ic(DESTINO.ic)}</span><div><span class="tu">Destino</span><b>${DESTINO.nombre}</b><small>${DESTINO.corto}</small></div></li></ol><span class="foco" aria-hidden="true"></span></div>`;
 }
 function posarFoco(main) {
   // La lente viaja por el camino hasta la estación de la persona.
@@ -148,15 +158,15 @@ export function mostrarResultado(main, S, { propio, alRepetir, previa = false, m
   const pedir = !propio ? "" : yaPedido ? `
     <section class="pedir" aria-labelledby="r3">
       <div><h2 id="r3" class="titular">${dosPesos(pedirTitulo)}</h2>${traeHTML}</div>
-      <div class="pedir-form"><p class="msj ok">Ya los pediste.</p><a class="btn p" href="#d=${codigo}">Ver mis resultados completos${ic("flecha")}</a></div>
+      <div class="pedir-form" data-hj-suppress><p class="msj ok">Ya los pediste.</p><a class="btn p" href="#d=${codigo}">Ver mis resultados completos${ic("flecha")}</a></div>
     </section>` : `
     <section class="pedir" aria-labelledby="r3">
       <div><h2 id="r3" class="titular">${dosPesos(pedirTitulo)}</h2>${traeHTML}</div>
-      <form class="pedir-form" id="pd" novalidate>
+      <form class="pedir-form" id="pd" novalidate data-hj-suppress>
         <label for="correo">Tu correo</label>
         <div class="campo"><input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required aria-describedby="pdmsj"></div>
         <label class="casilla" for="quiere"><input type="checkbox" id="quiere" name="newsletter"><span>Quiero recibir también Minuto UX, nuestro newsletter</span></label>
-        <div class="campo"><button class="btn p" type="submit">${ic("correo")}Envíamelo</button></div>
+        <div class="campo"><button class="btn p" type="submit">${ic("correo")}Envíame mis resultados</button></div>
         <p class="legal" id="pdlegal">Usamos tu correo para enviarte tus resultados. <a href="${CONFIG.legales}">Privacidad</a></p>
         <p class="msj" id="pdmsj" role="status"></p>
       </form>
@@ -183,7 +193,7 @@ export function mostrarResultado(main, S, { propio, alRepetir, previa = false, m
     ${PRIMERO_CAMINO ? pedir : ""}
 
     ${propio ? `<section class="comparte" aria-labelledby="r6">
-      <h2 id="r6">Reta a tu equipo</h2>
+      <h2 id="r6">Desafía a tu equipo</h2>
       <div class="fila"><button class="btn s" id="compartir" disabled>${ic("comparte")}Compartir imagen y texto</button></div>
       <p class="nota" id="compmsj" role="status"></p>
     </section>` : ""}
@@ -280,12 +290,12 @@ export function mostrarDesglose(main, S, { alRepetir }) {
     const seg = Array.from({ length: mx }, (_, i) => `<i class="${v >= i + 1 ? "on" : v > i ? "media" : ""}" style="--i:${i}"></i>`).join("");
     return `<li><span class="nom">${ic(a.ic)}${a.nombre}</span><span class="medidor" aria-hidden="true">${seg}</span><span class="val">${String(v).replace(".", ",")} de ${mx}</span></li>`;
   }).join("");
-  // La pantalla sin fallas también cuenta (por eso «Ver» suma hasta 5): tiene su fila.
+  // La pantalla sin fallas también cuenta (por eso «Ver» suma hasta 4): tiene su fila.
   const limpia = R.detalle.revisar, pLimpia = PANTALLAS.find((p) => p.id === "revisar");
   const filaLimpia = { ok: limpia.limpiaBien, html: fila(limpia.limpiaBien, "La pantalla «Revisar» no tenía fallas", limpia.limpiaBien ? "No marcaste nada" : `Marcaste ${limpia.falsas === 1 ? "una parte" : limpia.falsas + " partes"}`, `<p>${pLimpia.limpia.texto}</p>`) };
   // Tres grupos plegados, con su cuenta. Se abre uno a la vez (grupos y filas), para que no quede una lista interminable.
   // Abre solo el primer grupo que tiene algo para revisar; dentro de cada grupo, lo que hay que revisar va primero.
-  const notas = R.falsas ? `En total marcaste ${R.falsas === 1 ? "una parte que funcionaba" : R.falsas + " partes que funcionaban"}. Cada una resta medio punto.` : "";
+  const notas = R.falsas ? `En total marcaste ${R.falsas === 1 ? "una parte que funcionaba" : R.falsas + " partes que funcionaban"}. No restan: solo cuenta marcar algo en la pantalla que estaba bien.` : "";
   let abierto = false;
   const grupos = [["Las pantallas", [...problemas, filaLimpia], notas], ["El orden", orden, ""], ["Tus frases", frases, ""]].map(([t, filas, nota]) => {
     const bien = filas.filter((x) => x.ok).length, abre = !abierto && bien < filas.length; if (abre) abierto = true;

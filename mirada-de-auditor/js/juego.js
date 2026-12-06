@@ -360,7 +360,7 @@ function preguntar(p, restaurar = false) {
     panel.innerHTML = `<div class="entra" style="display:flex;flex-direction:column;gap:1rem">
       <h2 class="preg" id="foco">${pr.pregunta}</h2>
       <ul class="ops">${perm.map((i) => op(i, pr.opciones[i].t)).join("")}${op(n, OTRA_RAZON, ' data-otra="1"')}</ul>
-      <div class="otra" hidden><label for="razon">¿Cuál?</label><textarea id="razon" rows="2" maxlength="200">${esc(S.razones[pr.id] || "")}</textarea></div>
+      <div class="otra" hidden><label for="razon">¿Cuál?</label><textarea id="razon" rows="2" maxlength="200" data-hj-suppress>${esc(S.razones[pr.id] || "")}</textarea></div>
       <div><button class="btn s" id="sig">Confirmar</button></div></div>`;
     panel.querySelector("#razon").addEventListener("input", (e) => { S.razones[pr.id] = e.target.value.trim(); guardar(); });
     conSiguiente(panel, () => S.criterios[pr.id], (i) => { S.criterios[pr.id] = i; }, () => (q === lista.length - 1 ? siguiente() : mostrar(q + 1)));

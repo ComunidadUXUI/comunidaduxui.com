@@ -42,13 +42,36 @@ function dispositivo() {
     return { disp: w < 600 ? "telefono" : w < 1024 && tactil ? "tableta" : "computadora", tactil };
   } catch (e) { return {}; }
 }
+// ---------- Hotjar (pedido de Anita, 6/12/2026) ----------
+// Suma grabaciones y mapas de calor a la medición propia. A diferencia de esta, Hotjar SÍ usa cookies.
+// No carga: en local, en las vistas de revisión (?vista), ni con zona horaria europea (ahí la ley pide permiso antes
+// de cargarlo y el juego no tiene aviso de cookies). El correo y el texto libre llevan data-hj-suppress: no se graban.
+const EN_EUROPA = (() => { try { return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Africa\/Ceuta|Arctic\/)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return true; } })();
+if (CONFIG.hotjarId && !LOCAL && !q.has("vista") && !EN_EUROPA) {
+  (function (h, o, t, j, a, r) {
+    h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments); };
+    h._hjSettings = { hjid: CONFIG.hotjarId, hjsv: 6 };
+    a = o.getElementsByTagName("head")[0]; r = o.createElement("script"); r.async = 1;
+    r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv; a.appendChild(r);
+  })(window, document, "https://static.hotjar.com/c/hotjar-", ".js?sv=");
+}
+// El juego no cambia de dirección entre pantallas: se le avisa a Hotjar cada paso, para que separe los mapas de calor.
+function aHotjar(nombre, extra) {
+  try {
+    if (typeof window.hj !== "function") return;
+    if (nombre === "paso" && extra.id) window.hj("stateChange", location.pathname.replace(/\/$/, "") + "/paso/" + extra.id);
+    else if (nombre === "fin") { window.hj("stateChange", location.pathname.replace(/\/$/, "") + "/resultado"); window.hj("event", "fin"); }
+    else if (nombre !== "paso") window.hj("event", nombre);
+  } catch (e) { /* sin Hotjar, el juego sigue igual */ }
+}
 export function evento(nombre, extra = {}) {
+  aHotjar(nombre, extra);
   return enviar("auditor_eventos", { sesion: sesion(), nombre, extra: { ...extra, ...dispositivo() }, origen: ORIGEN, version: VERSION });
 }
 export function guardarResultado(R, S, tema) {
   return enviar("auditor_resultados", {
     sesion: sesion(), version: VERSION, origen: ORIGEN, nivel: R.nivel, salto: R.salto,
-    puntos: R.puntos, hallados: R.hallados, falsas: R.falsas,
+    puntos: R.puntos, hallados: R.hallados, falsas: Math.min(12, R.falsas), // la tabla admite hasta 12; con 4 marcas por pantalla el tope real es 14
     respuestas: { marcas: S.marcas, criterios: S.criterios, orden: S.orden, decir: S.decir, razones: Object.fromEntries(Object.entries(S.razones || {}).filter(([, v]) => v).map(([k, v]) => [k, String(v).slice(0, 200)])) },
     perfil: S.perfil || {}, tema,
     segundos: Math.min(7200, Math.round((Date.now() - S.t0) / 1000)),
