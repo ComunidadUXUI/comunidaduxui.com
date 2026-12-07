@@ -210,7 +210,6 @@ a { color: inherit; }
 .nl-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acento); margin-bottom: .5rem; }
 .nl-titulo { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: .6rem; }
 .nl-texto { color: var(--grafito); max-width: 46ch; }
-.nl-asuntos { margin-top: .8rem; font-size: .9rem; color: var(--grafito); font-style: italic; max-width: 52ch; }
 .nl-fila { display: flex; flex-wrap: wrap; gap: .6rem; }
 .nl-fila input[type="email"] { flex: 1 1 220px; min-height: 48px; padding: .6rem .9rem; border: 2px solid var(--tinta); border-radius: var(--radio); background: var(--card); color: var(--tinta); font: inherit; }
 .nl-nota { margin-top: .7rem; font-size: .88rem; color: var(--grafito); }
@@ -416,16 +415,15 @@ a { color: inherit; }
     <div class="nl-grid">
       <div>
         <p class="nl-eyebrow">Newsletter · Minuto UX</p>
-        <h2 class="nl-titulo" id="nl-titulo">Una idea para usar estos recursos mejor, cada vez en tu correo.</h2>
-        <p class="nl-texto">Minuto UX es el newsletter de Comunidad UXUI, escrito por Anita Sevilla Ull: una idea concreta por correo sobre portfolio, entrevistas, research o IA, sacada de sus mentorías. Se lee en un minuto.</p>
-        <p class="nl-asuntos">Algunos asuntos: «La seniority no se mide en años» · «No defiendas tu diseño» · «Abriste Figma demasiado rápido»</p>
+        <h2 class="nl-titulo" id="nl-titulo">30 prompts de IA para diseño UX/UI, en tu correo.</h2>
+        <p class="nl-texto">Los recibes en PDF al confirmar tu correo. Después llega Minuto UX: en cada correo, una idea sobre diseño para leer en solo 1 minuto. Lo escribe Anita Sevilla Ull.</p>
       </div>
       <form class="nl-form" action="https://app.kit.com/forms/9994514/subscriptions" method="post" data-nl>
         <div class="nl-fila">
           <label class="visually-hidden" for="nl-email">Tu correo</label>
           <input id="nl-email" name="email_address" type="email" autocomplete="email" placeholder="tu@correo.com" required>
           <input type="hidden" name="fields[origen]" value="recursos">
-          <button class="boton" type="submit">Quiero recibirlo</button>
+          <button class="boton" type="submit">Enviarme los prompts</button>
         </div>
         <p class="nl-nota" data-nl-estado role="status">Ya lo leen más de 3.5K personas. Te das de baja con un clic.</p>
       </form>
