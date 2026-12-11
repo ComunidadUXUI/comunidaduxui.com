@@ -17,4 +17,8 @@ export const CONFIG = {
   // Hotjar (grabaciones y mapas de calor). 0 = apagado. Encendido el 6/12/2026 con el sí de Anita;
   // ese mismo día se sumó a la página de privacidad y de cookies (legales-netlify). No carga en Europa ni en local: ver datos.js.
   hotjarId: 2609082,
+  // Pixel de Meta (para medir y excluir en los anuncios a quien ya jugó). 0 = apagado. Es el único conjunto de datos de la
+  // cuenta publicitaria CUXUI 2357887958045892, «Skool-first», el mismo de Skool (leído con el OK de Anita, 11/12/2026).
+  // Mismas reglas que Hotjar: no carga en Europa, ni en local, ni con ?vista. Ver datos.js.
+  metaPixelId: "958693533282479",
 };

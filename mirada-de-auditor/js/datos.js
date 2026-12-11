@@ -64,8 +64,28 @@ function aHotjar(nombre, extra) {
     else if (nombre !== "paso") window.hj("event", nombre);
   } catch (e) { /* sin Hotjar, el juego sigue igual */ }
 }
+// ---------- Pixel de Meta (pedido de Anita, 10/12/2026) ----------
+// Para el retargeting: saber quién visitó el juego y quién lo terminó, y excluirlo o apuntarle en los anuncios.
+// Mismas reglas que Hotjar (local, ?vista, Europa). autoConfig apagado: el pixel no lee botones ni formularios por su cuenta,
+// solo recibe los tres eventos de abajo, y ninguno lleva datos personales.
+if (CONFIG.metaPixelId && !LOCAL && !q.has("vista") && !EN_EUROPA) {
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  window.fbq("set", "autoConfig", false, String(CONFIG.metaPixelId));
+  window.fbq("init", String(CONFIG.metaPixelId));
+  window.fbq("track", "PageView");
+}
+// JuegoTerminado: al ver el resultado (el mismo momento que el evento «fin» de Supabase), con el nivel alcanzado.
+// ClicFormacion: clic en el botón que lleva a la Formación en Skool (evento «clic_skool»), salvo «Volver a la comunidad».
+function aMeta(nombre, extra) {
+  try {
+    if (typeof window.fbq !== "function") return;
+    if (nombre === "fin") window.fbq("trackCustom", "JuegoTerminado", { nivel: extra.nivel, version: VERSION });
+    else if (nombre === "clic_skool" && !extra.vuelta) window.fbq("trackCustom", "ClicFormacion", { nivel: extra.nivel, lugar: extra.lugar });
+  } catch (e) { /* sin pixel, el juego sigue igual */ }
+}
 export function evento(nombre, extra = {}) {
   aHotjar(nombre, extra);
+  aMeta(nombre, extra);
   return enviar("auditor_eventos", { sesion: sesion(), nombre, extra: { ...extra, ...dispositivo() }, origen: ORIGEN, version: VERSION });
 }
 export function guardarResultado(R, S, tema) {
