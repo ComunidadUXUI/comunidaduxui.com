@@ -8,7 +8,7 @@
 
 // Versión PÚBLICA. La 1.0 es la que salió al público el 19/11/2026.
 // En el proceso interno de diseño esa misma versión se llamó 3.6 (ver README, «Versiones»).
-export const VERSION = "1.2.4";
+export const VERSION = "1.2.5";
 
 export const NOMBRE = "Mirada de auditor";
 
@@ -424,7 +424,10 @@ export const PRACTICA = {
   // La consigna no dice cuántas son. El botón dice «Lorem ipsum», el texto de relleno que nadie cambió: se reconoce al instante (Anita).
   partes: [
     { id: "titulo", t: "Iniciar sesión" },
-    { id: "campo", t: "Correo" },
+    // 1.2.5: etiqueta fija arriba y ejemplo adentro. Con «Correo» solo adentro del campo, marcarlo era una observación válida y la práctica la rechazaba.
+    // El botón se alinea con el campo, para que la alineación tampoco sea una falla.
+    // El estilo va acá y no en la hoja de estilos: así cambia un solo archivo y nadie ve una mezcla de versiones guardadas en el navegador.
+    { id: "correo", t: '<style>.ms-boton{margin:0 .6rem}</style><span style="display:block;font-weight:600;margin-bottom:.3rem">Correo</span><span style="display:block;border:1px solid #64748b;border-radius:8px;padding:.5rem .6rem;color:#475569">nombre@correo.com</span>' },
     { id: "error", t: "Error 0x88F3", falla: true },
     { id: "boton", t: "Lorem ipsum", falla: true },
   ],
