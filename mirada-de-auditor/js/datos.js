@@ -1,7 +1,7 @@
 // Mirada de auditor · medición propia: eventos del recorrido y resultado final. Sin cookies.
 // El único dato personal es el correo, y solo si la persona pide su desglose.
-import { CONFIG } from "./config.js";
-import { VERSION } from "./instrumento.js";
+import { CONFIG } from "./config.js?v=1.2.6";
+import { VERSION } from "./instrumento.js?v=1.2.6";
 
 const q = new URLSearchParams(location.search);
 export const ORIGEN = (q.get("utm_source") || q.get("desde") || (q.has("reto") ? "reto" : "") || "directo").slice(0, 40);
@@ -17,7 +17,8 @@ export const DE_COMUNIDAD = (() => {
   const si = ORIGEN === "classroom";
   try { if (si) localStorage.setItem("mirada-comunidad", "1"); return si || localStorage.getItem("mirada-comunidad") === "1"; } catch (e) { return si; }
 })();
-export const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+// También cuenta como local la red de casa (192.168.x.x, 10.x.x.x): así se prueba desde el teléfono sin medir ni enviar correos.
+export const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || /^(192\.168|10\.\d+|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+$/.test(location.hostname);
 
 function sesion() {
   try {
@@ -92,7 +93,7 @@ export function guardarResultado(R, S, tema) {
   return enviar("auditor_resultados", {
     sesion: sesion(), version: VERSION, origen: ORIGEN, nivel: R.nivel, salto: R.salto,
     puntos: R.puntos, hallados: R.hallados, falsas: Math.min(12, R.falsas), // la tabla admite hasta 12; con 4 marcas por pantalla el tope real es 14
-    respuestas: { marcas: S.marcas, criterios: S.criterios, orden: S.orden, decir: S.decir, razones: Object.fromEntries(Object.entries(S.razones || {}).filter(([, v]) => v).map(([k, v]) => [k, String(v).slice(0, 200)])) },
+    respuestas: { marcas: S.marcas, criterios: S.criterios, orden: S.orden, decir: S.decir, razones: Object.fromEntries(Object.entries(S.razones || {}).filter(([, v]) => v).map(([k, v]) => [k, String(v).slice(0, 300)])) },
     perfil: S.perfil || {}, tema,
     segundos: Math.min(7200, Math.round((Date.now() - S.t0) / 1000)),
   });

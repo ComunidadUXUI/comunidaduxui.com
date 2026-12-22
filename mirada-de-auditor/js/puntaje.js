@@ -1,5 +1,5 @@
 // Mirada de auditor · puntuación (funciones puras, sin DOM).
-import { PANTALLAS, ORDENAR, DECIR, MAXIMOS, TITULARES, TITULAR_CERO, TITULAR_LIMPIA, RUTA, RUTA_JUNTA } from "./instrumento.js";
+import { PANTALLAS, ORDENAR, DECIR, MAXIMOS, TITULARES, TITULAR_CERO, TITULAR_LIMPIA, RUTA, RUTA_JUNTA } from "./instrumento.js?v=1.2.6";
 
 // 1.2.2 (6/12/2026): marcar algo que funciona no resta en las pantallas con fallas. Solo cuenta en la pantalla limpia,
 // donde tocar algo hace perder el punto de esa pantalla. Las marcas de más se siguen contando (falsas) para medir.

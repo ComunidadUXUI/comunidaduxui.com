@@ -8,7 +8,7 @@
 
 // Versión PÚBLICA. La 1.0 es la que salió al público el 19/11/2026.
 // En el proceso interno de diseño esa misma versión se llamó 3.6 (ver README, «Versiones»).
-export const VERSION = "1.2.5";
+export const VERSION = "1.2.6";
 
 export const NOMBRE = "Mirada de auditor";
 
@@ -45,7 +45,7 @@ export const PANTALLAS = [
     nombre: "Alerta de mascota perdida - Foto y contacto",
     contexto: "Una usuaria perdió a su gata y quiere publicar la alerta.",
     // Quien llega desde un anuncio no vio el mensaje de Sofía: el encargo va en la primera consigna.
-    contextoAnuncio: "Patitas lanzó la alerta de mascota perdida y solo 2 de cada 10 personas la publican. Una usuaria perdió a su gata y quiere publicarla.",
+    contextoAnuncio: "Una usuaria perdió a su gata. En Patitas, solo 2 de cada 10 personas logran publicar la alerta.", // propuesta 21/12/2026: más corto
     consigna: "¿Qué la frena en esta pantalla?",
     ayuda: "Marca todo lo que falla. Si no falla nada, elige «Esta pantalla está bien».",
     regiones: [
@@ -66,11 +66,12 @@ export const PANTALLAS = [
         porque: "El celular de la usuaria guarda las fotos en un formato que Patitas no acepta. Ella no puede saberlo, y la alerta se queda sin foto en el momento en que más la necesita.",
         severidad: "alta",
         pregunta: "¿Por qué el aviso de la foto es un problema?",
+        // Propuesta 22/12/2026: opciones más cortas. Se quita «El aviso», que ya está en la pregunta; las cuatro conservan la misma forma.
         opciones: [
-          { t: "El aviso no explica qué pasó ni cómo puede resolverlo la usuaria", ok: true },
-          { t: "El aviso no usa texto ni borde: marca el error solo con el rojo", nota: "Además del rojo hay un texto y un borde. Lo que falla es lo que dice ese texto." },
-          { t: "El aviso no aparece junto al campo ni cerca de la foto elegida", nota: "Aparece dentro del campo de la foto. El problema está en su mensaje." },
-          { t: "El aviso no separa el nombre del archivo ni lo distingue del error", nota: "Van en dos líneas y con dos colores. El problema está en lo que dice el error." },
+          { t: "No explica qué pasó ni cómo resolverlo", ok: true },
+          { t: "No usa texto ni borde, solo el rojo", nota: "Además del rojo hay un texto y un borde. Lo que falla es lo que dice ese texto." },
+          { t: "No aparece cerca de la foto elegida", nota: "Aparece dentro del campo de la foto. El problema está en su mensaje." },
+          { t: "No separa el error del nombre del archivo", nota: "Van en dos líneas y con dos colores. El problema está en lo que dice el error." },
         ],
       },
     ],
@@ -149,7 +150,7 @@ export const PANTALLAS = [
     problemas: [],
     limpia: {
       titulo: "Esta pantalla está bien",
-      texto: "Muestra todo lo que se va a publicar, deja cambiar cada dato y dice cuánto cuesta. Un hallazgo sin evidencia no entra en el informe: saber cuándo no hay nada también es parte del oficio.",
+      texto: "Acertaste: la usuaria puede revisar sus datos, cambiarlos y publicar. Reconocer cuándo no hay fallas también es parte de auditar.",
     },
   },
   {
@@ -372,7 +373,7 @@ export const TITULAR_CERO = "En este caso no encontraste los problemas. Tu salto
 // 1.2.2 (6/12/2026): marcar algo que funciona ya no resta en las pantallas con fallas (Anita): dejaba a casi todos en el primer paso.
 // Solo cuenta en la pantalla que estaba bien. Si eso es lo único que separa a la persona de «Ves», el titular se lo dice.
 // «Problemas», no «fallas»: es la palabra del marcador, y en España «fallas» como sustantivo suena ajeno.
-export const TITULAR_LIMPIA = "Marcaste problemas en una pantalla que estaba bien. Tu salto profesional está en distinguir qué es un problema.";
+export const TITULAR_LIMPIA = "Tienes buen ojo para el detalle. Tu salto profesional está en distinguir qué es un problema y qué es una mejora.";
 
 // Ruta por el camino: cada bloque dice lo que la persona puede hacer al terminarlo.
 // "alto" = ya lo hace en este caso. Las filas "alto" seguidas se juntan en una sola.
@@ -439,5 +440,18 @@ export const PRACTICA = {
 };
 // Quien marcó un problema por un motivo que no está entre las opciones lo dice con sus palabras. No suma ni resta.
 export const OTRA_RAZON = "Lo marqué por otra razón";
+// 1.2.6 (22/12/2026, Anita): a quien marca algo en la pantalla sin fallas se le da un espacio abierto y opcional.
+// En los resultados se le abre la conversación, no se le corrige: puede ser un futuro cliente. No cambia el puntaje.
+export const PREGUNTA_LIMPIA = {
+  pregunta: "¿Qué crees que falla aquí?",
+  ayuda: "Opcional. Cuéntalo con tus palabras.",
+  boton: "Seguir",
+  resultado: [
+    "La usuaria puede revisar sus datos, cambiarlos y publicar la alerta. Por eso no contamos fallas en esta pantalla.",
+    "Eso no significa que sea perfecta: seguro hay detalles visuales o textos para mejorar. En un informe, esas ideas van aparte de los problemas.",
+  ],
+  gracias: "Si nos contaste qué viste, lo vamos a leer. ¡Gracias por mirarla con tanto detalle!",
+  graciasTexto: "¡Gracias por contarlo! Lo vamos a leer.",
+};
 // El botón para seguir sin marcas dice lo que la persona afirma: recuerda en cada pantalla que puede estar bien.
 export const BIEN = "Esta pantalla está bien";

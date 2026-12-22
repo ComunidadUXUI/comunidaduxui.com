@@ -39,7 +39,7 @@
 :root[data-tema="oscuro"]{color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-bottom:6rem}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{margin:0;background:var(--sala);color:var(--tiza);font:400 1.0625rem/1.55 var(--body);-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column;
   background-image:radial-gradient(120% 70% at 50% 0%,var(--luz) 0%,var(--luz-fin) 62%)}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:.012em;line-height:1.1;margin:0;text-wrap:balance}
@@ -284,13 +284,11 @@ main{flex:1;width:100%;max-width:78rem;margin:0 auto;padding:.5rem max(1rem,env(
 .chat .espera{display:none}
 .chat-resp.espera{display:flex;visibility:hidden}
 
-/* En el celular, las acciones quedan siempre a mano y el resumen de la auditoría se guarda en la cabecera. */
+/* 1.2.6: en el celular los botones van debajo de la pantalla, sin barra fija. En el iPhone la barra se
+   desplazaba junto con la página y tapaba lo que había que revisar (grabación de Anita, 22/12/2026). */
 @media (max-width:56.24rem){
-  .escena.con-barra .acc{position:sticky;bottom:0;z-index:var(--z-barra);background:var(--sala);margin:0 -1rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--linea);flex-wrap:nowrap}
-  .escena.con-barra .acc{flex-wrap:wrap}
   .solo>div>.btn.p{width:100%}
-  .escena.con-barra .acc .btn{flex:1 1 40%;padding-inline:.6rem;line-height:1.2}
-  .sigue{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:.4rem;color:var(--humo);font-size:.875rem;margin:-.15rem 0 0}
+  .escena.con-barra .acc .btn{flex:1 1 100%;line-height:1.2}
 }
 
 /* ---------- Resultado ---------- */
@@ -503,10 +501,8 @@ details ul{color:var(--humo);padding-left:1.1rem;display:flex;flex-direction:col
 .practica .chat-resp{align-self:stretch;padding:.5rem 0 0}
 /* La pantalla que se evalúa lleva su rótulo; los controles del juego, su cuenta de marcas. */
 .obj{flex-direction:column;align-items:center;gap:.5rem}
-.rotulo,.cuenta{margin:0;font:500 .75rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--humo)}
-.cuenta{flex-basis:100%}
+.rotulo{margin:0;font:500 .75rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--humo)}
 @media (min-width:56.25rem){.escena .acc{border-top:1px solid var(--linea);padding-top:.9rem}}
-@media (max-width:56.24rem){.cuenta{text-align:center}}
 .otra{display:flex;flex-direction:column;gap:.35rem}
 .otra[hidden]{display:none}
 .otra label{font-size:.9375rem;color:var(--humo)}
@@ -526,3 +522,13 @@ details ul{color:var(--humo);padding-left:1.1rem;display:flex;flex-direction:col
 
 /* 1.2.1: pista de la práctica */
 #pr-pista:empty{display:none}
+
+/* Propuesta 21/12/2026 · primera pantalla */
+.acc .btn[hidden]{display:none!important}
+.encabeza{margin:-.4rem 0 0;font-weight:600;color:var(--humo)}
+@media (max-width:56.24rem){
+  .lenteando .panel #sig,.solo #sig{scroll-margin-bottom:calc(1rem + env(safe-area-inset-bottom))}
+  .lenteando .panel #sig{width:100%}
+}
+/* Sin barra fija, el aviso va al borde de abajo: no tapa lo que se acaba de marcar. */
+@media (max-width:56.24rem){.aviso{top:auto;bottom:calc(1rem + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 2rem)}}

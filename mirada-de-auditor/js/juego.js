@@ -1,11 +1,11 @@
 // Mirada de auditor · motor del juego.
 // Regla (Anita, 19/11/2026): jugar y avanzar. Nada corrige ni explica en el camino;
 // qué estaba bien y qué no se ve en el desglose, que llega por correo.
-import { ENCARGO, PANTALLAS, ORDENAR, DECIR, MARCAS_MAX, VERSION, PERFIL, NOMBRE, PORTADA, PRACTICA, OTRA_RAZON, BIEN } from "./instrumento.js";
-import { PANTALLA_HTML } from "./pantallas.js";
-import { mostrarResultado, mostrarDesglose, leerEnlace } from "./resultado.js";
-import { evento, ENTRADA_JUEGO } from "./datos.js";
-import { ic, esc } from "./util.js";
+import { ENCARGO, PANTALLAS, ORDENAR, DECIR, MARCAS_MAX, VERSION, PERFIL, NOMBRE, PORTADA, PRACTICA, OTRA_RAZON, PREGUNTA_LIMPIA, BIEN } from "./instrumento.js?v=1.2.6";
+import { PANTALLA_HTML } from "./pantallas.js?v=1.2.6";
+import { mostrarResultado, mostrarDesglose, leerEnlace } from "./resultado.js?v=1.2.6";
+import { evento, ENTRADA_JUEGO } from "./datos.js?v=1.2.6";
+import { ic, esc } from "./util.js?v=1.2.6";
 
 const PASOS = [
   { t: "portada" },
@@ -94,7 +94,9 @@ function conSiguiente(raiz, leer, elegir, seguir) {
     sig.classList.toggle("p", v !== undefined); sig.classList.toggle("s", v === undefined);
     if (otra) otra.hidden = !ops.some((b) => b.dataset.otra && +b.dataset.i === v);
   };
-  ops.forEach((b) => b.addEventListener("click", () => { elegir(+b.dataset.i); guardar(); ver(); if (b.dataset.otra) otra.querySelector("textarea").focus(); }));
+  // Al elegir, «Confirmar» queda a la vista sin barra fija.
+  ops.forEach((b) => b.addEventListener("click", () => { elegir(+b.dataset.i); guardar(); ver(); if (b.dataset.otra) otra.querySelector("textarea").focus({ preventScroll: true });
+    sig.scrollIntoView({ block: "nearest", behavior: sinMov.matches ? "auto" : "smooth" }); }));
   sig.addEventListener("click", () => (leer() === undefined ? avisar("Elige una opción para seguir.") : seguir()));
   ver();
 }
@@ -104,7 +106,7 @@ function conSiguiente(raiz, leer, elegir, seguir) {
 // (solo con puntero; con teclado, detail es 0 y pasa).
 let tPintado = 0;
 main.addEventListener("click", (e) => {
-  if (e.detail > 0 && performance.now() - tPintado < 450 && e.target.closest(".op, .sino button")) { e.stopPropagation(); e.preventDefault(); }
+  if (e.detail > 0 && performance.now() - tPintado < 450 && e.target.closest(".op, .sino button, #sig")) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 // El segmento del paso en curso avanza dentro de la pantalla (0 a 1).
 function avanzarSegmento(f) {
@@ -237,8 +239,6 @@ function pintarPantalla(p, conFoco) {
     <div class="obj"><p class="rotulo" aria-hidden="true">Pantalla a evaluar</p><div class="tel" id="tel"><div class="scr marcando" id="scr" role="group" aria-label="Pantalla de Patitas: ${esc(p.nombre)}">${PANTALLA_HTML[p.id]}<div class="lente" id="lente" aria-hidden="true"></div></div></div></div>
     <div class="panel" id="panel"></div>
     <div class="acc" id="acc">
-      <p class="sigue" id="sigue" hidden>${ic("baja")}Desliza: la pantalla sigue</p>
-      <p class="cuenta" id="cuenta" aria-hidden="true"></p>
       <button class="btn s" id="listo">Listo</button>
       <button class="btn s" id="bien">${BIEN}</button>
     </div>
@@ -255,14 +255,14 @@ function pintarPantalla(p, conFoco) {
     el.setAttribute("role", "button"); el.tabIndex = 0;
     el.setAttribute("aria-label", reg.etiqueta); el.setAttribute("aria-pressed", "false");
   });
-  const listo = main.querySelector("#listo"), bien = main.querySelector("#bien"), cuenta = main.querySelector("#cuenta");
+  const listo = main.querySelector("#listo"), bien = main.querySelector("#bien");
   function pintarMarcas() {
     const m = S.marcas[p.id] || [];
     // «Listo» toma el color de acción recién cuando hay algo marcado.
-    listo.classList.toggle("p", m.length > 0); listo.classList.toggle("s", m.length === 0);
-    // Con algo marcado, «Esta pantalla está bien» deja de ser una opción: se apaga hasta que se quiten las marcas.
-    bien.disabled = m.length > 0;
-    cuenta.textContent = `Tus marcas: ${m.length} de ${MARCAS_MAX}`;
+    // Propuesta 21/12/2026: sin marcas no hay «Listo» (se tocaba antes de marcar); con marcas no hay «Esta pantalla está bien».
+    // Siempre se ve un solo botón, y lo que se puede tocar antes de marcar es la pantalla de Patitas.
+    listo.hidden = m.length === 0; listo.classList.add("p"); listo.classList.remove("s");
+    bien.hidden = m.length > 0;
     scr.querySelectorAll("[data-r]").forEach((el) => {
       const i = m.indexOf(el.dataset.r);
       el.setAttribute("aria-pressed", i >= 0 ? "true" : "false");
@@ -275,11 +275,13 @@ function pintarPantalla(p, conFoco) {
     scr.classList.remove("guia");
     const primera = !S.inicio; // la primera marca de la partida explica cómo se sigue (muchos buscan avanzar con el botón de la pantalla de Patitas)
     const m = marcas(), id = el.dataset.r, i = m.indexOf(id);
-    if (i >= 0) { m.splice(i, 1); avisar(`Marca quitada. Quedan ${m.length} de ${MARCAS_MAX}.`, false); }
+    if (i >= 0) { m.splice(i, 1); avisar("Marca quitada.", false); }
     else if (m.length >= MARCAS_MAX) return avisar(`Máximo ${MARCAS_MAX} marcas. Toca una para quitarla.`);
-    else { m.push(id); if (primera) avisar("Marcada. Toca otra falla o «Listo» para seguir.", true, 4200); else avisar(`Marca ${m.length} de ${MARCAS_MAX}.`, false); }
-    if (!S.inicio) { S.inicio = true; evento("inicio"); }
+    else { m.push(id); if (!primera) avisar("Marcada.", false); }
+    if (!S.inicio) { S.inicio = true; evento("inicio", { seg: Math.round((Date.now() - S.t0) / 1000), via: m.length ? "marca" : "bien" }); }
     guardar(); pintarMarcas();
+    // El botón va debajo de la pantalla de Patitas: si no se ve, el aviso dice dónde está.
+    if (primera && i < 0) avisar(listo.getBoundingClientRect().bottom > innerHeight ? "Marcada. Toca otra falla o baja hasta «Listo»." : "Marcada. Toca otra falla o «Listo» para seguir.", true, 4200);
   }
   scr.addEventListener("click", (e) => { const el = e.target.closest("[data-r]"); if (el) alternar(el); });
   scr.addEventListener("keydown", (e) => {
@@ -291,16 +293,8 @@ function pintarPantalla(p, conFoco) {
   listo.addEventListener("click", () => (marcas().length ? preguntar(p) : avisar(`Toca lo que falla, o elige «${BIEN}».`)));
   bien.addEventListener("click", () => {
     if (marcas().length) return avisar(`Quita tus marcas para elegir «${BIEN}».`);
-    S.marcas[p.id] = []; if (!S.inicio) { S.inicio = true; evento("inicio"); } preguntar(p);
+    S.marcas[p.id] = []; if (!S.inicio) { S.inicio = true; evento("inicio", { seg: Math.round((Date.now() - S.t0) / 1000), via: "bien" }); } preguntar(p);
   });
-  // En el celular: avisa que la pantalla sigue debajo de la barra fija, hasta que se ve completa.
-  const sigue = main.querySelector("#sigue"), tel = main.querySelector("#tel"), acc = main.querySelector("#acc");
-  const verSigue = () => {
-    if (!document.body.contains(sigue)) return removeEventListener("scroll", verSigue);
-    sigue.hidden = !angosto.matches || S.fase !== "marcar" || tel.getBoundingClientRect().bottom <= acc.getBoundingClientRect().top + sigue.offsetHeight + 8;
-  };
-  addEventListener("scroll", verSigue, { passive: true }); requestAnimationFrame(verSigue);
-
   pintarMarcas();
   if (S.fase === "lente") preguntar(p, true);
   else if (conFoco) enfocar(main.querySelector("#consigna"));
@@ -339,6 +333,9 @@ function ventana(scr, tel, r) {
 function preguntar(p, restaurar = false) {
   const marcadas = S.marcas[p.id] || [];
   const lista = p.problemas.filter((pr) => p.regiones.some((r) => r.problema === pr.id && marcadas.includes(r.id)));
+  // Propuesta 22/12/2026: en la pantalla sin fallas, a quien marcó algo se le da un espacio abierto y opcional. No cambia el puntaje.
+  const limpia = !p.problemas.length && marcadas.length > 0;
+  if (limpia) lista.push({ id: "limpia", region: marcadas[0], abierta: true });
   if (!lista.length) return siguiente();
   S.fase = "lente"; if (!restaurar) S.q = 0; guardar();
   clearTimeout(tAviso); aviso.classList.remove("on"); // el aviso de la primera marca no sigue a la pregunta
@@ -351,21 +348,35 @@ function preguntar(p, restaurar = false) {
   const mostrar = (q) => {
     S.q = q; guardar(); tPintado = performance.now(); avanzarSegmento(0.4 + 0.6 * q / lista.length);
     const pr = lista[q];
-    const obj = scr.querySelector(`[data-lente="${pr.id}"]`) || scr.querySelector(`[data-r="${p.regiones.find((r) => r.problema === pr.id).id}"]`);
+    const obj = scr.querySelector(`[data-lente="${pr.id}"]`) || scr.querySelector(`[data-r="${pr.region || p.regiones.find((r) => r.problema === pr.id).id}"]`);
     const r = rectDe(obj, scr);
     ventana(scr, tel, r); moverLente(lente, r);
+    const subir = () => { if (angosto.matches) window.scrollTo({ top: Math.max(0, tel.getBoundingClientRect().top + window.scrollY - 12), behavior: sinMov.matches ? "auto" : "smooth" }); };
+    if (pr.abierta) {
+      evento("paso", { id: p.id + "-pregunta" });
+      panel.innerHTML = `<div class="entra" style="display:flex;flex-direction:column;gap:1rem">
+      <h2 class="preg" id="foco">${PREGUNTA_LIMPIA.pregunta}</h2>
+      <div class="otra"><label for="razon" id="ayuda">${PREGUNTA_LIMPIA.ayuda}</label><textarea id="razon" rows="4" maxlength="300" aria-labelledby="foco ayuda" data-hj-suppress>${esc(S.razones[pr.id] || "")}</textarea></div>
+      <div class="confirmar"><button class="btn p" id="sig">${PREGUNTA_LIMPIA.boton}</button></div></div>`;
+      panel.querySelector("#razon").addEventListener("input", (e) => { S.razones[pr.id] = e.target.value.trim(); guardar(); });
+      panel.querySelector("#sig").addEventListener("click", () => siguiente());
+      enfocar(panel.querySelector("#foco"));
+      return subir();
+    }
     const perm = mezcla(pr.id, pr.opciones.length);
     const n = pr.opciones.length; // el índice que sigue a las opciones es «otra razón»: no suma ni resta
+    if (q === 0) evento("paso", { id: p.id + "-pregunta" });
     const op = (i, txt, extra = "") => `<li><button class="op" data-i="${i}"${extra}><span class="radio" aria-hidden="true"></span><span>${esc(txt)}</span></button></li>`;
     panel.innerHTML = `<div class="entra" style="display:flex;flex-direction:column;gap:1rem">
       <h2 class="preg" id="foco">${pr.pregunta}</h2>
-      <ul class="ops">${perm.map((i) => op(i, pr.opciones[i].t)).join("")}${op(n, OTRA_RAZON, ' data-otra="1"')}</ul>
+      ${pr.encabeza ? `<p class="encabeza" id="encabeza">${pr.encabeza}</p>` : ""}
+      <ul class="ops"${pr.encabeza ? ' aria-describedby="encabeza"' : ""}>${perm.map((i) => op(i, pr.opciones[i].t)).join("")}${op(n, OTRA_RAZON, ' data-otra="1"')}</ul>
       <div class="otra" hidden><label for="razon">¿Cuál?</label><textarea id="razon" rows="2" maxlength="200" data-hj-suppress>${esc(S.razones[pr.id] || "")}</textarea></div>
-      <div><button class="btn s" id="sig">Confirmar</button></div></div>`;
+      <div class="confirmar"><button class="btn s" id="sig">Confirmar</button></div></div>`;
     panel.querySelector("#razon").addEventListener("input", (e) => { S.razones[pr.id] = e.target.value.trim(); guardar(); });
     conSiguiente(panel, () => S.criterios[pr.id], (i) => { S.criterios[pr.id] = i; }, () => (q === lista.length - 1 ? siguiente() : mostrar(q + 1)));
     enfocar(panel.querySelector("#foco"));
-    if (angosto.matches) window.scrollTo({ top: Math.max(0, tel.getBoundingClientRect().top + window.scrollY - 12), behavior: sinMov.matches ? "auto" : "smooth" });
+    subir();
   };
   mostrar(restaurar ? Math.min(S.q, lista.length - 1) : 0);
 }
@@ -483,6 +494,8 @@ if (enlace && enlace.modo === "d") {
   // Desglose: se abre desde el correo. Con ?vista no mide (para revisar los desgloses posibles).
   prog.hidden = true;
   if (!vista) evento("desglose_abierto");
+  // 1.2.6: lo que escribió no va en el enlace (se puede compartir). Si es su partida y sigue en esta pestaña, se le muestra.
+  if (S.paso >= PASOS.length && huella(enlace) === huella(S)) enlace.razones = S.razones;
   mostrarDesglose(main, enlace, { alRepetir: repetir });
 } else if (enlace && vista) {
   // Vista previa de un resultado posible, tal como lo ve quien jugó. No guarda ni mide.

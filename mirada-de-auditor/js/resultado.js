@@ -1,12 +1,12 @@
 // Mirada de auditor · resultado (a la vista) y desglose (se abre desde el correo).
 // Resultado: cuántos problemas encontró, dónde está en el camino y el pedido del desglose. Poco texto, a propósito.
 // Desglose: problema por problema, las cinco habilidades y la ruta.
-import { PANTALLAS, ORDENAR, DECIR, ACTOS, NIVELES, CAMINO, DESTINO, ETIQUETA_SALTO, DESGLOSE, PUENTE, OFERTA, AVISO_ORIENTACION, ETIQUETAS_BANDA, PERFIL, PRECIOS, NOMBRE } from "./instrumento.js";
-import { temaActual } from "./tema.js";
-import { puntuar } from "./puntaje.js";
-import { CONFIG } from "./config.js";
-import { evento, guardarResultado, pedirDesglose, PRIMERO_CAMINO, LOCAL, DE_COMUNIDAD } from "./datos.js";
-import { ic, esc } from "./util.js";
+import { PANTALLAS, ORDENAR, DECIR, ACTOS, NIVELES, CAMINO, DESTINO, ETIQUETA_SALTO, DESGLOSE, PUENTE, OFERTA, AVISO_ORIENTACION, ETIQUETAS_BANDA, PERFIL, PRECIOS, NOMBRE, PREGUNTA_LIMPIA } from "./instrumento.js?v=1.2.6";
+import { temaActual } from "./tema.js?v=1.2.6";
+import { puntuar } from "./puntaje.js?v=1.2.6";
+import { CONFIG } from "./config.js?v=1.2.6";
+import { evento, guardarResultado, pedirDesglose, PRIMERO_CAMINO, LOCAL, DE_COMUNIDAD } from "./datos.js?v=1.2.6";
+import { ic, esc } from "./util.js?v=1.2.6";
 
 // ---------- enlaces (todo va en el #, nada se lee de un servidor) ----------
 // #r=<código> abre el resultado; #d=<código> abre el desglose.
@@ -268,15 +268,16 @@ export function mostrarDesglose(main, S, { alRepetir }) {
   const nivel = NIVELES.find((n) => n.id === R.nivel);
   const okDe = (ops) => ops.find((o) => o.ok);
   const elegida = (ops, i) => (i === undefined ? null : ops[i] || null);
+  const entera = (pr, t) => (pr.encabeza ? `${pr.encabeza.replace(/…$/, "")} ${t}` : t);
 
   const problemas = PANTALLAS.flatMap((p) => p.problemas.map((pr) => {
     const visto = R.detalle[p.id].vistos.includes(pr.id), e = elegida(pr.opciones, S.criterios[pr.id]), crit = !!e?.ok;
     // Si lo marcó, hay un segundo dato: si después eligió bien por qué es un problema. Si no lo marcó, el juego no se lo preguntó.
     const otra = visto && S.criterios[pr.id] === pr.opciones.length, razon = otra ? S.razones?.[pr.id] : "";
-    const meta = visto ? `Lo marcaste · ${otra ? "por otra razón" : crit ? "porqué correcto" : "porqué incorrecto"}` : "No lo marcaste";
+    const meta = visto ? `Lo marcaste · ${otra ? "por otra razón"  : crit ? "porqué correcto" : "porqué incorrecto"}` : "No lo marcaste";
     const cuerpo = visto
-      ? `${otra ? `<p><b>Tu respuesta:</b> otra razón${razon ? `: «${esc(razon)}»` : ""}.</p>` : ""}${e && !crit ? `<p><b>Tu respuesta:</b> ${esc(e.t)}.</p><p class="porque">${esc(e.nota)}</p>` : ""}<p><b>La correcta:</b> ${esc(okDe(pr.opciones).t)}.</p><p class="porque">${pr.criterio}</p>`
-      : `<p>${pr.que}</p><p><b>Por qué es un problema:</b> ${esc(okDe(pr.opciones).t)}.</p><p class="porque">${pr.criterio}</p>`;
+      ? `${otra ? `<p><b>Tu respuesta:</b> otra razón${razon ? `: «${esc(razon)}»` : ""}.</p>` : ""}${e && !crit ? `<p><b>Tu respuesta:</b> ${esc(entera(pr, e.t))}.</p><p class="porque">${esc(e.nota)}</p>` : ""}<p><b>La correcta:</b> ${esc(entera(pr, okDe(pr.opciones).t))}.</p><p class="porque">${pr.criterio}</p>`
+      : `<p>${pr.que}</p><p><b>Por qué es un problema:</b> ${esc(entera(pr, okDe(pr.opciones).t))}.</p><p class="porque">${pr.criterio}</p>`;
     return { ok: visto && crit, html: fila(visto && crit, pr.titulo, meta, cuerpo) };
   }));
   const orden = ORDENAR.comprobaciones.map((c) => ({ ok: R.orden[c.id], html: fila(R.orden[c.id], c.t, "", `<p>${c.porque}</p>`) }));
@@ -292,15 +293,18 @@ export function mostrarDesglose(main, S, { alRepetir }) {
   }).join("");
   // La pantalla sin fallas también cuenta (por eso «Ver» suma hasta 4): tiene su fila.
   const limpia = R.detalle.revisar, pLimpia = PANTALLAS.find((p) => p.id === "revisar");
-  const filaLimpia = { ok: limpia.limpiaBien, html: fila(limpia.limpiaBien, "La pantalla «Revisar» no tenía fallas", limpia.limpiaBien ? "No marcaste nada" : `Marcaste ${limpia.falsas === 1 ? "una parte" : limpia.falsas + " partes"}`, `<p>${pLimpia.limpia.texto}</p>`) };
+  // 1.2.6: a quien marcó algo se le abre la conversación. Lo que escribió se muestra solo si es su partida y sigue en esta pestaña.
+  const dijo = S.razones?.limpia || "";
+  const cuerpoLimpia = limpia.limpiaBien ? `<p>${pLimpia.limpia.texto}</p>`
+    : (dijo ? `<p><b>Nos contaste:</b> «${esc(dijo)}»</p>` : "") + PREGUNTA_LIMPIA.resultado.map((t) => `<p>${t}</p>`).join("") + `<p>${dijo ? PREGUNTA_LIMPIA.graciasTexto : PREGUNTA_LIMPIA.gracias}</p>`;
+  const filaLimpia = { ok: limpia.limpiaBien, html: fila(limpia.limpiaBien, "La pantalla «Revisar» no tenía fallas", limpia.limpiaBien ? "No marcaste nada" : `Marcaste ${limpia.falsas === 1 ? "una parte" : limpia.falsas + " partes"}`, cuerpoLimpia) };
   // Tres grupos plegados, con su cuenta. Se abre uno a la vez (grupos y filas), para que no quede una lista interminable.
   // Abre solo el primer grupo que tiene algo para revisar; dentro de cada grupo, lo que hay que revisar va primero.
-  const notas = R.falsas ? `En total marcaste ${R.falsas === 1 ? "una parte que funcionaba" : R.falsas + " partes que funcionaban"}. No restan: solo cuenta marcar algo en la pantalla que estaba bien.` : "";
   let abierto = false;
-  const grupos = [["Las pantallas", [...problemas, filaLimpia], notas], ["El orden", orden, ""], ["Tus frases", frases, ""]].map(([t, filas, nota]) => {
+  const grupos = [["Las pantallas", [...problemas, filaLimpia]], ["El orden", orden], ["Tus frases", frases]].map(([t, filas]) => {
     const bien = filas.filter((x) => x.ok).length, abre = !abierto && bien < filas.length; if (abre) abierto = true;
     const ordenadas = [...filas.filter((x) => !x.ok), ...filas.filter((x) => x.ok)];
-    return `<details class="grupo"${abre ? " open" : ""}><summary><span class="g-t">${t}</span><span class="g-n">${bien} de ${filas.length} bien</span>${ic("chevron", "abre")}</summary><ol class="resp">${ordenadas.map((x) => x.html).join("")}</ol>${nota ? `<p class="nota">${nota}</p>` : ""}</details>`;
+    return `<details class="grupo"${abre ? " open" : ""}><summary><span class="g-t">${t}</span><span class="g-n">${bien} de ${filas.length} bien</span>${ic("chevron", "abre")}</summary><ol class="resp">${ordenadas.map((x) => x.html).join("")}</ol></details>`;
   }).join("");
   const plantilla = CONFIG.plantillaUrl || LOCAL ? `<section class="plantilla" aria-labelledby="dp"><h2 id="dp">${ic("regalo")}${DESGLOSE.plantillaTitulo}</h2>${CONFIG.plantillaUrl ? `<a class="btn p" href="${CONFIG.plantillaUrl}" target="_blank" rel="noopener">${DESGLOSE.plantillaBoton}<span class="sr"> (se abre en una pestaña nueva)</span></a>` : `<p class="mono">Falta cargar el enlace de la plantilla (plantillaUrl en config.js). Este aviso solo se ve en local.</p>`}</section>` : "";
 
