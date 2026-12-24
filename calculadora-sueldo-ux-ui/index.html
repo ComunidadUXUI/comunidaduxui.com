@@ -181,6 +181,13 @@ ol.steps{padding-left:22px;margin:0;display:grid;gap:var(--s2)}
 @media(max-width:720px){.cta{grid-template-columns:minmax(0,1fr)}}
 .cta h2{font-size:clamp(26px,3.5vw,36px)}
 .cta p{margin:var(--s3) 0 0;color:var(--soft);max-width:60ch}
+.nlf{display:grid;gap:var(--s2);margin-top:var(--s2)}
+.nlf label{font-size:15px;font-weight:600;color:var(--ink)}
+.nlrow{display:flex;gap:var(--s2);flex-wrap:wrap}
+.nlrow input{flex:1 1 180px;min-width:0}
+.nlrow .ghost{flex:none}
+.cta .nl-st{margin:0;font-size:14px;color:var(--ink)}
+.nl-st:empty{display:none}
 .acts{display:grid;gap:var(--s3)}
 .acts a{padding-block:10px}
 footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);padding-block:var(--s6);font-size:15px}
@@ -317,7 +324,7 @@ dialog{overscroll-behavior:contain}
 </details>
 </form>
 
-<section class="card res" id="o-card" aria-labelledby="o-lab">
+<section class="card res" id="o-card" data-hj-suppress aria-labelledby="o-lab">
 <h2 class="eyebrow" id="o-lab">Tu tarifa por hora, sin IVA</h2>
 <div class="big" id="o-rate">—</div>
 <p class="usd" id="o-rateu"></p>
@@ -382,7 +389,7 @@ dialog{overscroll-behavior:contain}
 </div>
 </form>
 
-<section class="card res" id="r-card" aria-labelledby="r-lab">
+<section class="card res" id="r-card" data-hj-suppress aria-labelledby="r-lab">
 <h2 class="eyebrow" id="r-lab">Pide entre (bruto)</h2>
 <div class="big rng" id="r-range">—</div>
 <p class="usd" id="r-rangeu"></p>
@@ -453,13 +460,17 @@ dialog{overscroll-behavior:contain}
 </div>
 <div class="acts">
 <a class="btn" data-boton="calc-skool-bloque" href="https://www.skool.com/comunidaduxui/about?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=bloque" target="_blank" rel="noopener">Conocer la comunidad<span class="sr"> (se abre en otra pestaña)</span></a>
-<a class="ghost" data-boton="calc-nl-bloque" href="https://comunidad-uxui.kit.com/fb40f8e711?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=bloque" target="_blank" rel="noopener">Recibir el newsletter Minuto UX<span class="sr"> (se abre en otra pestaña)</span></a>
+<form class="nlf" id="nlf" action="https://app.kit.com/forms/9994514/subscriptions" method="post" novalidate>
+<label for="nl-mail">O recibe Minuto UX, el newsletter: una idea por correo, se lee en un minuto.</label>
+<div class="nlrow"><input id="nl-mail" type="email" name="email_address" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="nl-st" data-hj-suppress><input type="hidden" name="fields[origen]" value="calculadora"><button class="ghost" type="submit">Suscribirme</button></div>
+<p class="nl-st" id="nl-st" role="status"></p>
+</form>
 </div>
 </section>
 </main>
 
-<div class="mbar" id="mbar" aria-hidden="true"><div><small id="mb-l">Tu tarifa por hora</small><b id="mb-v">—</b></div><button type="button" id="mb-go" tabindex="-1">Ver resultado</button></div>
-<div class="sr" aria-live="polite" id="live"></div>
+<div class="mbar" id="mbar" data-hj-suppress aria-hidden="true"><div><small id="mb-l">Tu tarifa por hora</small><b id="mb-v">—</b></div><button type="button" id="mb-go" tabindex="-1">Ver resultado</button></div>
+<div class="sr" aria-live="polite" id="live" data-hj-suppress></div>
 
 <footer><div class="wrap fgrid">
 <div><p class="brand"><img class="logo-c" src="https://comunidaduxui.com/assets/horizontal-texto-negro.svg" alt="Comunidad UXUI" width="150" height="27"><img class="logo-o" src="https://comunidaduxui.com/assets/horizontal-texto-blanco.svg" alt="Comunidad UXUI" width="150" height="27"></p><p class="hint">Fundada por Anita Sevilla Ull.</p></div>
@@ -860,6 +871,16 @@ function copyText(t,st,ok){
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{st.textContent=ok},fail);else fail();
 }
 
+/* Newsletter: alta directa al formulario de Kit «Minuto UX · sitios web», con origen = calculadora (como vocacional, Atlas y podcast). Doble opt-in. */
+$('nlf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('nl-st'),m=$('nl-mail');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){st.textContent='Revisa el correo: parece que falta algo o tiene un error.';m.setAttribute('aria-invalid','true');m.focus();return}
+ m.removeAttribute('aria-invalid');f.setAttribute('aria-busy','true');
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const d=await r.json().catch(()=>({}));
+  if(d.status==='success'){st.textContent='Listo. Te enviamos un correo para confirmar la suscripción.';f.reset();try{registrar('clic_boton','calc-nl-alta')}catch(x){}}
+  else st.textContent='Revisa el correo: parece que falta algo o tiene un error.'}
+ catch(x){st.textContent='No se pudo enviar. Revisa tu conexión e intenta de nuevo.'}
+ f.removeAttribute('aria-busy')});
+
 /* Compartir: solo la calculadora, nunca el resultado */
 const SHARE_URL='https://comunidaduxui.com/calculadora-sueldo-ux-ui/';
 const SHARE_TXT='Calculadora de sueldo y tarifa freelance para diseño UX/UI, con datos de Latinoamérica y España. De Comunidad UXUI:';
@@ -955,6 +976,15 @@ if(UTM_SRC==='miembros'){var cta=document.getElementById('cta');if(cta)cta.hidde
  if(!UTM_SRC){try{if(document.referrer)origen=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}}
  var disp=matchMedia('(max-width: 720px)').matches?'celular':'escritorio';
  registrar=function(ev,det){try{fetch(URL_EVENTOS,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:CLAVE,Authorization:'Bearer '+CLAVE,Prefer:'return=minimal'},body:JSON.stringify({site:'comunidaduxui.com',event:ev,detalle:det?String(det).slice(0,20):null,visita_id:id,origen:origen,dispositivo:disp})}).catch(function(){})}catch(e){}};
+ /* Hotjar (grabaciones y mapas de calor), mismo sitio que Mirada de auditor. A diferencia de la medición propia, usa cookies.
+    No carga con zona horaria europea (ahí la ley pide permiso antes y la página no tiene aviso de cookies), ni en local, ni con ?vista.
+    Los resultados llevan data-hj-suppress: los montos no se graban. Cada clic medido también va a Hotjar como evento. */
+ var EN_EUROPA=(function(){try{return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Africa\/Ceuta|Arctic\/)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return true}})();
+ if(!EN_EUROPA&&!/[?&]vista/.test(location.search)){(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:2609082,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r)})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  var propio=registrar;registrar=function(ev,det){propio(ev,det);try{if(ev==='clic_boton'&&det)window.hj('event',det)}catch(e){}};
+  var paso=function(k){try{window.hj('stateChange',location.pathname.replace(/\/$/,'')+'/'+k)}catch(e){}};
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#t-free,#t-sal');if(t)paso(t.id==='t-sal'?'salario':'tarifa')},true);
+ }
  if(nueva)registrar('visita','calc');
  document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-boton],[data-net],#c-make,#r-copy');if(!b)return;
