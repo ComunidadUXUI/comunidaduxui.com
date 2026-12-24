@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculadora de sueldo y tarifa freelance para diseño UX/UI</title>
+<meta name="description" content="Calcula tu tarifa freelance por hora o el sueldo a pedir en una entrevista de diseño UX/UI. Con datos de Latinoamérica y España, en tu moneda y en dólares.">
+<link rel="canonical" href="https://comunidaduxui.com/calculadora-sueldo-ux-ui/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comunidad UXUI">
+<meta property="og:url" content="https://comunidaduxui.com/calculadora-sueldo-ux-ui/">
+<meta property="og:title" content="Calculadora de sueldo y tarifa para diseño UX/UI">
+<meta property="og:description" content="Elige tu país y tu nivel y obtén tu tarifa freelance por hora o el rango de sueldo para pedir en una entrevista. De Comunidad UXUI.">
+<meta property="og:image" content="https://comunidaduxui.com/calculadora-sueldo-ux-ui/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de sueldo y tarifa freelance para diseño UX/UI, de Comunidad UXUI, con datos de Latinoamérica y España.">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://comunidaduxui.com/calculadora-sueldo-ux-ui/og.png">
+<link rel="icon" href="https://comunidaduxui.com/assets/iso.svg" type="image/svg+xml">
+<link rel="alternate icon" href="https://comunidaduxui.com/assets/favicon.png" type="image/png">
+<meta name="color-scheme" content="light dark">
+<meta name="claude:search" content="Calculadora en español para diseñadores UX/UI que quieren saber cuánto cobrar. Se elige país y nivel, y muestra todo en la moneda local y en dólares. Una pestaña calcula la tarifa por hora como freelance; otra arma el rango y la frase para responder cuando preguntan la expectativa salarial, con datos de mercado de fines de 2026. Los supuestos y las fuentes se abren a pedido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("calc_tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#161513);--ink:light-dark(#161513,#F2EEE6);--soft:light-dark(#4F4B45,#BDB6AA);--card:light-dark(#FFFFFF,#211F1B);--line:light-dark(rgba(22,21,19,.14),rgba(242,238,230,.16));--ctl:light-dark(#857F76,#8C857B);--fill:light-dark(#ECE9E2,#2E2B26);--pink:light-dark(#D81B60,#FF8AB4);--rosa:#D81B60;--rosah:#AD1457;--onrosa:#FFFFFF;--err:light-dark(#B3261E,#FF7A45);--disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--r:4px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#F6F4EF;--ink:#161513;--soft:#4F4B45;--card:#fff;--line:rgba(22,21,19,.14);--ctl:#857F76;--fill:#ECE9E2;--pink:#D81B60;--rosa:#D81B60;--rosah:#B8154F;--onrosa:#fff;--err:#b3261e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161513;--ink:#F2EEE6;--soft:#BDB6AA;--card:#211F1B;--line:rgba(242,238,230,.16);--ctl:#8C857B;--fill:#2E2B26;--pink:#FF8AB4;--rosa:#D81B60;--rosah:#AD1457;--onrosa:#fff;--err:#ff8a80}}:root[data-theme=dark]{--bg:#161513;--ink:#F2EEE6;--soft:#BDB6AA;--card:#211F1B;--line:rgba(242,238,230,.16);--ctl:#8C857B;--fill:#2E2B26;--pink:#FF8AB4;--rosa:#D81B60;--rosah:#AD1457;--onrosa:#fff;--err:#ff8a80}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Raleway,system-ui,sans-serif;letter-spacing:.008em;overflow-x:clip}
+input,select,.mini b,.usd,.big,.mk b,ol.steps,.mbar b,.script,.floor,.insight,.ref,.orig{font-variant-numeric:lining-nums tabular-nums}
+h1,h2{font-family:var(--disp);font-weight:700;line-height:1.14;letter-spacing:.018em;margin:0;text-wrap:balance}
+a,.link{color:var(--ink);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* Encabezado */
+header{padding-block:var(--s5) 0;border-bottom:1px solid var(--line)}
+.barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3) var(--s4);padding-bottom:clamp(28px,5vw,48px)}
+.barra a{display:inline-block}
+.barra img{display:block;width:150px;height:auto}
+.logo-o{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-c{display:none!important}:root:not([data-theme=light]) .logo-o{display:block!important}}
+:root[data-theme=dark] .logo-c{display:none!important}:root[data-theme=dark] .logo-o{display:block!important}
+header h1{font-size:clamp(34px,6vw,56px)}
+header h1+p{margin:var(--s3) 0 0;font-size:clamp(17px,2.4vw,19px);color:var(--soft);max-width:56ch}
+.where{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);align-items:start;margin-top:var(--s5)}
+.nivel{display:grid;gap:var(--s2);max-width:340px}
+.nivel .hint{margin:0}
+.where label{display:grid;gap:var(--s2);font-weight:700;font-size:16px}
+.where select{width:auto;min-width:240px;font-weight:600}
+@media(max-width:520px){.where>*{flex:1 1 100%}.where select{width:100%;min-width:0}}
+.fx{margin:0;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+.fx:empty{display:none}
+.tabs{display:flex;gap:var(--s5);margin-top:var(--s6)}
+.tabs button{font:700 16px Raleway,sans-serif;min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:transparent;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{border-bottom-color:var(--rosa);color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+
+/* Estructura */
+main{padding-block:var(--s6) var(--s7)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s6)}
+@media(max-width:720px){.card{padding:var(--s5)}}
+.res{position:sticky;top:var(--s4)}
+@media(max-width:720px){.res{position:static}}
+
+/* Campos */
+.field{display:grid;gap:var(--s2);margin:0 0 var(--s5)}
+.field>label,.lbl,.seg>legend{font-weight:700;font-size:16px}
+.lbl{margin:0}
+.opt{font-weight:500;color:var(--soft);font-size:14px}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.err{font-size:14px;color:var(--err);margin:0;font-weight:700;display:flex;gap:6px;align-items:baseline}
+.err::before{content:"!";flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--err);color:var(--card);font:800 11px/1 Raleway,sans-serif;transform:translateY(2px)}
+input,select{font:16px Raleway,sans-serif;min-height:48px;padding:10px 16px;border:1.5px solid var(--ctl);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%}
+input[aria-invalid=true]{border:2px solid var(--err)}
+input[aria-invalid=true]:focus-visible,.affix.bad:focus-within{outline-color:var(--err)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.affix{display:flex;align-items:stretch;border:1.5px solid var(--ctl);border-radius:var(--r);background:var(--card);overflow:hidden}
+.affix:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+.affix input{border:0!important;border-radius:0;outline:0;flex:1}
+.affix span{display:flex;align-items:center;padding:0 var(--s4);background:var(--fill);color:var(--soft);font-weight:700;font-size:15px}
+.affix.bad{border:2px solid var(--err)}
+.narrow{max-width:220px}
+.seg{display:flex;flex-wrap:wrap;gap:var(--s2);border:0;padding:0;margin:0}
+.seg.field{margin-bottom:var(--s5)}
+.seg>legend{padding:0;margin-bottom:var(--s2)}
+.seg label{flex:1 1 auto;min-width:96px}
+@media(max-width:520px){.seg:not(.sm) label{flex-basis:100%}}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border:1.5px solid var(--ctl);border-radius:var(--r);font-weight:700;cursor:pointer;background:var(--card);transition:border-color .15s,background-color .15s}
+.seg span:hover{border-color:var(--ink)}
+.seg input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--fill)}
+.seg input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+.seg .hint{flex-basis:100%}
+.seg.sm label{flex:0 0 auto;min-width:0}
+.seg.sm span{min-height:44px;font-size:15px;font-weight:700;padding:0 14px}
+
+/* Desplegables */
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:52px;padding-block:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3);font-weight:700;list-style:none}
+@media(hover:hover){summary:hover{color:var(--soft)}}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:16px;height:16px;margin-top:4px;background:linear-gradient(var(--pink),var(--pink)) center/16px 2px no-repeat,linear-gradient(var(--pink),var(--pink)) center/2px 16px no-repeat}
+details[open]>summary::after{background:linear-gradient(var(--pink),var(--pink)) center/16px 2px no-repeat}
+summary small{display:block;font-weight:500;color:var(--soft);font-size:14px;margin-top:2px}
+.inner{padding:var(--s2) 0 var(--s5)}
+.inner>.field:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s4);align-items:start}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Resultado */
+.eyebrow{font:700 16px/1.4 Raleway,sans-serif;color:var(--soft);margin:0}
+.big{font-family:var(--disp);font-weight:700;letter-spacing:.01em;font-size:clamp(36px,6vw,58px);line-height:1.05;color:var(--pink);margin:var(--s1) 0}
+.big.rng{font-size:clamp(28px,3vw,36px);line-height:1.15}
+.big .nb{white-space:nowrap}
+.big.pend{font:600 17px/1.45 Raleway,sans-serif;color:var(--soft);letter-spacing:0;margin:var(--s2) 0}
+.usd{font-weight:700;font-size:18px;margin:0}
+.orig{font-size:14px;color:var(--soft);margin:var(--s3) 0 0}
+.orig .link,.fx .link,.faq .link{min-height:0;display:inline-block;padding-block:12px;margin-block:-12px;font-size:inherit;color:var(--ink)}
+.floor{margin:var(--s4) 0 0}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:var(--s4) 0 0}
+.mini div{background:var(--fill);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+.mini b{display:block;font-size:18px}
+@media(max-width:440px){.mini{grid-template-columns:minmax(0,1fr)}}
+.mini small{color:var(--soft);font-size:14px;display:block}
+.proj{margin-top:var(--s6)}
+.proj .row{align-items:center}
+.proj .affix{flex:0 1 180px}
+.ref{margin-top:var(--s6)}
+.ref ul{margin:var(--s2) 0;padding-left:20px;display:grid;gap:var(--s1)}
+.insight{margin:var(--s3) 0 0}
+.insight b{color:var(--pink)}
+.sect{margin-top:var(--s5)}
+.ctrl{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);margin-top:var(--s4)}
+.seg.sm>legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:var(--s1)}
+.warn{border-left:3px solid var(--err);background:var(--fill);border-radius:0 var(--r) var(--r) 0;padding:var(--s3) var(--s4);margin:var(--s4) 0 0;font-weight:600}
+.q,.proj .sec{font:700 19px/1.3 var(--disp);letter-spacing:.01em;margin:var(--s6) 0 0}
+.proj .sec{margin:0}
+.ref .q{margin-top:0}
+.tips{margin:var(--s3) 0 0;padding-left:20px;display:grid;gap:var(--s2)}
+.script{background:var(--fill);border-left:3px solid var(--rosa);border-radius:0 var(--r) var(--r) 0;padding:var(--s4);font-size:17px;font-weight:600;margin:var(--s3) 0}
+ol.steps{padding-left:22px;margin:0;display:grid;gap:var(--s2)}
+.mk{display:grid;gap:var(--s2);margin-top:var(--s2)}
+.mk button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s3);text-align:left;font:16px Raleway,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--ctl);border-radius:var(--r);padding:10px 12px;cursor:pointer;min-height:48px;transition:border-color .15s}
+.mk button:hover{border-color:var(--ink)}
+.mk button[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--fill)}
+.mk button[aria-checked=true] b::after{content:" · Elegido";font:700 13px Raleway,sans-serif}
+.mk b{font-size:16px}.mk small{grid-column:1/-1;color:var(--soft);font-size:14px}
+
+/* Botones */
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.btn,.ghost{display:inline-flex;align-items:center;justify-content:center;text-align:center;font:700 16px Raleway,sans-serif;min-height:48px;padding:0 22px;border-radius:var(--r);cursor:pointer;text-decoration:none;transition:background-color .15s,color .15s,transform .1s}
+.btn{border:0;background:var(--rosa);color:var(--onrosa)}
+.btn:hover{background:var(--rosah)}
+.ghost{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.ghost:hover{background:var(--fill);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn:active,.ghost:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.link{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
+.link:hover{text-decoration-thickness:2px}
+
+/* Compartir */
+.share{margin-top:var(--s7)}
+.share .shp{max-width:640px}
+.shp{margin-top:var(--s3);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--fill)}
+.shl{margin-top:var(--s3)}
+.pill{font:700 15px Raleway,sans-serif;min-height:48px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--ctl);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;transition:border-color .15s}
+.pill:hover{border-color:var(--ink)}
+.chk{display:flex;gap:var(--s3);align-items:center;min-height:44px;font-weight:700}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--rosa)}
+.copybox{margin-top:var(--s2);font:inherit;font-size:15px;width:100%;min-height:96px;resize:vertical}
+
+/* Llamado y pie */
+.cta{margin-top:var(--s7);background:var(--fill);color:var(--ink);border-radius:var(--r);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s5);align-items:center}
+@media(max-width:720px){.cta{grid-template-columns:minmax(0,1fr)}}
+.cta h2{font-size:clamp(26px,3.5vw,36px)}
+.cta p{margin:var(--s3) 0 0;color:var(--soft);max-width:60ch}
+.acts{display:grid;gap:var(--s3)}
+.acts a{padding-block:10px}
+footer{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);padding-block:var(--s6);font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:var(--s5)}
+@media(max-width:820px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.brand{margin:0 0 var(--s2)}.brand img{display:block;width:150px;height:auto}
+.fh{font:700 13px Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 var(--s2)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+footer ul{gap:0}
+footer li a,footer li .link{min-height:44px;display:inline-flex;align-items:center}
+.legal{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5)}
+.legal p{margin:0}
+.tema{display:inline-flex;align-items:center;gap:var(--s1)}
+.tema span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-right:var(--s1)}
+.tema button{font:600 13px Raleway,sans-serif;min-height:32px;padding:0 10px;border:1px solid transparent;border-radius:var(--r);background:none;color:var(--soft);cursor:pointer}
+.tema button:hover{color:var(--ink)}
+.tema button[aria-pressed=true]{border-color:var(--line);background:var(--card);color:var(--ink)}
+
+/* Diálogo */
+dialog{border:1px solid var(--line);border-radius:var(--r);padding:0;max-width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000b}
+.dlg{padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,32px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);position:sticky;top:0;z-index:1;background:var(--card);padding-block:clamp(16px,2.5vw,24px);border-bottom:1px solid var(--line)}
+.dlg h2{font-size:28px}.dlg h3{font:700 17px/1.3 Raleway,sans-serif;margin:var(--s5) 0 var(--s2)}
+.dlg ol,.dlg ul{padding-left:20px;margin:0;display:grid;gap:var(--s2);font-size:15px}
+.dlg p{font-size:15px;margin:0}
+.close{font:700 15px Raleway,sans-serif;min-height:48px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--ctl);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.close:hover{border-color:var(--ink)}
+
+/* Barra del celular */
+.mbar{display:none}
+@media(max-width:720px){
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;gap:var(--s3);align-items:center;justify-content:space-between;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0002}
+ .mbar>div{min-width:0}
+ .mbar b{display:block;font-family:var(--disp);font-weight:700;font-size:17px;line-height:1.25;color:var(--pink);overflow-wrap:anywhere}
+ .mbar small{display:block;font-size:13px;color:var(--soft)}
+ .mbar button{font:700 15px Raleway,sans-serif;min-height:48px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--ink);background:transparent;color:var(--ink);flex:none}
+ .mbar.off{display:none}
+ body{padding-bottom:88px}
+ html{scroll-padding-bottom:96px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+select{appearance:none;-webkit-appearance:none;padding-right:48px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px}
+select::-ms-expand{display:none}
+.fxbox{margin:0 0 var(--s5);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--fill)}
+.fxbox .field{margin:0}
+.fxbox .affix span{background:var(--card)}
+.field .fx{margin:0}
+/* Moneda dentro del campo: se ve el código, se abre la lista completa */
+.cursel{position:relative;display:flex;border-left:1.5px solid var(--ctl)}
+.cursel .cur{padding-right:calc(var(--s4) + 16px);color:var(--ink)}
+.cursel::after{content:'';position:absolute;right:var(--s4);top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);color:var(--ink);pointer-events:none}
+.affix .cursel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;min-height:0}
+.cursel:hover .cur{background:var(--line)}
+.cursel:has(select:focus-visible) .cur{box-shadow:inset 0 0 0 3px var(--pink)}
+.fxbox .two{gap:var(--s4);grid-template-columns:1fr}
+.faq{margin-top:var(--s7);max-width:72ch}
+.faq h2{font-size:clamp(24px,3vw,30px)}
+.faq h3{font:700 17px/1.35 Raleway,sans-serif;margin:var(--s5) 0 var(--s2)}
+.faq p{margin:0;color:var(--soft)}
+.affix select{border:0;border-radius:0;min-height:0;width:auto;flex:none;background-color:var(--fill);font-weight:700;color:var(--soft)}
+.affix select:focus-visible{outline:0}
+#c-prev{max-width:420px!important;margin-inline:auto}
+form.card>details:last-child .inner{padding-bottom:0}
+#s-mkd{border-top:0;margin-bottom:var(--s5);border-bottom:1px solid var(--line)}
+#s-mkd>summary{padding-top:0}
+html.lock{overflow:hidden}
+dialog{overscroll-behavior:contain}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de sueldo y tarifa freelance para diseño UX/UI","url":"https://comunidaduxui.com/calculadora-sueldo-ux-ui/","description":"Calcula tu tarifa freelance por hora o el sueldo a pedir en una entrevista de diseño UX/UI. Con datos de Latinoamérica y España, en tu moneda y en dólares.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Comunidad UXUI","url":"https://comunidaduxui.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="barra">
+<a href="https://comunidaduxui.com/" aria-label="Comunidad UXUI, ir a la portada"><img class="logo-c" src="https://comunidaduxui.com/assets/horizontal-texto-negro.svg" alt="" width="150" height="27"><img class="logo-o" src="https://comunidaduxui.com/assets/horizontal-texto-blanco.svg" alt="" width="150" height="27"></a>
+</div>
+<h1>Calculadora de sueldo y tarifa freelance para diseño UX/UI</h1>
+<p>Elige tu país y tu nivel, y calcula tu tarifa por hora como freelance o el sueldo que pedir en una entrevista.</p>
+<div class="where">
+<label for="x-country">Tu país<select id="x-country"></select></label>
+<div class="nivel"><label for="x-lvl">Tu nivel<select id="x-lvl" aria-describedby="x-lvl-h"><option value="junior">Junior · 0 a 2 años</option><option value="mid" selected>Mid · 3 a 5 años</option><option value="senior">Senior · 6 a 9 años</option><option value="lead">Lead · 10 años o más</option></select></label>
+<p class="hint" id="x-lvl-h">¿Vienes de otra profesión? Esa experiencia también cuenta: elige el nivel por lo que ya resuelves, no solo por tus años en UX/UI.</p></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Qué quieres calcular">
+<button role="tab" id="t-free" aria-selected="true" aria-controls="p-free">Tarifa freelance</button>
+<button role="tab" id="t-sal" aria-selected="false" aria-controls="p-sal" tabindex="-1">Expectativa salarial</button>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<!-- FREELANCE -->
+<section id="p-free" role="tabpanel" aria-labelledby="t-free">
+<div class="grid">
+<form class="card" id="ff" autocomplete="off" novalidate>
+<h2 class="sr">Calcula tu tarifa por hora como freelance</h2>
+<div class="field">
+<label for="f-inc">¿Cuánto quieres ganar por mes?</label>
+<p class="hint" id="f-inc-h">Neto, lo que te queda para vivir y ahorrar.</p>
+<div class="affix" id="f-inc-a"><input id="f-inc" inputmode="decimal" aria-describedby="f-inc-h f-inc-e"><div class="cursel"><span class="cur" aria-hidden="true">—</span><select id="x-curs" class="curs" aria-label="Moneda de todos los montos"></select></div></div>
+<p class="err" id="f-inc-e" hidden></p>
+<p class="fx"></p>
+</div>
+<div class="fxbox" id="fxbox" hidden>
+<div class="two">
+<div class="field"><label for="x-cur">Código de tu moneda</label><p class="hint" id="x-cur-h">Tres letras, por ejemplo GTQ o VES.</p><input id="x-cur" maxlength="3" autocomplete="off" aria-describedby="x-cur-h x-cur-e"><p class="err" id="x-cur-e" hidden>Escribe el código de tres letras de tu moneda.</p></div>
+<div class="field"><label for="x-rate">1 USD equivale a</label><p class="hint" id="x-src">Unidades de tu moneda por cada dólar.</p><div class="affix" id="x-rate-a"><input id="x-rate" inputmode="decimal" autocomplete="off" placeholder="Por ejemplo 7,7" aria-describedby="x-src x-rate-e"><span class="cur">—</span></div><p class="err" id="x-rate-e" hidden>Escribe un tipo de cambio mayor que 0.</p></div>
+</div>
+</div>
+<div class="field">
+<label for="f-tax">Impuestos sobre lo que facturas</label>
+<p class="hint" id="f-tax-h"></p>
+<div class="affix narrow"><input id="f-tax" inputmode="decimal" aria-describedby="f-tax-h f-tax-e"><span>%</span></div>
+</div>
+<div class="field">
+<label for="f-cost">Costos de tu trabajo por mes</label>
+<p class="hint" id="f-cost-h">Software, internet, equipo, contador y cuotas fijas de tu régimen.</p>
+<div class="affix" id="f-cost-a"><input id="f-cost" inputmode="decimal" aria-describedby="f-cost-h f-cost-e"><span class="cur">—</span></div>
+<p class="err" id="f-cost-e" hidden></p>
+</div>
+<details id="f-adv">
+<summary><span>Ajustar el cálculo<small id="f-adv-s"></small></span></summary>
+<div class="inner">
+<div class="field"><label for="f-bill">Tiempo facturable</label><p class="hint" id="f-bill-h">El resto se va en buscar clientes y administrar.</p><div class="affix narrow"><input id="f-bill" inputmode="decimal" value="60" aria-describedby="f-bill-h f-bill-e"><span>%</span></div></div>
+<div class="field"><label for="f-mar">Margen</label><p class="hint" id="f-mar-h">Colchón para meses con poco trabajo y para crecer.</p><div class="affix narrow"><input id="f-mar" inputmode="decimal" value="15" aria-describedby="f-mar-h f-mar-e"><span>%</span></div></div>
+<div class="field"><label for="f-off">Semanas libres al año</label><p class="hint" id="f-off-h">Vacaciones, feriados y enfermedad.</p><div class="affix narrow"><input id="f-off" inputmode="numeric" value="5" aria-describedby="f-off-h f-off-e"><span>semanas</span></div></div>
+<div class="field"><label for="f-hw">Horas de trabajo por semana</label><div class="affix narrow"><input id="f-hw" inputmode="numeric" value="40" aria-describedby="f-hw-e"><span>horas</span></div></div>
+<div class="field"><label for="f-pay">Meses de ingreso al año</label><p class="hint" id="f-pay-h">12, o 13 a 14 si quieres sumar aguinaldo o pagas extra.</p><div class="affix narrow"><input id="f-pay" inputmode="numeric" value="12" aria-describedby="f-pay-h f-pay-e"><span>meses</span></div></div>
+</div>
+</details>
+</form>
+
+<section class="card res" id="o-card" aria-labelledby="o-lab">
+<h2 class="eyebrow" id="o-lab">Tu tarifa por hora, sin IVA</h2>
+<div class="big" id="o-rate">—</div>
+<p class="usd" id="o-rateu"></p>
+<p class="orig" id="o-orig"></p>
+<p class="floor" id="o-floor"></p>
+<p class="insight" id="o-ins"></p>
+<div class="mini">
+<div><small>Por día de 8 horas</small><b id="o-day">—</b><small id="o-dayu"></small></div>
+<div><small>A facturar por mes</small><b id="o-month">—</b><small id="o-monthu"></small></div>
+</div>
+<div class="proj field" style="margin-bottom:0">
+<label for="f-proj" class="sec">Precio de un proyecto</label>
+<p class="hint" id="f-proj-h">¿Cuántas horas te lleva?</p>
+<div class="row"><div class="affix" id="f-proj-a"><input id="f-proj" inputmode="numeric" aria-describedby="f-proj-h f-proj-e"><span>horas</span></div><p class="usd" id="o-proj"></p></div>
+<p class="err" id="f-proj-e" hidden></p>
+</div>
+<div class="ref" id="o-ref" hidden></div>
+<div class="sect">
+<details id="o-cardd">
+<summary><span>Tarjeta de tarifas para clientes<small>Imagen con tu tarifa por hora, por día y por proyecto.</small></span></summary>
+<div class="inner">
+<div class="field"><label for="c-name">Tu nombre <span class="opt">(opcional)</span></label><input id="c-name" autocomplete="name" maxlength="40"></div>
+<div class="field"><label for="c-role">Tu rol</label><input id="c-role" value="UX/UI Designer" maxlength="40"></div>
+<div class="field"><label for="c-link">Tu enlace <span class="opt">(opcional)</span></label><p class="hint" id="c-link-h">Portfolio o LinkedIn. Va al pie de la tarjeta.</p><input id="c-link" inputmode="url" autocomplete="url" maxlength="80" aria-describedby="c-link-h"></div>
+<img id="c-prev" alt="" hidden style="display:block;width:100%;max-width:360px;border-radius:var(--r);border:1px solid var(--line)">
+<p class="hint" style="margin-top:var(--s2)">Se arma en tu dispositivo: no se envía a ningún lado.</p>
+<div class="row" style="margin-top:var(--s3)"><button class="btn" type="button" id="c-make">Descargar tarjeta</button></div>
+<p class="hint" id="c-st" role="status" style="margin-top:var(--s2)"></p>
+</div>
+</details>
+<details>
+<summary><span>Cómo se calcula</span></summary>
+<div class="inner"><ol class="steps" id="o-steps"></ol></div>
+</details>
+</div>
+</section>
+</div>
+</section>
+
+<!-- SALARIO -->
+<section id="p-sal" role="tabpanel" aria-labelledby="t-sal" hidden>
+<div class="grid">
+<form class="card" id="fs" autocomplete="off" novalidate>
+<h2 class="sr">Calcula tu expectativa salarial para una entrevista</h2>
+<details id="s-mkd">
+<summary><span>Sueldo de mercado que usamos<small id="s-mk-s"></small></span></summary>
+<div class="inner">
+<p class="hint">Bruto por mes. Elige otro dato, o escribe uno de tu empresa, tu sector o el país al que postulas.</p>
+<p class="lbl" id="s-mk-l" style="margin-top:var(--s4)">Sueldo de mercado para tu nivel</p>
+<div class="mk" id="mk" role="radiogroup" aria-labelledby="s-mk-l"></div>
+<div class="field" style="margin:var(--s5) 0 0"><label for="s-mkt">O escribe otro monto</label><p class="hint" id="s-mkt-h">Si está en dólares, elige USD.</p>
+<div class="affix" id="s-mkt-a"><input id="s-mkt" inputmode="decimal" aria-describedby="s-mkt-h s-mkt-e"><select id="s-mkt-cur" aria-label="Moneda del monto"></select></div>
+<p class="err" id="s-mkt-e" hidden></p></div>
+</div>
+</details>
+<div class="field">
+<label for="s-floor">Lo mínimo que aceptarías <span class="opt">(opcional)</span></label>
+<p class="hint" id="s-floor-h">Bruto por mes. No aparece en tu respuesta. Si el mercado paga menos, el rango parte de aquí.</p>
+<div class="affix" id="s-floor-a"><input id="s-floor" inputmode="decimal" aria-describedby="s-floor-h s-floor-e"><div class="cursel"><span class="cur" aria-hidden="true">—</span><select id="s-curs" class="curs" aria-label="Moneda de todos los montos"></select></div></div>
+<p class="err" id="s-floor-e" hidden></p>
+<p class="fx"></p>
+</div>
+</form>
+
+<section class="card res" id="r-card" aria-labelledby="r-lab">
+<h2 class="eyebrow" id="r-lab">Pide entre (bruto)</h2>
+<div class="big rng" id="r-range">—</div>
+<p class="usd" id="r-rangeu"></p>
+<p class="orig" id="r-orig"></p>
+<div class="ctrl">
+<fieldset class="seg sm"><legend>Período</legend>
+<label><input type="radio" name="s-per" id="s-per-m" value="m" checked><span>Por mes</span></label>
+<label><input type="radio" name="s-per" id="s-per-y" value="y"><span>Por año</span></label>
+</fieldset>
+</div>
+<p class="warn" id="r-warn" hidden></p>
+<h2 class="q">Tips antes de dar tu cifra</h2>
+<ul class="tips">
+<li>Pregunta primero qué rango tienen previsto para el puesto.</li>
+<li>Pregunta qué incluye el paquete además del sueldo.</li>
+<li id="tip-eu" hidden>En la Unión Europea, una directiva de 2023 obliga a informarte el rango antes de la entrevista y prohíbe preguntarte tu sueldo anterior. En España su aplicación todavía está en curso.</li>
+</ul>
+<h3 class="q">Si insisten en una cifra</h3>
+<div class="script" id="r-script">—</div>
+<div class="row"><button class="btn" id="r-copy" type="button">Copiar respuesta</button><span class="hint" id="r-copied" role="status"></span></div>
+<div class="sect">
+<details>
+<summary><span>Cómo se calcula</span></summary>
+<div class="inner"><ol class="steps" id="r-steps"></ol></div>
+</details>
+</div>
+</section>
+</div>
+</section>
+
+<section class="share" aria-label="Compartir calculadora">
+<button class="ghost" type="button" aria-expanded="false" aria-controls="sh" id="sh-b">Compartir calculadora</button>
+<div class="shp" id="sh" hidden>
+<p class="hint">Se comparte el enlace a la calculadora, nunca tus números.</p>
+<div class="row shl">
+<a class="pill" data-net="wa" href="#" target="_blank" rel="noopener">WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a>
+<a class="pill" data-net="li" href="#" target="_blank" rel="noopener">LinkedIn<span class="sr"> (se abre en otra pestaña)</span></a>
+<a class="pill" data-net="x" href="#" target="_blank" rel="noopener">X<span class="sr"> (se abre en otra pestaña)</span></a>
+<button type="button" class="pill" data-net="copy">Copiar enlace</button>
+<button type="button" class="pill" data-net="native" hidden>Más opciones…</button>
+</div>
+<p class="hint" role="status" id="sh-s" style="margin-top:var(--s2)"></p>
+</div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-t">
+<h2 id="faq-t">Preguntas frecuentes</h2>
+<h3>¿Cómo paso de un sueldo de empleado a una tarifa freelance?</h3>
+<p>No alcanza con dividir tu sueldo por las horas del mes. Como freelance pagas tus vacaciones, tu equipo y tus impuestos, y no todas tus horas se cobran. La calculadora suma esos costos y los reparte solo entre las horas que facturas.</p>
+<h3>¿Qué respondo si me piden bajar el precio?</h3>
+<p>Mantén tu tarifa y ajusta lo que entregas: ofrece quitar etapas o entregables en lugar de hacer el mismo trabajo por menos. Como dice Anita Sevilla Ull, fundadora de Comunidad UXUI: «No te bajo en lo que te cobro, te bajo en lo que te entrego».</p>
+<h3>¿Conviene cobrar por hora o por proyecto?</h3>
+<p>Tu tarifa por hora es la base de los dos. Para cotizar un proyecto, estima cuántas horas te lleva y multiplícalas por tu tarifa. Si el alcance puede cambiar, deja escrito qué incluye el precio.</p>
+<h3>¿Expectativa, pretensión o aspiración salarial: es lo mismo?</h3>
+<p>Sí. Según el país se dice de una forma u otra: en Perú se habla de pretensión salarial y en Chile, de pretensiones de renta. Las tres se refieren a cuánto quieres ganar en el puesto.</p>
+<h3>¿El rango es bruto o neto?</h3>
+<p>Bruto: antes de impuestos y aportes. Si te preguntan cuánto quieres en neto («libre», «en mano» o «líquido», según el país), el número es menor y depende de los descuentos de tu país: confirma de cuál de los dos te hablan. El rango anual son 12 sueldos, sin aguinaldo ni pagas extra.</p>
+<h3>¿Cada cuánto conviene revisar mi tarifa?</h3>
+<p>Cada vez que cambian tus costos o tu nivel, o cuando tu moneda pierde valor frente al dólar. Si en tu país la inflación es alta, revísala más seguido.</p>
+<h3>¿De dónde salen los datos?</h3>
+<p>De encuestas y portales de empleo publicados en noviembre y diciembre de 2026, por país y nivel. Cada fuente está en <button class="link" type="button" data-src>Fuentes y supuestos</button>.</p>
+</section>
+
+<section class="cta" id="cta" aria-labelledby="cta-t">
+<div>
+<h2 id="cta-t">Cobrar más empieza por mostrar cuánto vale tu trabajo</h2>
+<p>Tu número es el punto de partida. Sostenerlo frente a un cliente o en una entrevista es más fácil cuando alguien ya miró tu trabajo y te dio feedback. En Comunidad UXUI compartes lo que haces, recibes devoluciones concretas y llegas a esa conversación sabiendo lo que vale.</p>
+</div>
+<div class="acts">
+<a class="btn" data-boton="calc-skool-bloque" href="https://www.skool.com/comunidaduxui/about?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=bloque" target="_blank" rel="noopener">Conocer la comunidad<span class="sr"> (se abre en otra pestaña)</span></a>
+<a class="ghost" data-boton="calc-nl-bloque" href="https://comunidad-uxui.kit.com/fb40f8e711?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=bloque" target="_blank" rel="noopener">Recibir el newsletter Minuto UX<span class="sr"> (se abre en otra pestaña)</span></a>
+</div>
+</section>
+</main>
+
+<div class="mbar" id="mbar" aria-hidden="true"><div><small id="mb-l">Tu tarifa por hora</small><b id="mb-v">—</b></div><button type="button" id="mb-go" tabindex="-1">Ver resultado</button></div>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<footer><div class="wrap fgrid">
+<div><p class="brand"><img class="logo-c" src="https://comunidaduxui.com/assets/horizontal-texto-negro.svg" alt="Comunidad UXUI" width="150" height="27"><img class="logo-o" src="https://comunidaduxui.com/assets/horizontal-texto-blanco.svg" alt="Comunidad UXUI" width="150" height="27"></p><p class="hint">Fundada por Anita Sevilla Ull.</p></div>
+<nav aria-label="Comunidad"><h2 class="fh">Comunidad</h2><ul>
+<li><a data-boton="calc-skool-pie" href="https://www.skool.com/comunidaduxui/about?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=pie" target="_blank" rel="noopener">Comunidad en Skool<span class="sr"> (se abre en otra pestaña)</span></a></li>
+<li><a data-boton="calc-nl-pie" href="https://comunidad-uxui.kit.com/fb40f8e711?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=pie" target="_blank" rel="noopener">Newsletter Minuto UX<span class="sr"> (se abre en otra pestaña)</span></a></li>
+<li><a data-boton="calc-web-pie" href="https://comunidaduxui.com/?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=pie" target="_blank" rel="noopener">comunidaduxui.com<span class="sr"> (se abre en otra pestaña)</span></a></li>
+</ul></nav>
+<nav aria-label="Redes"><h2 class="fh">Redes</h2><ul>
+<li><a href="https://www.instagram.com/comunidaduxui/" target="_blank" rel="noopener">Instagram<span class="sr"> (se abre en otra pestaña)</span></a></li>
+<li><a href="https://www.linkedin.com/company/comunidaduxui" target="_blank" rel="noopener">LinkedIn<span class="sr"> (se abre en otra pestaña)</span></a></li>
+<li><a href="https://www.youtube.com/@ComunidadUXUI" target="_blank" rel="noopener">YouTube<span class="sr"> (se abre en otra pestaña)</span></a></li>
+</ul></nav>
+<nav aria-label="Información"><h2 class="fh">Información</h2><ul>
+<li><button class="link" type="button" id="open-src">Fuentes y supuestos</button></li>
+<li><a href="https://legales.comunidaduxui.com" target="_blank" rel="noopener">Privacidad, términos y cookies<span class="sr"> (se abre en otra pestaña)</span></a></li>
+<li><a href="mailto:anita@comunidaduxui.com">anita@comunidaduxui.com</a></li>
+</ul></nav>
+</div>
+<div class="wrap"><div class="legal"><p class="hint">© 2026 Comunidad UXUI. Los resultados son orientativos y no reemplazan el consejo de un contador.</p>
+<div class="tema" role="group" aria-label="Modo de color"><span aria-hidden="true">Modo</span><button type="button" data-tema="auto" aria-pressed="true">Sistema</button><button type="button" data-tema="light" aria-pressed="false">Claro</button><button type="button" data-tema="dark" aria-pressed="false">Oscuro</button></div></div></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg">
+<div class="dlg-h"><h2 id="dlg-t">Fuentes y supuestos</h2><button class="close" type="button" id="dlg-x">Cerrar</button></div>
+<h3>Datos de mercado</h3><ol id="src-mk"></ol>
+<h3>Método y respuesta</h3><ol id="src-m"></ol>
+<h3>Tipo de cambio</h3><p id="src-fx"></p>
+<h3>Lo que la calculadora no sabe</h3>
+<ul>
+<li>Tus impuestos reales: cambian por país, régimen y monto.</li>
+<li>Tu cliente: el mismo trabajo vale distinto para una startup local que para una empresa del exterior. Esto es tu base, no tu techo.</li>
+<li>Los datos de mercado son estimaciones de encuestas, reclutadoras y portales de empleo.</li>
+</ul>
+<h3>Revisadas y descartadas</h3><ul id="src-no"></ul>
+</div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const C={
+ AR:{n:'Argentina',cur:'ARS',r:1655,lc:'es-AR',s:'Banco Nación, venta minorista, 23 de diciembre de 2026 (Ámbito). Ese día el dólar MEP estaba 2,2 % más alto.',tz:/Argentina|Buenos_Aires|Cordoba|Mendoza|Catamarca|Jujuy|Rosario/,tax:0,th:'Monotributo: deja 0 % y suma la cuota en «Costos de tu trabajo». Responsable inscripto: pon tu porcentaje.'},
+ BO:{n:'Bolivia',cur:'BOB',r:11.69,lc:'es-BO',s:'Referencia de mercado de Dow Jones, cierre del 21 de diciembre de 2026 (Infobae).',tz:/La_Paz/},
+ CL:{n:'Chile',cur:'CLP',r:1017.36,lc:'es-CL',s:'x-rates.com, 23 de diciembre de 2026.',tz:/Santiago|Punta_Arenas/,th:'Por ejemplo, la retención de tu boleta de honorarios.'},
+ CO:{n:'Colombia',cur:'COP',r:3480.24,lc:'es-CO',s:'x-rates.com, 23 de diciembre de 2026.',tz:/Bogota/,th:'Seguridad social de independiente, retención en la fuente e ICA, según tu caso.'},
+ CR:{n:'Costa Rica',cur:'CRC',r:443.82,lc:'es-CR',s:'Promedio de Monex, Banco Central de Costa Rica, 18 de diciembre de 2026 (El Observador).',tz:/Costa_Rica/},
+ EC:{n:'Ecuador',cur:'USD',r:1,lc:'es-EC',s:'',tz:/Guayaquil|Galapagos/},
+ SV:{n:'El Salvador',cur:'USD',r:1,lc:'es-SV',s:'',tz:/El_Salvador/},
+ ES:{n:'España',cur:'EUR',r:0.936121,lc:'es-ES',s:'x-rates.com, 23 de diciembre de 2026.',tz:/Madrid|Canary|Ceuta/,tax:20,off:7,fixed:200,yr:true,th:'Tu IRPF estimado. La cuota de autónomos va en «Costos de tu trabajo».'},
+ MX:{n:'México',cur:'MXN',r:19.9938,lc:'es-MX',s:'x-rates.com, 23 de diciembre de 2026.',tz:/Mexico|Monterrey|Merida|Cancun|Chihuahua|Hermosillo|Mazatlan|Tijuana|Matamoros|Bahia_Banderas/,th:'El ISR de tu régimen, por ejemplo RESICO.'},
+ PA:{n:'Panamá',cur:'USD',r:1,lc:'es-PA',s:'',tz:/Panama/},
+ PY:{n:'Paraguay',cur:'PYG',r:6194.43,lc:'es-PY',s:'Banco Central del Paraguay, referencial interbancario, 23 de diciembre de 2026.',tz:/Asuncion/},
+ PE:{n:'Perú',cur:'PEN',r:3.491,lc:'es-PE',s:'Banco Central de Reserva del Perú, cierre del 22 de diciembre de 2026 (Infobae).',tz:/Lima/,th:'Por ejemplo, la retención de tu recibo por honorarios.'},
+ DO:{n:'República Dominicana',cur:'DOP',r:60.61,lc:'es-DO',s:'Dow Jones, cierre del 21 de diciembre de 2026 (Infobae).',tz:/Santo_Domingo/},
+ UY:{n:'Uruguay',cur:'UYU',r:41.52,lc:'es-UY',s:'Dow Jones, cierre del 21 de diciembre de 2026 (Infobae).',tz:/Montevideo/},
+ XX:{n:'Otro país',cur:'USD',r:1,lc:'es',s:'',tz:/^$/}
+};
+const NAMES={ARS:'pesos',CLP:'pesos',COP:'pesos',MXN:'pesos',UYU:'pesos',DOP:'pesos',PEN:'soles',BOB:'bolivianos',CRC:'colones',PYG:'guaraníes',EUR:'euros',USD:'dólares'};
+const TAXHINT='Si no sabes cuánto, deja 15 % y confírmalo con un contador.';
+
+const UB='UI UX Jobs Board, noviembre de 2026';
+const MK=[
+ {c:'AR',l:'junior',v:26.8e6,lo:21.8e6,hi:31.8e6,per:'y',s:UB},{c:'AR',l:'mid',v:38.45e6,lo:31.8e6,hi:45.1e6,per:'y',s:UB},{c:'AR',l:'senior',v:53.35e6,lo:45.1e6,hi:61.6e6,per:'y',s:UB},{c:'AR',l:'lead',v:61.6e6,from:1,per:'y',s:UB},
+ {c:'CO',l:'junior',v:51.9e6,lo:42.2e6,hi:61.6e6,per:'y',s:UB},{c:'CO',l:'mid',v:74.45e6,lo:61.6e6,hi:87.3e6,per:'y',s:UB},{c:'CO',l:'senior',v:103.15e6,lo:87.3e6,hi:119e6,per:'y',s:UB},{c:'CO',l:'lead',v:119e6,from:1,per:'y',s:UB},
+ {c:'CL',l:'junior',v:14.0e6,lo:11.4e6,hi:16.6e6,per:'y',s:UB},{c:'CL',l:'mid',v:20.05e6,lo:16.6e6,hi:23.5e6,per:'y',s:UB},{c:'CL',l:'senior',v:27.8e6,lo:23.5e6,hi:32.1e6,per:'y',s:UB},{c:'CL',l:'lead',v:32.1e6,from:1,per:'y',s:UB},
+ {c:'PE',l:'junior',v:29500,lo:24000,hi:35000,per:'y',s:UB},{c:'PE',l:'mid',v:42350,lo:35000,hi:49700,per:'y',s:UB},{c:'PE',l:'senior',v:58750,lo:49700,hi:67800,per:'y',s:UB},{c:'PE',l:'lead',v:67800,from:1,per:'y',s:UB},
+ {c:'MX',l:'junior',v:34500,lo:27000,hi:38000,per:'m',s:'Talentosy, diciembre de 2026'},{c:'MX',l:'mid',v:63500,lo:49500,hi:73500,per:'m',s:'Talentosy, diciembre de 2026'},
+ {c:'ES',l:'junior',v:24000,per:'y',s:'Encuesta uiFromMars 2026, UX/UI'},{c:'ES',l:'mid',v:29000,per:'y',s:'Encuesta uiFromMars 2026, UX/UI'},{c:'ES',l:'senior',v:36625,per:'y',s:'Encuesta uiFromMars 2026, UX/UI'},
+ {c:'ES',l:'junior',v:28000,per:'y',s:'Encuesta uiFromMars 2026, Product Design'},{c:'ES',l:'mid',v:37000,per:'y',s:'Encuesta uiFromMars 2026, Product Design'},{c:'ES',l:'senior',v:45000,per:'y',s:'Encuesta uiFromMars 2026, Product Design'},
+ {c:'ES',l:'junior',v:23850,lo:18700,hi:29000,per:'y',s:UB},{c:'ES',l:'mid',v:34950,lo:29000,hi:40900,per:'y',s:UB},{c:'ES',l:'senior',v:47650,lo:40900,hi:54400,per:'y',s:UB},{c:'ES',l:'lead',v:54400,from:1,per:'y',s:UB}
+];
+const FR={
+ AR:{s:UB+', a partir de Workana',v:{junior:[20900,29700],mid:[29700,32100],senior:[32100,42500]}},
+ CO:{s:UB,v:{junior:[44500,58400],mid:[58400,82100],senior:[82100,109000]}},
+ ES:{s:UB+', a partir de Malt y otras',v:{junior:[22,27],mid:[27,32],senior:[32,40]}}
+};
+const LV={junior:'Junior',mid:'Mid',senior:'Senior',lead:'Lead'};
+const LVS=['junior','mid','senior','lead'];
+const LAT=['AR','CO','CL','PE','MX'];
+const NET=0.8;
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):NaN};
+const monthly=r=>r.per==='y'?r.v/12:r.v;
+const REG={};
+for(const l of LVS)REG[l]=med(MK.filter(r=>r.l===l&&LAT.includes(r.c)).map(r=>monthly(r)/C[r.c].r));
+
+const SRC_MK=[
+ ['UI UX Jobs Board, sueldos y tarifas de UX designer en Argentina, Colombia, Chile, Perú y España, datos de noviembre de 2026. Cada país lista sus fuentes: Sysarmy, INDEC, INE, INEI, Glassdoor, Indeed, Workana, Malt y otras. Para Lead da solo el piso del rango.','https://uiuxjobsboard.com/salary/ux-designer/argentina'],
+ ['uiFromMars (Cris Busquets), encuesta de salarios de diseño en España 2026: 606 respuestas válidas entre abril y noviembre, publicada el 18 de diciembre de 2026.','https://uifrommars.com/salarios-diseno-espana-2026/'],
+ ['Talentosy, sueldos de UX/UI en México, actualizado el 22 de diciembre de 2026.','https://talentosy.com/en/data/ux-ui-design-salary-in-mexico/'],
+ ['Para países o niveles sin dato propio: mediana en dólares de Argentina, Colombia, Chile, Perú y México, o la relación entre niveles de esa mediana aplicada al dato propio del país.',''],
+ ['El monto neto de arranque en la tarifa freelance es el sueldo bruto de mercado menos 20 %, como estimado de lo que queda neto.','']
+];
+const SRC_M=[
+ ['AIGA, Shel Perkins, «Calculating a freelance rate»: costos anuales ÷ horas facturables + ganancia de 10 a 20 %. Los diseñadores facturan entre 50 y 80 % de su tiempo.','https://www.aiga.org/resources/calculating-a-freelance-rate'],
+ ['Galinsky (Harvard, 2004): el primer número ancla el acuerdo, salvo cuando la otra parte sabe mucho más del mercado.','https://hbswk.hbs.edu/archive/when-to-make-the-first-offer-in-negotiations'],
+ ['Ames y Mason (Journal of Personality and Social Psychology, 2015): un rango que empieza en tu objetivo y sube de 5 a 20 % logra mejores acuerdos que un número solo. La calculadora usa 10 %.','https://www.pon.harvard.edu/daily/negotiation-skills-daily/anchoring-bias-negotiation-get-ahead-range-offer/'],
+ ['Mason, Lee, Wiley y Ames (Journal of Experimental Social Psychology, 2013): las cifras concretas se perciben mejor informadas y reciben contraofertas más altas.','https://business.columbia.edu/press-release/cbs-press-releases/new-research-shows-asking-precise-not-round-number-during'],
+ ['El Español, 21 de julio de 2026, sobre la Directiva (UE) 2023/970 de transparencia salarial.','https://www.elespanol.com/aragon/vivir/20260721/abogados-coinciden-junio-empresas-publiquen-oferta-empleo-poner-salario-trt/1003744327963_0.html']
+];
+const NO=[
+ ['Talently y Revelo (Latinoamérica): no dicen el mes de actualización.','https://talently.tech/en/ux-designer-salary'],
+ ['Payscale y Guía Salarial Adecco (España): datos de 2025.','https://www.payscale.com/research/ES/Job=Senior_UX_Designer/Salary'],
+ ['IT Workers (Chile): datos de abril de 2026.','https://www.itworkers.cl/sueldos/sueldo-ux-designer-chile-2026.html'],
+ ['Vacantes Digitales (Latinoamérica): no explica de dónde salen sus rangos.','https://vacantesdigitales.com/salarios/diseno'],
+ ['Coderhouse (Colombia y España): no dice período ni fecha.','https://www.coderhouse.com/co/sueldos/sueldo-disenador-ux-ui-colombia-2025'],
+ ['UXPA Salary Survey 2024: 67 % de respuestas de EE. UU. y menos de 1 % por país latinoamericano.','https://uxpa.org/wp-content/uploads/sites/9/2024/11/UXPA_SalarySurvey_2024_v1.pdf']
+];
+const li=([t,u])=>`<li>${esc(t)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">Ver fuente<span class="sr">: ${esc(t.split(/[,:(«]/)[0])} (se abre en otra pestaña)</span></a>`:''}</li>`;
+$('src-mk').innerHTML=SRC_MK.map(li).join('');$('src-m').innerHTML=SRC_M.map(li).join('');$('src-no').innerHTML=NO.map(li).join('');
+
+/* Estado */
+$('x-country').innerHTML=Object.entries(C).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+let cc='XX';
+try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';cc=Object.keys(C).find(k=>C[k].tz.test(tz))||'XX'}catch(e){}
+$('x-country').value=cc;
+const K=()=>C[cc];
+const lc=()=>K().lc||'es';
+const NB='\u00A0';
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString(lc(),{maximumFractionDigits:d,useGrouping:'always'}):'—';
+/* Lee números escritos con punto o coma, en el formato del país o en el de EE. UU.
+   Si un separador aparece más de una vez, o una sola vez seguido de exactamente tres cifras, es de miles. */
+const parse=s=>{s=String(s).replace(/[\s\u00A0]/g,'');if(!s||!/\d/.test(s)||!/^-?[\d.,]+$/.test(s))return NaN;
+ const neg=s[0]==='-';if(neg)s=s.slice(1);if(s.includes('-'))return NaN;
+ const nd=(s.match(/\./g)||[]).length,nc=(s.match(/,/g)||[]).length;let dec='';
+ if(nd&&nc){dec=s.lastIndexOf('.')>s.lastIndexOf(',')?'.':',';if((dec==='.'?nd:nc)>1)return NaN}
+ else if(nd===1||nc===1){const c=nd?'.':',',[a,b]=s.split(c);dec=(b.length===3&&a.length>0&&a.length<=3&&a!=='0')?'':c}
+ const g=dec==='.'?',':dec===','?'.':null;
+ if(g)s=s.split(g).join('');else s=s.replace(/[.,]/g,'');
+ if(dec)s=s.replace(dec,'.');
+ const v=parseFloat(s);return isFinite(v)?(neg?-v:v):NaN};
+/* Moneda: por defecto la del país, pero se elige aparte (se puede vivir en un país y cobrar en otra moneda). */
+const CN={ARS:'Peso argentino',BOB:'Boliviano',CLP:'Peso chileno',COP:'Peso colombiano',CRC:'Colón costarricense',DOP:'Peso dominicano',EUR:'Euro',MXN:'Peso mexicano',PEN:'Sol peruano',PYG:'Guaraní',UYU:'Peso uruguayo',USD:'Dólar estadounidense'};
+const CUR={USD:{r:1,s:''}};for(const k in C)if(C[k].cur!=='USD')CUR[C[k].cur]={r:C[k].r,s:C[k].s};
+const CURS_H=Object.keys(CN).sort((a,b)=>CN[a].localeCompare(CN[b],'es')).map(c=>`<option value="${c}">${c} · ${CN[c]}</option>`).join('')+'<option value="otra">Otra moneda</option>';
+document.querySelectorAll('.curs').forEach(s=>s.innerHTML=CURS_H);
+const setCurs=v=>document.querySelectorAll('.curs').forEach(s=>s.value=v);
+/* El panel de «Otra moneda» va debajo del campo de moneda de la pestaña abierta */
+const placeFx=()=>{$(tab==='salario'?'s-curs':'x-curs').closest('.field').after($('fxbox'))};
+let cxUser=false,lastRate=1;
+const other=()=>$('x-curs').value==='otra';
+const curRaw=()=>other()?$('x-cur').value.trim().toUpperCase():$('x-curs').value;
+const okCode=()=>/^[A-Z]{3}$/.test(curRaw());
+const cur=()=>okCode()?curRaw():'USD';
+const rateIn=()=>{const s=$('x-rate').value.trim();const a=parse(s),b=parseFloat(s.replace(/\s/g,'').replace(',','.'));return a>0?a:b};
+const rate=()=>{const c=cur();if(c==='USD')return 1;if(!other()&&CUR[c])return CUR[c].r;const r=rateIn();return r>0?r:1};
+/* De la moneda del país (datos de mercado) a la moneda elegida */
+const fac=()=>cur()===K().cur?1:rate()/K().r;
+const isUSD=()=>cur()==='USD';
+const L=n=>isFinite(n)&&n>0?fmt(n)+NB+cur():'—';
+const U=n=>isFinite(n)&&n>0?fmt(n/rate())+NB+'USD':'';
+const lvl=()=>$('x-lvl').value;
+const radio=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
+const exact=v=>{if(!(v>0))return 0;const e=Math.floor(Math.log10(v))-2,p=Math.pow(10,Math.max(0,e));let m=Math.round(v/p);if(m>=100&&m%5===0)m+=1;return m*p};
+const spokenRange=(lo,hi,code)=>{const nm=NAMES[code]||code,mm=v=>(v/1e6).toLocaleString(lc(),{maximumFractionDigits:2});return lo>=1e6?`${mm(lo)} y ${mm(hi)} millones de ${nm}`:`${fmt(lo)} y ${fmt(hi)} ${nm}`};
+const lab=id=>($(id).labels?.[0]?.textContent||'').replace(/\s*\(opcional\)\s*/,'').trim();
+const srcLink='<button class="link" type="button" data-src>Fuentes y supuestos</button>';
+
+/* Datos de mercado */
+const ownRows=l=>MK.filter(r=>r.c===cc&&r.l===l);
+const rowsFor=l=>{const own=ownRows(l);if(own.length)return own;
+ const base=['mid','senior','junior','lead'].find(x=>ownRows(x).length);
+ if(!base)return [{c:'REG',l,v:REG[l],per:'m',usd:true,s:'Mediana de Latinoamérica, '+UB.replace('UI UX Jobs Board, ','')}];
+ const bv=med(ownRows(base).map(monthly));
+ return [{c:cc,l,v:bv*REG[l]/REG[base],per:'m',est:base,s:`Estimado a partir del sueldo ${LV[base]} de ${K().n}`}]};
+const local=r=>r.usd?r.v*rate():monthly(r)*fac();
+const mktFor=l=>med(rowsFor(l).map(local));
+
+/* Validación */
+let BAD=[];
+const RULES={'f-tax':[0,60,'Escribe un porcentaje entre 0 y 60.'],'f-bill':[10,100,'Escribe un porcentaje entre 10 y 100.'],'f-mar':[0,50,'Escribe un porcentaje entre 0 y 50.'],'f-off':[0,20,'Escribe entre 0 y 20 semanas.'],'f-hw':[1,80,'Escribe entre 1 y 80 horas.'],'f-pay':[12,14,'Escribe 12, 13 o 14.']};
+const DEF={'f-tax':15,'f-bill':60,'f-mar':15,'f-off':5,'f-hw':40,'f-pay':12};
+for(const id in RULES){const e=document.createElement('p');e.className='err';e.id=id+'-e';e.hidden=true;e.textContent=RULES[id][2];$(id).closest('.field').appendChild(e);}
+const mark=(id,show)=>{$(id).setAttribute('aria-invalid',show);$(id).closest('.affix')?.classList.toggle('bad',show)};
+function rv(id){const [mn,mx]=RULES[id];const raw=$(id).value.trim();const v=parse(raw);const ok=raw!==''&&isFinite(v)&&v>=mn&&v<=mx;
+ const show=!ok&&($(id).dataset.u==='1'||raw!=='');$(id+'-e').hidden=!show;mark(id,show);
+ if(!ok)BAD.push(id);
+ return ok?v:(isFinite(v)?Math.min(Math.max(v,mn),mx):(id==='f-tax'?(K().tax??15):id==='f-off'?(K().off??5):DEF[id]))}
+/* Montos y horas: vacío vale 0 si no es obligatorio. Devuelve NaN si hay error. */
+function mv(id,req,hours){const raw=$(id).value.trim(),v=parse(raw);let m='';
+ if(raw===''){if(req)m=id==='f-inc'?'Escribe cuánto quieres ganar por mes.':'Escribe un monto.'}
+ else if(!isFinite(v))m=`Escribe solo números, por ejemplo ${fmt(hours?40:2600000)}.`;
+ else if(v<0)m='Escribe el número sin signo menos.';
+ else if(req&&v===0)m='Escribe un monto mayor que 0.';
+ else if(hours&&(v<1||v>5000))m='Escribe entre 1 y 5.000 horas.';
+ else if(!hours&&v/rate()>1e6)m='Revisa el monto: equivale a más de un millón de dólares por mes.';
+ const show=!!m&&!!$(id).dataset.t;
+ const e=$(id+'-e');if(e){e.textContent=m;e.hidden=!show}mark(id,show);
+ if(m&&!hours)BAD.push(id);
+ return m?NaN:(raw===''?0:v)}
+/* Moneda o tipo de cambio sin definir: no se muestran cifras. */
+function fxPend(){
+ if(!other()||curRaw()==='USD')return '';
+ if(!okCode())return 'Escribe el código de tres letras de tu moneda para ver el resultado.';
+ if(!(rateIn()>0))return `Escribe cuántos ${curRaw()} equivalen a 1${NB}USD para ver el resultado.`;
+ return ''}
+
+/* Montos */
+const money=['f-inc','f-cost','s-floor','s-mkt'];
+const setMoney=(i,v)=>{$(i).value=v>0?fmt(Math.round(v)):''};
+function defaults(only){
+ const k=K(),net=mktFor(lvl())*NET;
+ const d={'f-inc':nice(net),'f-cost':nice(net*0.06+(k.fixed||0)*fac())};
+ if(!only||only.includes('s-mkt'))mkI=null;
+ const blank=!!fxPend();
+ for(const id in d)if(!only||only.includes(id))if(!$(id).dataset.u)blank?$(id).value='':setMoney(id,d[id]);
+}
+function nice(n){if(!(n>0))return 0;const p=Math.max(10,Math.pow(10,Math.floor(Math.log10(n))-1));return Math.round(n/p)*p}
+
+function fxLine(){
+ $('fxbox').hidden=!other();
+ const t=isUSD()||fxPend()?'':`1${NB}USD = ${rate().toLocaleString(lc(),{maximumFractionDigits:rate()<10?3:2,useGrouping:'always'})}${NB}${cur()}`;
+ document.querySelectorAll('.fx').forEach(e=>e.textContent=t);
+}
+/* Pasa los montos que escribió la persona a la moneda nueva */
+function moveTyped(oldRate){
+ if(!(oldRate>0)||fxPend())return;
+ for(const id of money){const e=$(id);if(!e.dataset.u)continue;const v=parse(e.value);if(!(v>0))continue;
+  if(id==='s-mkt'&&$('s-mkt-cur').value==='USD')continue;
+  setMoney(id,v/oldRate*rate())}
+}
+function applyCountry(first){
+ const oldRate=lastRate;
+ cc=$('x-country').value in C?$('x-country').value:'XX';
+ const k=K();
+ if(!cxUser){setCurs(k.cur);if(!first)moveTyped(oldRate)}
+ $('tip-eu').hidden=cc!=='ES';
+ $('f-tax-h').textContent=k.th||TAXHINT;
+ if(!$('f-tax').dataset.u)$('f-tax').value=fmt(k.tax??15);
+ if(!$('f-off').dataset.u)$('f-off').value=fmt(k.off??5);
+ $('f-off-h').textContent=cc==='ES'?'Vacaciones, festivos y enfermedad.':'Vacaciones, feriados y enfermedad.';
+ $(k.yr?'s-per-y':'s-per-m').checked=true;
+ defaults();
+ refresh();
+}
+function refresh(){
+ const cl=okCode()?curRaw():'—';
+ document.querySelectorAll('.cur').forEach(e=>e.textContent=cl);
+ if(other()&&!okCode())document.querySelectorAll('.cursel .cur').forEach(e=>e.textContent='Otra');
+ const sel=$('s-mkt-cur').value||'loc';
+ $('s-mkt-cur').innerHTML=`<option value="loc">${esc(cur())}</option>`+(isUSD()?'':'<option value="USD">USD</option>');
+ $('s-mkt-cur').value=isUSD()?'loc':sel;
+ const badRate=other()&&$('x-rate').value.trim()!==''&&!(rateIn()>0);$('x-rate-e').hidden=!badRate;mark('x-rate',badRate);
+ const badCur=other()&&$('x-cur').value.trim()!==''&&!okCode();$('x-cur-e').hidden=!badCur;mark('x-cur',badCur);
+ const c=cur();
+ $('src-fx').textContent=other()?'Usa el tipo de cambio que escribes.':c==='USD'?'Los montos están en dólares.':`1 USD = ${rate().toLocaleString(lc(),{maximumFractionDigits:6})} ${c}. ${CUR[c].s} Si eliges otra moneda, los datos de mercado se convierten con estos tipos de cambio.`;
+ fxLine();renderMk();calcF();calcS();
+ lastRate=fxPend()?lastRate:rate();
+}
+
+/* Freelance */
+let F={};
+function calcF(){
+ BAD=[];
+ const inc=mv('f-inc',true),cost=mv('f-cost');
+ const tax=rv('f-tax')/100,bill=rv('f-bill')/100,mar=rv('f-mar')/100,off=rv('f-off'),hw=rv('f-hw'),pay=rv('f-pay');
+ const proj=mv('f-proj',false,true);
+ $('f-adv-s').textContent=`${fmt(bill*100)}${NB}% facturable · margen ${fmt(mar*100)}${NB}% · ${fmt(off)} semanas libres · ${fmt(hw)}${NB}h por semana`;
+ const pend=fxPend()||(BAD.length?(BAD[0]==='f-inc'&&$('f-inc').value.trim()===''?'Escribe cuánto quieres ganar por mes para ver tu tarifa.':`Corrige «${lab(BAD[0])}» para ver tu tarifa.`):'');
+ const hours=(52-off)*hw*bill,need=inc*pay+cost*12,withMar=need*(1+mar),gross=withMar/(1-tax);
+ const ok=!pend&&hours>0&&inc>0;
+ /* Sin redondear: la pantalla redondea igual en todas las monedas y el día y el proyecto salen del valor exacto */
+ const r=ok?gross/hours:NaN,floor=ok?need/(1-tax)/hours:NaN,naive=inc/160;
+ const u=!isUSD();
+ const big=$('o-rate');big.classList.toggle('pend',!ok);
+ big.innerHTML=ok?`<span class="nb">${esc(fmt(r)+NB+cur())}</span>`:esc(pend||'—');
+ $('o-rateu').textContent=ok&&u?U(r):'';
+ $('o-orig').innerHTML=ok?($('f-inc').dataset.u?'Con clientes de otro país puedes cobrar más. ':`Con un ingreso típico de ${esc(LV[lvl()])} en ${esc(K().n)}: cámbialo por el tuyo. `)+srcLink:'';
+ $('o-floor').innerHTML=ok?`Tarifa mínima: <b>${esc(L(floor))}</b>${u?' ('+esc(U(floor))+')':''}. Por debajo no cubres lo que quieres ganar.`:'';
+ document.querySelector('#o-card .mini').hidden=!ok;$('o-day').textContent=ok?L(r*8):'—';$('o-dayu').textContent=ok&&u?U(r*8):'';
+ $('o-month').textContent=ok?L(gross/12):'—';$('o-monthu').textContent=ok&&u?U(gross/12):'';
+ $('o-ins').innerHTML=ok&&naive<r?`Si dividieras ${esc(L(inc))} entre 160 horas, cobrarías ${esc(L(naive))} por hora: <b>${fmt((1-naive/r)*100)}${NB}% menos</b> de lo que necesitas.`:'';
+ const ph=proj>0?proj:0;
+ $('f-proj-h').hidden=ok&&ph>0;
+ $('o-proj').textContent=ok&&ph>0?`${L(r*ph)}${u?' ('+U(r*ph)+')':''}, sin IVA`:'';
+ const fr=FR[cc],ff=fac();$('o-ref').hidden=!fr||!ok;
+ if(fr&&ok)$('o-ref').innerHTML=`<h3 class="q">Tarifas publicadas en ${esc(K().n)}, por hora</h3><ul>${['junior','mid','senior'].map(l=>{const t=`${LV[l]}: ${fmt(fr.v[l][0]*ff)} a ${fmt(fr.v[l][1]*ff)}${NB}${cur()}`;return `<li>${l===lvl()?'<b>'+esc(t)+'</b> (tu nivel)':esc(t)}</li>`}).join('')}</ul><p class="hint">${esc(fr.s)}.${ff!==1?` Convertidas a ${esc(cur())}.`:''}${lvl()==='lead'?' No hay tarifas publicadas para Lead.':''}</p>`;
+ $('o-steps').innerHTML=ok?[
+  [`${fmt(hours)} horas facturables al año.`,`(52 − ${fmt(off)} semanas) × ${fmt(hw)}${NB}h × ${fmt(bill*100)}${NB}%.`],
+  [`${L(need)} a cubrir al año.`,`${fmt(inc)} × ${fmt(pay)} + costos × 12. Como freelance nadie te paga vacaciones ni equipo.`],
+  [`${L(withMar)} con ${fmt(mar*100)}${NB}% de margen.`,``],
+  [`${L(gross)} a facturar antes de impuestos.`,`Se divide por (1 − ${fmt(tax*100)}${NB}%). Sin IVA.`],
+  [`÷ ${fmt(hours)} horas = ${L(r)} por hora.`,`La tarifa mínima es el mismo cálculo sin margen.${u?' Los dólares usan el tipo de cambio de tu país.':''}`]
+ ].map(([a,b])=>`<li><b>${esc(a)}</b>${b?' '+esc(b):''}</li>`).join(''):`<li>${esc(pend)}</li>`;
+ $('c-make').disabled=!ok;
+ F={r,ph,ok};mbar();cardPreview();
+}
+
+/* Salario */
+let S={};
+let mkI=null;
+const mkBase=()=>{const rows=rowsFor(lvl());return mkI!=null&&rows[mkI]?local(rows[mkI]):mktFor(lvl())};
+const typedMk=()=>{const v=parse($('s-mkt').value);return v>0?($('s-mkt-cur').value==='USD'&&!isUSD()?v*rate():v):0};
+const mktIn=()=>{const v=mv('s-mkt');if(!isFinite(v))return NaN;return v>0?typedMk():mkBase()};
+function renderMk(){
+ const l=lvl(),rows=rowsFor(l),typed=typedMk(),cv=typed||mkBase();
+ $('mk').innerHTML=rows.map((r,i)=>{const v=local(r);const rg=r.from?'Solo se publica el piso · ':(r.lo!=null?`Rango ${fmt(r.per==='y'?r.lo/12:r.lo)} a ${fmt(r.per==='y'?r.hi/12:r.hi)} · `:'');
+  const on=!typed&&(mkI===i||(mkI==null&&rows.length===1));return `<button type="button" role="radio" data-i="${i}" aria-checked="${on}" tabindex="${on?0:-1}"><b>${r.from?'Desde ':''}${esc(L(v))}</b><span class="hint">${esc(isUSD()?'':U(v))}</span><small>${esc(rg+r.s)}</small></button>`}).join('');
+ const pick=i=>{mkI=i;$('s-mkt').value='';$('s-mkt-cur').value='loc';delete $('s-mkt').dataset.u;mark('s-mkt',false);$('s-mkt-e').hidden=true;renderMk();calcS();};
+ const bs=[...$('mk').querySelectorAll('button')];if(bs.length&&!bs.some(b=>b.tabIndex===0))bs[0].tabIndex=0;
+ $('mk').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);$('mk').querySelector(`[data-i="${b.dataset.i}"]`)?.focus()};
+ $('mk').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(+e.target.dataset.i+d+rows.length)%rows.length;pick(i);$('mk').querySelector(`[data-i="${i}"]`)?.focus()};
+ const def=mktFor(l);
+ $('s-mk-s').textContent=cv>0?(typed?`Escribiste ${L(cv)} por mes`:`${LV[l]}: ${L(cv)} por mes${mkI==null&&rows.length>1?' (mediana de '+rows.length+' datos)':''}`)+' · Cámbialo si postulas a otro país':'Sin dato';
+}
+/* De dónde sale el rango, dicho junto al número. */
+function origS(fromFloor){
+ if(fromFloor)return `Sale de lo mínimo que aceptarías, más 10${NB}%. `;
+ const l=lvl(),rows=rowsFor(l),cv=mktIn(),def=mktFor(l);
+ const same=(a,b)=>Math.round(a)===Math.round(b);
+ if(typedMk())return 'Con el sueldo de mercado que escribiste. ';
+ if(mkI==null&&rows.length>1)return `Mediana de ${rows.length} datos para ${LV[l]} en ${K().n}, publicados en noviembre y diciembre de 2026. `;
+ const hit=mkI!=null&&rows[mkI]?rows[mkI]:rows.find(r=>same(local(r),cv));
+ if(!hit)return same(cv,def)?`Mediana de ${rows.length} datos para ${LV[l]} en ${K().n}, publicados en noviembre y diciembre de 2026. `:'Con el sueldo de mercado que escribiste. ';
+ if(hit.c==='REG')return `Es una estimación: ${cc==='XX'?'para países sin datos propios':'no hay datos publicados de '+K().n+', así que'} usamos la mediana de Latinoamérica para ${LV[l]}, con datos publicados en noviembre y diciembre de 2026. `;
+ if(hit.est)return `Es una estimación: no hay datos publicados de ${LV[l]} en ${K().n}, así que partimos del sueldo ${LV[hit.est]} y de la diferencia entre niveles en Latinoamérica. `;
+ if(hit.from)return `Solo se publica el piso del rango para ${LV[l]} en ${K().n} (${hit.s}): tómalo como lo mínimo, no como tu objetivo. `;
+ return `Datos de ${hit.s}. `;
+}
+function calcS(){
+ BAD=[];
+ const mkt=mktIn(),flo=mv('s-floor'),adj=0,wid=0.1;
+ const pend=fxPend()||(BAD.length?`Corrige «${lab(BAD[0])}» para armar tu respuesta.`:'');
+ const yr=radio('s-per')==='y',k=yr?12:1,inU=false;
+ const fl=flo>0?flo:0,adjM=mkt*(1+adj),floor10=fl*1.1,tgt=Math.max(adjM,floor10);
+ const conv=v=>inU?v/rate():v,code=inU?'USD':cur();
+ /* El anual es el mensual redondeado × 12, para que las dos vistas digan lo mismo */
+ const lo=pend?0:exact(conv(tgt))*k,hi=pend?0:exact(conv(tgt*(1+wid)))*k;
+ const ok=lo>0,fromFloor=ok&&fl>0&&adjM<floor10;
+ const big=$('r-range');big.classList.toggle('pend',!ok);
+ big.innerHTML=ok?`<span class="nb">${esc(fmt(lo))}</span> <span class="nb">a ${esc(fmt(hi)+NB+code)}</span>`:esc(pend||'—');
+ $('r-rangeu').textContent=ok&&!isUSD()?(inU?`${fmt(exact(tgt)*k)} a ${fmt(exact(tgt*(1+wid))*k)}${NB}${cur()}`:`${fmt(exact(tgt/rate())*k)} a ${fmt(exact(tgt*(1+wid)/rate())*k)}${NB}USD`):'';
+ $('r-orig').innerHTML=ok?esc(origS(fromFloor))+srcLink:'';
+ $('r-warn').hidden=!fromFloor;
+ const per=yr?'al año':'por mes';
+ if(fromFloor)$('r-warn').textContent=`Para tu nivel, el mercado paga ${fmt(conv(adjM*k))}${NB}${code} ${per}, menos de lo mínimo que aceptarías. Si no te pagan tu rango, busca puestos o mercados que paguen más.`;
+ $('r-script').textContent=ok?`«${fromFloor?'Para este rol busco':'Por lo que investigué del mercado para este rol, busco'} entre ${spokenRange(lo,hi,code)} brutos ${per}. ¿Está dentro del rango que tienen previsto?»`:'—';
+ $('r-copy').disabled=!ok;
+ $('r-copied').textContent='';$('r-copied').parentElement.querySelectorAll('.copybox').forEach(e=>e.remove());
+ $('r-steps').innerHTML=ok?[
+  [`Sueldo de mercado: ${L(mkt)} por mes.`,`Bruto, para tu nivel y país.`],
+  [`Objetivo: ${L(tgt)} por mes.`,fl>0?`Al menos 10${NB}% sobre lo mínimo que aceptarías.`:''],
+  [`Techo: objetivo + 10${NB}%.`,`Tu objetivo va al principio del rango, no en el medio: el primer número ancla la negociación.`],
+  [`El rango parte del objetivo, redondeado a tres cifras que no terminan en 0 ni en 5.`,`Por ejemplo ${(3.21).toLocaleString(lc())} millones y no ${(3.2).toLocaleString(lc())}: las cifras concretas se toman como mejor informadas.${yr?' Al año es el mensual × 12.':''}`]
+ ].map(([a,b])=>`<li><b>${esc(a)}</b>${b?' '+esc(b):''}</li>`).join(''):`<li>${esc(pend)}</li>`;
+ S={lo,hi,code,ok};mbar();
+}
+
+/* Tarjeta de tarifas */
+async function drawCard(){
+ const r=F.r;if(!F.ok)return null;
+ try{await document.fonts?.ready}catch(e){}
+ try{await Promise.all(['700 76px "Bricolage Grotesque"','700 30px Raleway','500 30px Raleway'].map(f=>document.fonts.load(f)))}catch(e){}
+ const u=!isUSD(),ph=F.ph>0?Math.round(F.ph):0;
+ const name=$('c-name').value.trim(),role=$('c-role').value.trim()||'UX/UI Designer',link=$('c-link').value.trim().replace(/^https?:\/\//,'').replace(/\/$/,'');
+ const rows=[['Día de 8 horas',r*8]];if(ph)rows.push([`Proyecto de ${fmt(ph)} horas`,r*ph]);
+ const W=1080,H=1350,M=80;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const serif='"Bricolage Grotesque", Arial, sans-serif',sans='"Raleway", Arial, sans-serif';
+ const fit=(t,font,max,size)=>{let s=size;do{g.font=font.replace('SZ',s+'px')}while(g.measureText(t).width>max&&--s>10);return s};
+ const top=name?420:340;
+ g.fillStyle='#F6F4EF';g.fillRect(0,0,W,H);g.fillStyle='#161513';g.fillRect(0,0,W,top);g.fillStyle='#D81B60';g.fillRect(M,80,72,8);
+ g.textBaseline='alphabetic';
+ if(name){g.fillStyle='#BDB6AA';g.font=`700 30px ${sans}`;g.fillText('Tarifas',M,170);g.fillStyle='#F2EEE6';fit(name,`700 SZ ${serif}`,W-2*M,80);g.fillText(name,M,270)}
+ else{g.fillStyle='#F2EEE6';fit('Tarifas',`700 SZ ${serif}`,W-2*M,80);g.fillText('Tarifas',M,200)}
+ g.fillStyle='#BDB6AA';const sub=role;fit(sub,`500 SZ ${sans}`,W-2*M,30);g.fillText(sub,M,top-70);
+ let y=top+110;
+ g.fillStyle='#4F4B45';g.font=`700 30px ${sans}`;g.fillText('Por hora',M,y);
+ g.fillStyle='#D81B60';const big=`${fmt(r)} ${cur()}`;fit(big,`700 SZ ${serif}`,W-2*M,120);g.fillText(big,M,y+120);
+ if(u){g.fillStyle='#161513';g.font=`700 36px ${sans}`;g.fillText(`≈ ${fmt(r/rate())} USD por hora`,M,y+185)}
+ y+=u?260:200;
+ for(const [a,v] of rows){g.strokeStyle='#DAD6CE';g.lineWidth=3;g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();
+  g.fillStyle='#4F4B45';g.font=`500 30px ${sans}`;g.fillText(a,M,y+68);
+  const t=`${fmt(v)} ${cur()}`+(u?` · ${fmt(v/rate())} USD`:'');g.fillStyle='#161513';g.textAlign='right';fit(t,`700 SZ ${sans}`,520,32);g.fillText(t,W-M,y+68);g.textAlign='left';y+=110}
+ g.strokeStyle='#DAD6CE';g.lineWidth=3;g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();
+ g.fillStyle='#4F4B45';g.font=`500 26px ${sans}`;g.fillText('Precios sin IVA.',M,y+60);
+ if(link){const fy=H-150;g.fillStyle='#161513';g.fillRect(0,fy,W,150);g.fillStyle='#F2EEE6';fit(link,`700 SZ ${sans}`,W-2*M,34);g.fillText(link,M,fy+88)}
+ const alt=`Tarjeta de tarifas${name?' de '+name:''}, ${role}. Por hora: ${fmt(r)} ${cur()}${u?' (≈ '+fmt(r/rate())+' USD)':''}. `+rows.map(([a,v])=>`${a}: ${fmt(v)} ${cur()}${u?' ('+fmt(v/rate())+' USD)':''}`).join('. ')+`. Precios sin IVA.${link?' Contacto: '+link+'.':''}`;
+ return {cv,alt};
+}
+const cardFile=()=>{const n=$('c-name').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);return 'tarifas'+(n?'-'+n:'')+'.png'};
+let cardT;
+function cardPreview(){if(!$('o-cardd').open)return;clearTimeout(cardT);cardT=setTimeout(async()=>{const o=await drawCard();if(!o){$('c-prev').hidden=true;return}$('c-prev').src=o.cv.toDataURL('image/png');$('c-prev').alt=o.alt;$('c-prev').hidden=false},250)}
+$('o-cardd').addEventListener('toggle',cardPreview);
+for(const id of ['c-name','c-role','c-link'])$(id).addEventListener('input',()=>{$('c-st').textContent='';cardPreview()});
+$('c-make').addEventListener('click',async()=>{const o=await drawCard();if(!o)return;
+ $('c-prev').src=o.cv.toDataURL('image/png');$('c-prev').alt=o.alt;$('c-prev').hidden=false;
+ try{o.cv.toBlob(b=>{if(!b){$('c-st').textContent='No se pudo generar el archivo. Mantén presionada la imagen o haz clic derecho para guardarla.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cardFile();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $('c-st').textContent=`Listo: ${cardFile()} está en tus descargas. Lleva solo tus datos, sin la marca de Comunidad UXUI.`})}
+ catch(e){$('c-st').textContent='No se pudo descargar. Mantén presionada la imagen o haz clic derecho para guardarla.'}});
+
+/* Copiar, con respaldo si el navegador no deja */
+function copyText(t,st,ok){
+ const fail=()=>{st.textContent='No se pudo copiar. Selecciona el texto de abajo y cópialo.';const i=document.createElement('textarea');i.className='copybox';i.readOnly=true;i.rows=3;i.value=t;i.setAttribute('aria-label','Texto para copiar');st.after(i);i.focus();i.select()};
+ st.parentElement.querySelectorAll('.copybox').forEach(e=>e.remove());
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{st.textContent=ok},fail);else fail();
+}
+
+/* Compartir: solo la calculadora, nunca el resultado */
+const SHARE_URL='https://comunidaduxui.com/calculadora-sueldo-ux-ui/';
+const SHARE_TXT='Calculadora de sueldo y tarifa freelance para diseño UX/UI, con datos de Latinoamérica y España. De Comunidad UXUI:';
+const shareUrl=net=>SHARE_URL+'?utm_source='+net+'&utm_medium=compartido&utm_campaign=calculadora';
+{const p=$('sh'),b=$('sh-b'),st=$('sh-s'),e=encodeURIComponent;
+ p.querySelector('[data-net=wa]').href='https://wa.me/?text='+e(SHARE_TXT+' '+shareUrl('whatsapp'));
+ p.querySelector('[data-net=li]').href='https://www.linkedin.com/sharing/share-offsite/?url='+e(shareUrl('linkedin'));
+ p.querySelector('[data-net=x]').href='https://twitter.com/intent/tweet?text='+e(SHARE_TXT)+'&url='+e(shareUrl('x'));
+ b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o)});
+ const nat=p.querySelector('[data-net=native]');if(navigator.share)nat.hidden=false;
+ nat.addEventListener('click',()=>{navigator.share({title:'Calculadora de sueldo y tarifa freelance para diseño UX/UI',text:SHARE_TXT,url:shareUrl('menu')}).catch(x=>{if(x?.name!=='AbortError')st.textContent='No se pudo abrir el menú. Usa WhatsApp, LinkedIn, X o Copiar enlace.'})});
+ p.querySelector('[data-net=copy]').addEventListener('click',()=>copyText(shareUrl('copiado'),st,'Enlace copiado.'));
+ p.querySelector('[data-net=li]').addEventListener('click',()=>copyText(SHARE_TXT+' '+shareUrl('linkedin'),st,'LinkedIn no deja proponer texto: copiamos uno por si quieres pegarlo en tu publicación.'));
+}
+
+/* Barra móvil y anuncio para lectores de pantalla: solo después de que la persona cambie algo. */
+let tab='tarifa',liveT,touched=false;
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{if(e.isTrusted&&e.target.closest('main,header'))touched=true},true);
+function mbar(){
+ const fr=tab==='tarifa',ok=fr?F.ok:S.ok;
+ $('mb-l').textContent=fr?'Tu tarifa por hora':'Pide entre';
+ $('mb-v').textContent=ok?(fr?L(F.r):`${fmt(S.lo)} a${NB}${fmt(S.hi)}${NB}${S.code}`):'Faltan datos';
+ if(!touched)return;
+ clearTimeout(liveT);liveT=setTimeout(()=>{const p=$(fr?'o-rate':'r-range');$('live').textContent=ok?(fr?'Tarifa: ':'Rango: ')+$('mb-v').textContent:p.textContent},1200);
+}
+$('mb-go').addEventListener('click',()=>$(tab==='tarifa'?'o-card':'r-card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+if('IntersectionObserver' in window){let inRes=false,past=false;const upd=()=>$('mbar').classList.toggle('off',inRes||past);
+ const mbObs=new IntersectionObserver(es=>{for(const e of es)if(!e.target.closest('[hidden]'))inRes=e.isIntersecting;upd()},{threshold:0});mbObs.observe($('o-card'));mbObs.observe($('r-card'));
+ const endObs=new IntersectionObserver(es=>{for(const e of es)past=e.isIntersecting||e.boundingClientRect.top<0;upd()},{threshold:0});endObs.observe($('faq'));}
+
+/* Modo de color: control en el pie */
+const temaBtns=[...document.querySelectorAll('[data-tema]')];
+const tema=v=>{if(v==='light'||v==='dark')document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;try{v==='auto'?localStorage.removeItem('calc_tema'):localStorage.setItem('calc_tema',v)}catch(e){}temaBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===v))};
+tema(document.documentElement.dataset.theme||'auto');
+temaBtns.forEach(b=>b.addEventListener('click',()=>tema(b.dataset.tema)));
+
+/* Eventos */
+$('x-country').addEventListener('change',()=>applyCountry(false));
+$('x-lvl').addEventListener('change',()=>{defaults(['f-inc','f-cost','s-mkt']);refresh()});
+document.querySelectorAll('.curs').forEach(s=>s.addEventListener('change',()=>{const old=lastRate;setCurs(s.value);cxUser=s.value!==K().cur;
+ if(other()){$('x-cur').value='';$('x-rate').value='';placeFx();refresh();$('x-cur').focus();return}
+ moveTyped(old);defaults();refresh()}));
+$('x-rate').addEventListener('input',()=>{defaults();refresh()});
+$('x-cur').addEventListener('input',()=>{defaults();refresh()});
+$('x-cur').addEventListener('blur',()=>{$('x-cur').value=$('x-cur').value.trim().toUpperCase();refresh()});
+document.addEventListener('input',e=>{if(e.isTrusted&&e.target.matches('input:not([type=radio]):not([type=checkbox])'))e.target.dataset.u='1'},true);
+for(const id of [...money,'f-proj']){const e=$(id);e.addEventListener('blur',()=>{e.dataset.t='1';const p=parse(e.value);if(isFinite(p)&&p>0&&id!=='f-proj')e.value=fmt(Math.round(p));id.startsWith('s-')?(renderMk(),calcS()):calcF()});}
+for(const id in RULES)$(id).addEventListener('blur',calcF);
+$('ff').addEventListener('input',calcF);
+$('f-proj').addEventListener('input',calcF);
+$('fs').addEventListener('input',()=>{renderMk();calcS()});$('fs').addEventListener('change',()=>{renderMk();calcS()});
+$('s-mkt-cur').addEventListener('change',()=>{$('s-mkt').dataset.u='1'});
+document.querySelectorAll('input[name=s-per]').forEach(e=>e.addEventListener('change',calcS));
+for(const f of [$('ff'),$('fs')])f.addEventListener('submit',e=>e.preventDefault());
+
+$('r-copy').addEventListener('click',()=>copyText($('r-script').textContent.replace(/^«|»$/g,''),$('r-copied'),'Copiado.'));
+
+const dlg=$('dlg');let dlgFrom=null;
+const openSrc=from=>{dlgFrom=from;document.documentElement.classList.add('lock');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+$('open-src').addEventListener('click',e=>openSrc(e.currentTarget));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)openSrc(b)});
+$('dlg-x').addEventListener('click',()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')});
+dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.close)dlg.close()});
+dlg.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(dlgFrom&&document.contains(dlgFrom))dlgFrom.focus();else $('open-src').focus()});
+
+const tabs=[['t-free','p-free','tarifa'],['t-sal','p-sal','salario']];
+function show(k,focus){tab=k;tabs.forEach(([t,p,h])=>{const on=h===k;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on;if(on&&focus)$(t).focus()});$('mbar').classList.remove('off');mbar();placeFx();}
+const go=(h,f)=>{show(h,f);try{history.replaceState(null,'','#'+h)}catch(x){}};
+tabs.forEach(([t,,h],i)=>{$(t).addEventListener('click',()=>go(h));
+ $(t).addEventListener('keydown',e=>{const m={ArrowRight:(i+1)%2,ArrowLeft:(i+1)%2,Home:0,End:1}[e.key];if(m!=null){e.preventDefault();go(tabs[m][2],true)}})});
+const fromHash=()=>{const h=location.hash.slice(1);show(tabs.some(x=>x[2]===h)?h:'tarifa')};
+addEventListener('hashchange',fromHash);fromHash();
+
+applyCountry(true);
+}
+</script>
+<script>
+/* Medición propia: misma tabla site_events que comunidaduxui.com, sin cookies ni datos personales.
+   Solo corre en el dominio real. Visita: detalle «calc». Clics: detalle «calc-…» (máximo 20 caracteres).
+   origen = utm_source si viene en el enlace; si no, el dominio desde el que llegó, o «directo». */
+var registrar=function(){};
+var UTM_SRC=(function(){try{var u=new URLSearchParams(location.search).get('utm_source');if(u){u=u.toLowerCase().slice(0,40);sessionStorage.setItem('calc_src',u);return u}return sessionStorage.getItem('calc_src')}catch(e){return null}})();
+/* Miembros de Skool: ya están adentro, no se les invita a sumarse. */
+if(UTM_SRC==='miembros'){var cta=document.getElementById('cta');if(cta)cta.hidden=true}
+(function(){
+ if(navigator.webdriver||!/(^|\.)comunidaduxui\.com$/.test(location.hostname))return;
+ var URL_EVENTOS='https://ypmowaaxoyuknlmwmyth.supabase.co/rest/v1/site_events';
+ var CLAVE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlwbW93YWF4b3l1a25sbXdteXRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwNzk1ODEsImV4cCI6MjA5MjY1NTU4MX0.r9c_VB5H-kUmICseEc5La-VZ2_jKlAdAuDlWIIVVh1w';
+ var id;try{id=sessionStorage.getItem('visita_calc_id')}catch(e){}
+ var nueva=!id;
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).slice(0,36);try{sessionStorage.setItem('visita_calc_id',id)}catch(e){}}
+ var origen=UTM_SRC||'directo';
+ if(!UTM_SRC){try{if(document.referrer)origen=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}}
+ var disp=matchMedia('(max-width: 720px)').matches?'celular':'escritorio';
+ registrar=function(ev,det){try{fetch(URL_EVENTOS,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:CLAVE,Authorization:'Bearer '+CLAVE,Prefer:'return=minimal'},body:JSON.stringify({site:'comunidaduxui.com',event:ev,detalle:det?String(det).slice(0,20):null,visita_id:id,origen:origen,dispositivo:disp})}).catch(function(){})}catch(e){}};
+ if(nueva)registrar('visita','calc');
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-boton],[data-net],#c-make,#r-copy');if(!b)return;
+  if(b.dataset.boton)return registrar('clic_boton',b.dataset.boton);
+  if(b.id==='c-make')return registrar('clic_boton','calc-tarjeta');
+  if(b.id==='r-copy')return registrar('clic_boton','calc-copiar-frase');
+  if(!b.closest('.shp'))return;
+  registrar('clic_boton','calc-sh-'+b.dataset.net);
+ },true);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
