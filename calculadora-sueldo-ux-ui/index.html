@@ -994,7 +994,7 @@ var UTM_SRC=(function(){try{var u=new URLSearchParams(location.search).get('utm_
 /* Miembros de Skool: ya están adentro, no se les invita a sumarse. */
 if(UTM_SRC==='miembros'){var cta=document.getElementById('cta');if(cta)cta.hidden=true}
 (function(){
- if(navigator.webdriver||!/(^|\.)comunidaduxui\.com$/.test(location.hostname))return;
+ if(navigator.webdriver||/[?&]vista\b/.test(location.search)||!/(^|\.)comunidaduxui\.com$/.test(location.hostname))return;
  var URL_EVENTOS='https://ypmowaaxoyuknlmwmyth.supabase.co/rest/v1/site_events';
  var CLAVE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlwbW93YWF4b3l1a25sbXdteXRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwNzk1ODEsImV4cCI6MjA5MjY1NTU4MX0.r9c_VB5H-kUmICseEc5La-VZ2_jKlAdAuDlWIIVVh1w';
  var id;try{id=sessionStorage.getItem('visita_calc_id')}catch(e){}
