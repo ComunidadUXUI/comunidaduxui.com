@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>Calculadora de sueldo y tarifa freelance para diseño UX/UI</title>
-<meta name="description" content="Calcula tu sueldo o tu tarifa freelance de diseño UX/UI en Argentina, México, Colombia, Chile, Perú, España y toda Latinoamérica. En tu moneda y en dólares.">
+<meta name="description" content="Calcula tu tarifa freelance por hora o tu pretensión salarial en diseño UX/UI: Argentina, México, Colombia, Chile, Perú, España y Latinoamérica.">
 <link rel="canonical" href="https://comunidaduxui.com/calculadora-sueldo-ux-ui/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Comunidad UXUI">
@@ -49,7 +49,20 @@ header h1{font-size:clamp(34px,6vw,56px)}
 header h1+p{margin:var(--s3) 0 0;font-size:clamp(17px,2.4vw,19px);color:var(--soft);max-width:56ch}
 .where{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);align-items:start;margin-top:var(--s5)}
 .nivel{display:grid;gap:var(--s2);max-width:340px}
-.nivel .hint{margin:0}
+.lvl-q{justify-self:start;min-height:32px;font-size:14px;font-weight:600;color:var(--soft)}
+@media(hover:hover){.lvl-q:hover{color:var(--ink)}}
+.lvl-intro{margin-top:var(--s4)!important}
+.lvl-list{list-style:none;padding:0!important;margin:var(--s4) 0 0!important;display:grid;gap:var(--s3)!important}
+.lvl-opt{display:grid;gap:4px;width:100%;text-align:left;font:15px/1.45 Raleway,sans-serif;color:var(--soft);background:var(--fill);border:1.5px solid var(--ctl);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:border-color .15s}
+.lvl-opt b{color:var(--ink);font-size:16px}.lvl-opt b span{font-weight:500;color:var(--soft)}
+@media(hover:hover){.lvl-opt:hover{border-color:var(--ink)}}
+.lvl-opt[aria-pressed="true"]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.lvl-vid{margin-top:var(--s5)!important}
+.yt-btn{gap:10px;padding:0 18px;font-size:15px;max-width:100%}
+.yt-btn span:not(.sr){text-align:left}
+.yt{flex:none;display:inline-block}
+.yt-s{width:21px;height:15px;vertical-align:-2px;margin-right:6px}
+@media(min-width:721px){.grid>.pin{position:sticky}}
 .where label{display:grid;gap:var(--s2);font-weight:700;font-size:16px}
 .where select{width:auto;min-width:240px;font-weight:600}
 @media(max-width:520px){.where>*{flex:1 1 100%}.where select{width:100%;min-width:0}}
@@ -122,7 +135,7 @@ summary small{display:block;font-weight:500;color:var(--soft);font-size:14px;mar
 .big.pend{font:600 17px/1.45 Raleway,sans-serif;color:var(--soft);letter-spacing:0;margin:var(--s2) 0}
 .usd{font-weight:700;font-size:18px;margin:0}
 .orig{font-size:14px;color:var(--soft);margin:var(--s3) 0 0}
-.orig .link,.fx .link,.faq .link{min-height:0;display:inline-block;padding-block:12px;margin-block:-12px;font-size:inherit;color:var(--ink)}
+.orig .link,.fx .link,.faq .link,.tab-sal .link{min-height:0;display:inline-block;padding-block:12px;margin-block:-12px;font-size:inherit;color:var(--ink)}
 .floor{margin:var(--s4) 0 0}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:var(--s4) 0 0}
 .mini div{background:var(--fill);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
@@ -259,10 +272,25 @@ form.card>details:last-child .inner{padding-bottom:0}
 #s-mkd{border-top:0;margin-bottom:var(--s5);border-bottom:1px solid var(--line)}
 #s-mkd>summary{padding-top:0}
 html.lock{overflow:hidden}
+html.lock .mbar{visibility:hidden}
 dialog{overscroll-behavior:contain}
+
+.tab-sal{margin-top:var(--s7);max-width:72ch}
+.tab-sal h2{font-size:clamp(24px,3vw,30px)}
+.tab-sal>p{margin:0 0 var(--s3);color:var(--soft)}
+.tw{overflow-x:auto;margin-block:var(--s2) var(--s3)}
+.tab-sal table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tab-sal th,.tab-sal td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+.tab-sal thead th{font-weight:700;color:var(--soft);font-size:14px}
+.tab-sal .per{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.tab-sal td{text-align:right}.tab-sal thead th:not(:first-child){text-align:right}
+.tw:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:520px){.tab-sal .ss{display:none}.tab-sal table{font-size:13px}.tab-sal th,.tab-sal td{padding-right:6px}}
+.tab-sal th:last-child,.tab-sal td:last-child{padding-right:0}
+.tab-sal .hint{margin:0 0 var(--s4)}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de sueldo y tarifa freelance para diseño UX/UI","url":"https://comunidaduxui.com/calculadora-sueldo-ux-ui/","description":"Calcula tu sueldo o tu tarifa freelance de diseño UX/UI en Argentina, México, Colombia, Chile, Perú, España y toda Latinoamérica. En tu moneda y en dólares.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"es","dateModified":"2026-12-24","audience":{"@type":"Audience","audienceType":"Diseñadores UX/UI de Latinoamérica y España"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Comunidad UXUI","url":"https://comunidaduxui.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto gana un diseñador UX/UI?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del país, del nivel y de si trabajas en relación de dependencia o como freelance. Elige tu país y tu nivel arriba: en «Expectativa salarial» ves el sueldo de mercado de diseño UX/UI y el rango para pedir, y en «Tarifa freelance», cuánto cobrar por hora. Todo en tu moneda y en dólares."}}, {"@type": "Question", "name": "¿Sirve para mi país?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula el sueldo y la tarifa freelance de diseño UX/UI en Argentina, Bolivia, Chile, Colombia, Costa Rica, Ecuador, El Salvador, España, México, Panamá, Paraguay, Perú, República Dominicana y Uruguay. Si vives en otro país, elige «Otro país» y escribe tu moneda. Argentina, Chile, Colombia, España, México y Perú tienen sueldos publicados de diseño UX/UI. En los demás países, y en los niveles sin datos publicados, la calculadora usa la mediana de Latinoamérica y te avisa que es una estimación."}}, {"@type": "Question", "name": "¿Cómo paso de un sueldo de empleado a una tarifa freelance?", "acceptedAnswer": {"@type": "Answer", "text": "No alcanza con dividir tu sueldo por las horas del mes. Como freelance pagas tus vacaciones, tu equipo y tus impuestos, y no todas tus horas se cobran. La calculadora suma esos costos y los reparte solo entre las horas que facturas."}}, {"@type": "Question", "name": "¿Qué respondo si me piden bajar el precio?", "acceptedAnswer": {"@type": "Answer", "text": "Mantén tu tarifa y ajusta lo que entregas: ofrece quitar etapas o entregables en lugar de hacer el mismo trabajo por menos. Como dice Anita Sevilla Ull, fundadora de Comunidad UXUI: «No te bajo en lo que te cobro, te bajo en lo que te entrego»."}}, {"@type": "Question", "name": "¿Conviene cobrar por hora o por proyecto?", "acceptedAnswer": {"@type": "Answer", "text": "Tu tarifa por hora es la base de los dos. Para cotizar un proyecto, estima cuántas horas te lleva y multiplícalas por tu tarifa. Si el alcance puede cambiar, deja escrito qué incluye el precio."}}, {"@type": "Question", "name": "¿Expectativa, pretensión o aspiración salarial: es lo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Según el país se dice de una forma u otra: en Perú se habla de pretensión salarial y en Chile, de pretensiones de renta. Las tres se refieren a cuánto quieres ganar en el puesto."}}, {"@type": "Question", "name": "¿El rango es bruto o neto?", "acceptedAnswer": {"@type": "Answer", "text": "Bruto: antes de impuestos y aportes. Si te preguntan cuánto quieres en neto («libre», «en mano» o «líquido», según el país), el número es menor y depende de los descuentos de tu país: confirma de cuál de los dos te hablan. El rango anual son 12 sueldos, sin aguinaldo ni pagas extra."}}, {"@type": "Question", "name": "¿Cada cuánto conviene revisar mi tarifa?", "acceptedAnswer": {"@type": "Answer", "text": "Cada vez que cambian tus costos o tu nivel, o cuando tu moneda pierde valor frente al dólar. Si en tu país la inflación es alta, revísala más seguido."}}, {"@type": "Question", "name": "¿De dónde salen los datos?", "acceptedAnswer": {"@type": "Answer", "text": "De encuestas y portales de empleo publicados en noviembre y diciembre de 2026, por país y nivel. Cada fuente está en Fuentes y supuestos."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de sueldo y tarifa freelance para diseño UX/UI","url":"https://comunidaduxui.com/calculadora-sueldo-ux-ui/","description":"Calcula tu tarifa freelance por hora o tu pretensión salarial en diseño UX/UI: Argentina, México, Colombia, Chile, Perú, España y Latinoamérica.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"es","dateModified":"2026-12-26","audience":{"@type":"Audience","audienceType":"Diseñadores UX/UI de Latinoamérica y España"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Comunidad UXUI","url":"https://comunidaduxui.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto gana un diseñador UX/UI?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del país, del nivel y de si trabajas como empleado o como freelance. Elige tu país y tu nivel arriba: en «Expectativa salarial» ves el sueldo de mercado de diseño UX/UI y el rango para pedir, y en «Tarifa freelance», cuánto cobrar por hora. Todo en tu moneda y en dólares. Para comparar países, mira la tabla de sueldos por país."}}, {"@type": "Question", "name": "¿Sirve para mi país?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula el sueldo y la tarifa freelance de diseño UX/UI en Argentina, Bolivia, Chile, Colombia, Costa Rica, Ecuador, El Salvador, España, México, Panamá, Paraguay, Perú, República Dominicana y Uruguay. Si vives en otro país, elige «Otro país» y escribe tu moneda. Argentina, Chile, Colombia, Ecuador, España, México, Paraguay, Perú y Uruguay tienen sueldos publicados de diseño UX/UI. En los demás países, la calculadora usa la mediana de Latinoamérica y te avisa que es una estimación."}}, {"@type": "Question", "name": "¿Cómo elijo mi nivel: junior, semi senior, senior o lead?", "acceptedAnswer": {"@type": "Answer", "text": "Por lo que ya resuelves, no solo por tus años en UX/UI. Junior: conoces la teoría y necesitas que te digan qué hacer y cómo. Mid o semi senior: resuelves tus tareas con poca guía, te das cuenta de lo que te falta y sabes dónde buscarlo. Senior: sabes cómo hacer lo que hay que hacer y resuelves solo la mayoría de tus bloqueos. Lead: sabes qué hay que hacer, cuándo y por qué, y ayudas a otras personas a resolver. Si vienes de otra profesión, lo que ya hacías también cuenta, como presentar a clientes, coordinar a otras personas o decidir con poca guía. Los años de cada nivel son una referencia. Para profundizar, mira la transmisión en vivo «Cómo aumentar la seniority en diseño UX/UI» en YouTube."}}, {"@type": "Question", "name": "Las ofertas que veo publican otros números. ¿Cuál tomo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de quién contrata. Pymes, agencias y empresas locales suelen pagar como el mercado general: de ahí sale el rango de la calculadora. Las empresas grandes y los puestos que pasan por una reclutadora pagan más, y las empresas del exterior con trabajo remoto, bastante más. En «Expectativa salarial» ves esos rangos aparte, con su fuente. Además, muchas ofertas no publican el sueldo, otras no aclaran si es bruto o neto, y lo que una empresa ofrece de entrada suele ser menos de lo que conviene pedir."}}, {"@type": "Question", "name": "¿Cómo paso de un sueldo de empleado a una tarifa freelance?", "acceptedAnswer": {"@type": "Answer", "text": "No alcanza con dividir tu sueldo por las horas del mes. Como freelance pagas tus vacaciones, tu equipo y tus impuestos, y no todas tus horas se cobran. La calculadora suma esos costos y los reparte solo entre las horas que facturas."}}, {"@type": "Question", "name": "¿Qué respondo si me piden bajar el precio?", "acceptedAnswer": {"@type": "Answer", "text": "Mantén tu tarifa y ajusta lo que entregas: ofrece quitar etapas o entregables en lugar de hacer el mismo trabajo por menos. Como dice Anita Sevilla Ull, fundadora de Comunidad UXUI: «No te bajo en lo que te cobro, te bajo en lo que te entrego»."}}, {"@type": "Question", "name": "¿Conviene cobrar por hora o por proyecto?", "acceptedAnswer": {"@type": "Answer", "text": "Tu tarifa por hora es la base de los dos. Para cotizar un proyecto, estima cuántas horas te lleva y multiplícalas por tu tarifa. Si el alcance puede cambiar, deja escrito qué incluye el precio."}}, {"@type": "Question", "name": "¿Expectativa, pretensión o aspiración salarial: es lo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Según el país se dice de una forma u otra: en Perú se habla de pretensión salarial y en Chile, de pretensiones de renta. Las tres se refieren a cuánto quieres ganar en el puesto."}}, {"@type": "Question", "name": "¿El rango es bruto o neto?", "acceptedAnswer": {"@type": "Answer", "text": "Bruto: antes de impuestos y aportes. Si te preguntan cuánto quieres en neto («libre», «en mano» o «líquido», según el país), el número es menor y depende de los descuentos de tu país: confirma de cuál de los dos te hablan. El rango anual es el mensual por 12. En España el bruto anual ya incluye las pagas extra, así que compara anual con anual."}}, {"@type": "Question", "name": "¿Cada cuánto conviene revisar mi tarifa?", "acceptedAnswer": {"@type": "Answer", "text": "Cada vez que cambian tus costos o tu nivel, o cuando tu moneda pierde valor frente al dólar. Si en tu país la inflación es alta, revísala más seguido."}}, {"@type": "Question", "name": "¿De dónde salen los datos?", "acceptedAnswer": {"@type": "Answer", "text": "De encuestas, portales de empleo y guías salariales publicados en la segunda mitad de 2026, por país y nivel. Cada fuente está en Fuentes y supuestos."}}]}</script>
 </head>
 <body>
 <header><div class="wrap">
@@ -273,8 +301,8 @@ dialog{overscroll-behavior:contain}
 <p>Elige tu país y tu nivel, y calcula tu tarifa por hora como freelance o el sueldo que pedir en una entrevista.</p>
 <div class="where">
 <label for="x-country">Tu país<select id="x-country"></select></label>
-<div class="nivel"><label for="x-lvl">Tu nivel<select id="x-lvl" aria-describedby="x-lvl-h"><option value="junior">Junior · 0 a 2 años</option><option value="mid" selected>Mid · 3 a 5 años</option><option value="senior">Senior · 6 a 9 años</option><option value="lead">Lead · 10 años o más</option></select></label>
-<p class="hint" id="x-lvl-h">¿Vienes de otra profesión? Esa experiencia también cuenta: elige el nivel por lo que ya resuelves, no solo por tus años en UX/UI.</p></div>
+<div class="nivel"><label for="x-lvl">Tu nivel<select id="x-lvl"><option value="junior">Junior · 0 a 2 años</option><option value="mid" selected>Mid (semi senior) · 3 a 5 años</option><option value="senior">Senior · 6 a 9 años</option><option value="lead">Lead · 10 años o más</option></select></label>
+<button class="link lvl-q" type="button" id="open-lvl" aria-haspopup="dialog" data-boton="calc-nivel-ayuda">¿Cómo elijo mi nivel?</button></div>
 </div>
 <div class="tabs" role="tablist" aria-label="Qué quieres calcular">
 <button role="tab" id="t-free" aria-selected="true" aria-controls="p-free">Tarifa freelance</button>
@@ -309,7 +337,7 @@ dialog{overscroll-behavior:contain}
 </div>
 <div class="field">
 <label for="f-cost">Costos de tu trabajo por mes</label>
-<p class="hint" id="f-cost-h">Software, internet, equipo, contador y cuotas fijas de tu régimen.</p>
+<p class="hint" id="f-cost-h">Software, internet, equipo, contador o gestor, y las cuotas fijas que pagas para poder facturar.</p>
 <div class="affix" id="f-cost-a"><input id="f-cost" inputmode="decimal" aria-describedby="f-cost-h f-cost-e"><span class="cur">—</span></div>
 <p class="err" id="f-cost-e" hidden></p>
 </div>
@@ -326,7 +354,7 @@ dialog{overscroll-behavior:contain}
 </form>
 
 <section class="card res" id="o-card" data-hj-suppress aria-labelledby="o-lab">
-<h2 class="eyebrow" id="o-lab">Tu tarifa por hora, sin IVA</h2>
+<h2 class="eyebrow" id="o-lab">Tu tarifa por hora, sin <span class="iva">IVA</span></h2>
 <div class="big" id="o-rate">—</div>
 <p class="usd" id="o-rateu"></p>
 <p class="orig" id="o-orig"></p>
@@ -338,7 +366,7 @@ dialog{overscroll-behavior:contain}
 </div>
 <div class="proj field" style="margin-bottom:0">
 <label for="f-proj" class="sec">Precio de un proyecto</label>
-<p class="hint" id="f-proj-h">¿Cuántas horas te lleva?</p>
+<p class="hint" id="f-proj-h">¿Cuántas horas te lleva? Suma cada etapa: reuniones, investigación, diseño y cambios.</p>
 <div class="row"><div class="affix" id="f-proj-a"><input id="f-proj" inputmode="numeric" aria-describedby="f-proj-h f-proj-e"><span>horas</span></div><p class="usd" id="o-proj"></p></div>
 <p class="err" id="f-proj-e" hidden></p>
 </div>
@@ -373,7 +401,7 @@ dialog{overscroll-behavior:contain}
 <details id="s-mkd">
 <summary><span>Sueldo de mercado que usamos<small id="s-mk-s"></small></span></summary>
 <div class="inner">
-<p class="hint">Bruto por mes. Elige otro dato, o escribe uno de tu empresa, tu sector o el país al que postulas.</p>
+<p class="hint">Bruto por mes. Elige otro dato, o escribe uno de tu empresa, tu sector o el país donde buscas trabajo.</p>
 <p class="lbl" id="s-mk-l" style="margin-top:var(--s4)">Sueldo de mercado para tu nivel</p>
 <div class="mk" id="mk" role="radiogroup" aria-labelledby="s-mk-l"></div>
 <div class="field" style="margin:var(--s5) 0 0"><label for="s-mkt">O escribe otro monto</label><p class="hint" id="s-mkt-h">Si está en dólares, elige USD.</p>
@@ -383,7 +411,7 @@ dialog{overscroll-behavior:contain}
 </details>
 <div class="field">
 <label for="s-floor">Lo mínimo que aceptarías <span class="opt">(opcional)</span></label>
-<p class="hint" id="s-floor-h">Bruto por mes. No aparece en tu respuesta. Si el mercado paga menos, el rango parte de aquí.</p>
+<p class="hint" id="s-floor-h">Bruto por mes.</p>
 <div class="affix" id="s-floor-a"><input id="s-floor" inputmode="decimal" aria-describedby="s-floor-h s-floor-e"><div class="cursel"><span class="cur" aria-hidden="true">—</span><select id="s-curs" class="curs" aria-label="Moneda de todos los montos"></select></div></div>
 <p class="err" id="s-floor-e" hidden></p>
 <p class="fx"></p>
@@ -402,11 +430,12 @@ dialog{overscroll-behavior:contain}
 </fieldset>
 </div>
 <p class="warn" id="r-warn" hidden></p>
+<div class="ref" id="r-who" hidden></div>
 <h2 class="q">Tips antes de dar tu cifra</h2>
 <ul class="tips">
 <li>Pregunta primero qué rango tienen previsto para el puesto.</li>
 <li>Pregunta qué incluye el paquete además del sueldo.</li>
-<li id="tip-eu" hidden>En la Unión Europea, una directiva de 2023 obliga a informarte el rango antes de la entrevista y prohíbe preguntarte tu sueldo anterior. En España su aplicación todavía está en curso.</li>
+<li id="tip-eu" hidden>En la Unión Europea, la directiva 2023/970 pide que te informen el rango salarial antes de la entrevista y prohíbe preguntarte tu sueldo anterior. Cada país debía incorporarla a su ley antes del 7 de junio de 2026.</li>
 </ul>
 <h3 class="q">Si insisten en una cifra</h3>
 <div class="script" id="r-script">—</div>
@@ -439,10 +468,16 @@ dialog{overscroll-behavior:contain}
 <section class="faq" id="faq" aria-labelledby="faq-t">
 <h2 id="faq-t">Preguntas frecuentes</h2>
 <h3>¿Cuánto gana un diseñador UX/UI?</h3>
-<p>Depende del país, del nivel y de si trabajas en relación de dependencia o como freelance. Elige tu país y tu nivel arriba: en «Expectativa salarial» ves el sueldo de mercado de diseño UX/UI y el rango para pedir, y en «Tarifa freelance», cuánto cobrar por hora. Todo en tu moneda y en dólares.</p>
+<p>Depende del país, del nivel y de si trabajas como empleado o como freelance. Elige tu país y tu nivel arriba: en «Expectativa salarial» ves el sueldo de mercado de diseño UX/UI y el rango para pedir, y en «Tarifa freelance», cuánto cobrar por hora. Todo en tu moneda y en dólares. Para comparar países, mira <a href="#sueldos">la tabla de sueldos por país</a>.</p>
 <h3>¿Sirve para mi país?</h3>
 <p>Calcula el sueldo y la tarifa freelance de diseño UX/UI en Argentina, Bolivia, Chile, Colombia, Costa Rica, Ecuador, El Salvador, España, México, Panamá, Paraguay, Perú, República Dominicana y Uruguay. Si vives en otro país, elige «Otro país» y escribe tu moneda.</p>
-<p>Argentina, Chile, Colombia, España, México y Perú tienen sueldos publicados de diseño UX/UI. En los demás países, y en los niveles sin datos publicados, la calculadora usa la mediana de Latinoamérica y te avisa que es una estimación.</p>
+<p>Argentina, Chile, Colombia, Ecuador, España, México, Paraguay, Perú y Uruguay tienen sueldos publicados de diseño UX/UI. En los demás países, la calculadora usa la mediana de Latinoamérica y te avisa que es una estimación.</p>
+<h3>¿Cómo elijo mi nivel: junior, semi senior, senior o lead?</h3>
+<p>Por lo que ya resuelves, no solo por tus años en UX/UI. Junior: conoces la teoría y necesitas que te digan qué hacer y cómo. Mid o semi senior: resuelves tus tareas con poca guía, te das cuenta de lo que te falta y sabes dónde buscarlo. Senior: sabes cómo hacer lo que hay que hacer y resuelves solo la mayoría de tus bloqueos. Lead: sabes qué hay que hacer, cuándo y por qué, y ayudas a otras personas a resolver.</p>
+<p>Si vienes de otra profesión, lo que ya hacías también cuenta, como presentar a clientes, coordinar a otras personas o decidir con poca guía. Los años de cada nivel son una referencia. Para profundizar, mira la transmisión en vivo <a href="https://www.youtube.com/live/ejPTOxXSeGk" target="_blank" rel="noopener" data-boton="calc-video-faq" class="yt-in"><svg class="yt yt-s" viewBox="0 0 24 17" width="28" height="20" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 2.65A3.02 3.02 0 0 0 21.38.51C19.5 0 12 0 12 0S4.5 0 2.62.51A3.02 3.02 0 0 0 .5 2.65C0 4.54 0 8.5 0 8.5s0 3.96.5 5.85a3.02 3.02 0 0 0 2.12 2.14C4.5 17 12 17 12 17s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 12.46 24 8.5 24 8.5s0-3.96-.5-5.85z"/><path fill="#fff" d="M9.6 12.14 15.86 8.5 9.6 4.86z"/></svg>«Cómo aumentar la seniority en diseño UX/UI» en YouTube<span class="sr"> (se abre en otra pestaña)</span></a>.</p>
+<h3>Las ofertas que veo publican otros números. ¿Cuál tomo?</h3>
+<p>Depende de quién contrata. Pymes, agencias y empresas locales suelen pagar como el mercado general: de ahí sale el rango de la calculadora. Las empresas grandes y los puestos que pasan por una reclutadora pagan más, y las empresas del exterior con trabajo remoto, bastante más. En «Expectativa salarial» ves esos rangos aparte, con su fuente.</p>
+<p>Además, muchas ofertas no publican el sueldo, otras no aclaran si es bruto o neto, y lo que una empresa ofrece de entrada suele ser menos de lo que conviene pedir.</p>
 <h3>¿Cómo paso de un sueldo de empleado a una tarifa freelance?</h3>
 <p>No alcanza con dividir tu sueldo por las horas del mes. Como freelance pagas tus vacaciones, tu equipo y tus impuestos, y no todas tus horas se cobran. La calculadora suma esos costos y los reparte solo entre las horas que facturas.</p>
 <h3>¿Qué respondo si me piden bajar el precio?</h3>
@@ -452,17 +487,41 @@ dialog{overscroll-behavior:contain}
 <h3>¿Expectativa, pretensión o aspiración salarial: es lo mismo?</h3>
 <p>Sí. Según el país se dice de una forma u otra: en Perú se habla de pretensión salarial y en Chile, de pretensiones de renta. Las tres se refieren a cuánto quieres ganar en el puesto.</p>
 <h3>¿El rango es bruto o neto?</h3>
-<p>Bruto: antes de impuestos y aportes. Si te preguntan cuánto quieres en neto («libre», «en mano» o «líquido», según el país), el número es menor y depende de los descuentos de tu país: confirma de cuál de los dos te hablan. El rango anual son 12 sueldos, sin aguinaldo ni pagas extra.</p>
+<p>Bruto: antes de impuestos y aportes. Si te preguntan cuánto quieres en neto («libre», «en mano» o «líquido», según el país), el número es menor y depende de los descuentos de tu país: confirma de cuál de los dos te hablan. El rango anual es el mensual por 12. En España el bruto anual ya incluye las pagas extra, así que compara anual con anual.</p>
 <h3>¿Cada cuánto conviene revisar mi tarifa?</h3>
 <p>Cada vez que cambian tus costos o tu nivel, o cuando tu moneda pierde valor frente al dólar. Si en tu país la inflación es alta, revísala más seguido.</p>
 <h3>¿De dónde salen los datos?</h3>
-<p>De encuestas y portales de empleo publicados en noviembre y diciembre de 2026, por país y nivel. Cada fuente está en <button class="link" type="button" data-src>Fuentes y supuestos</button>.</p>
+<p>De encuestas, portales de empleo y guías salariales publicados en la segunda mitad de 2026, por país y nivel. Cada fuente está en <button class="link" type="button" data-src>Fuentes y supuestos</button>.</p>
 </section>
+
+<!--TABLA-->
+<section class="tab-sal" id="sueldos" aria-labelledby="sueldos-t">
+<h2 id="sueldos-t">Sueldos de diseño UX/UI por país</h2>
+<p>Sueldo de mercado de diseño UX/UI por nivel, bruto por mes y en moneda local: la mediana de los datos publicados en noviembre y diciembre de 2026. En España, bruto al año. Para Lead solo se publica el piso del rango.</p>
+<details><summary>Ver la tabla por país y nivel</summary>
+<div class="tw" tabindex="0" role="region" aria-label="Tabla de sueldos, se puede desplazar"><table>
+<caption class="sr">Sueldo de mercado de diseño UX/UI por país y nivel</caption>
+<thead><tr><th scope="col">País</th><th scope="col">Junior</th><th scope="col">Mid<span class="ss"> (semi senior)</span></th><th scope="col">Senior</th><th scope="col">Lead <span class="per">desde</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Argentina <span class="per">ARS</span></th><td>2 230 000</td><td>3 200 000</td><td>4 450 000</td><td>5 130 000</td></tr>
+<tr><th scope="row">Chile <span class="per">CLP</span></th><td>1 170 000</td><td>1 670 000</td><td>2 320 000</td><td>2 680 000</td></tr>
+<tr><th scope="row">Colombia <span class="per">COP</span></th><td>4 330 000</td><td>6 200 000</td><td>8 600 000</td><td>9 920 000</td></tr>
+<tr><th scope="row">Ecuador <span class="per">USD</span></th><td>1 130</td><td>1 610</td><td>2 230</td><td>2 580</td></tr>
+<tr><th scope="row">España <span class="per">EUR, al año</span></th><td>23 900</td><td>32 000</td><td>42 100</td><td>54 400</td></tr>
+<tr><th scope="row">México <span class="per">MXN</span></th><td>17 100</td><td>24 500</td><td>34 000</td><td>39 300</td></tr>
+<tr><th scope="row">Paraguay <span class="per">PYG</span></th><td>4 010 000</td><td>5 670 000</td><td>7 870 000</td><td>9 080 000</td></tr>
+<tr><th scope="row">Perú <span class="per">PEN</span></th><td>2 460</td><td>3 530</td><td>4 900</td><td>5 650</td></tr>
+<tr><th scope="row">Uruguay <span class="per">UYU</span></th><td>53 400</td><td>76 700</td><td>106 000</td><td>123 000</td></tr>
+</tbody></table></div>
+<p class="hint">Sin datos publicados: Bolivia, Costa Rica, El Salvador, Panamá y República Dominicana. Para esos países, la calculadora usa la mediana de Latinoamérica por mes: Junior 1 150 USD, Mid 1 640 USD, Senior 2 280 USD y Lead desde 2 630 USD. Las fuentes están en <button class="link" type="button" data-src>Fuentes y supuestos</button>.</p>
+</details>
+</section>
+<!--/TABLA-->
 
 <section class="cta" id="cta" aria-labelledby="cta-t">
 <div>
 <h2 id="cta-t">Cobrar más empieza por mostrar cuánto vale tu trabajo</h2>
-<p>Tu número es el punto de partida. Sostenerlo frente a un cliente o en una entrevista es más fácil cuando alguien ya miró tu trabajo y te dio feedback. En Comunidad UXUI compartes lo que haces, recibes devoluciones concretas y llegas a esa conversación sabiendo lo que vale.</p>
+<p>Tu número es el punto de partida. Sostenerlo frente a un cliente o en una entrevista es más fácil cuando alguien ya miró tu trabajo y te dio feedback. En Comunidad UXUI compartes lo que haces, recibes comentarios concretos y llegas a esa conversación sabiendo lo que vale.</p>
 </div>
 <div class="acts">
 <a class="btn" data-boton="calc-skool-bloque" href="https://www.skool.com/comunidaduxui/about?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=bloque" target="_blank" rel="noopener">Conocer la comunidad<span class="sr"> (se abre en otra pestaña)</span></a>
@@ -484,6 +543,7 @@ dialog{overscroll-behavior:contain}
 <li><a data-boton="calc-skool-pie" href="https://www.skool.com/comunidaduxui/about?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=pie" target="_blank" rel="noopener">Comunidad en Skool<span class="sr"> (se abre en otra pestaña)</span></a></li>
 <li><a data-boton="calc-nl-pie" href="https://comunidad-uxui.kit.com/fb40f8e711?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=pie" target="_blank" rel="noopener">Newsletter Minuto UX<span class="sr"> (se abre en otra pestaña)</span></a></li>
 <li><a data-boton="calc-web-pie" href="https://comunidaduxui.com/?utm_source=calculadora&amp;utm_medium=herramienta&amp;utm_content=pie" target="_blank" rel="noopener">comunidaduxui.com<span class="sr"> (se abre en otra pestaña)</span></a></li>
+<li><a data-boton="calc-recursos-pie" href="https://comunidaduxui.com/recursos/">Más recursos gratis de UX/UI</a></li>
 </ul></nav>
 <nav aria-label="Redes"><h2 class="fh">Redes</h2><ul>
 <li><a href="https://www.instagram.com/comunidaduxui/" target="_blank" rel="noopener">Instagram<span class="sr"> (se abre en otra pestaña)</span></a></li>
@@ -496,10 +556,16 @@ dialog{overscroll-behavior:contain}
 <li><a href="mailto:anita@comunidaduxui.com">anita@comunidaduxui.com</a></li>
 </ul></nav>
 </div>
-<div class="wrap"><div class="legal"><p class="hint">© 2026 Comunidad UXUI. Los resultados son orientativos y no reemplazan el consejo de un contador.</p>
+<div class="wrap"><div class="legal"><p class="hint">© <span id="anio">2026</span> Comunidad UXUI. Los resultados son orientativos y no reemplazan el consejo de un contador o gestor.</p>
 <div class="tema" role="group" aria-label="Modo de color"><span aria-hidden="true">Modo</span><button type="button" data-tema="auto" aria-pressed="true">Sistema</button><button type="button" data-tema="light" aria-pressed="false">Claro</button><button type="button" data-tema="dark" aria-pressed="false">Oscuro</button></div></div></div>
 </footer>
 
+<dialog id="dlg-lvl" aria-labelledby="dlg-lvl-t"><div class="dlg">
+<div class="dlg-h"><h2 id="dlg-lvl-t">¿Cómo elijo mi nivel?</h2><button class="close" type="button" id="dlg-lvl-x">Cerrar</button></div>
+<p class="lvl-intro">Por lo que ya resuelves: los años son una referencia. Si vienes de otra profesión, lo que ya hacías también cuenta, como presentar a clientes, coordinar a otras personas o decidir con poca guía.</p>
+<ul class="lvl-list" role="list"><li><button type="button" class="lvl-opt" data-lvl="junior" aria-pressed="false"><b>Junior <span>· 0 a 2 años</span></b><span>Conoces la teoría y necesitas que te digan qué hacer y cómo.</span></button></li><li><button type="button" class="lvl-opt" data-lvl="mid" aria-pressed="false"><b>Mid (semi senior) <span>· 3 a 5 años</span></b><span>Resuelves tus tareas con poca guía: te das cuenta de lo que te falta y sabes dónde buscarlo.</span></button></li><li><button type="button" class="lvl-opt" data-lvl="senior" aria-pressed="false"><b>Senior <span>· 6 a 9 años</span></b><span>Sabes cómo hacer lo que hay que hacer y resuelves solo la mayoría de tus bloqueos.</span></button></li><li><button type="button" class="lvl-opt" data-lvl="lead" aria-pressed="false"><b>Lead <span>· 10 años o más</span></b><span>Sabes qué hay que hacer, cuándo y por qué, y ayudas a otras personas a resolver, con o sin equipo a cargo.</span></button></li></ul>
+<p class="lvl-vid"><a class="ghost yt-btn" href="https://www.youtube.com/live/ejPTOxXSeGk" target="_blank" rel="noopener" data-boton="calc-video-nivel"><svg class="yt" viewBox="0 0 24 17" width="28" height="20" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 2.65A3.02 3.02 0 0 0 21.38.51C19.5 0 12 0 12 0S4.5 0 2.62.51A3.02 3.02 0 0 0 .5 2.65C0 4.54 0 8.5 0 8.5s0 3.96.5 5.85a3.02 3.02 0 0 0 2.12 2.14C4.5 17 12 17 12 17s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 12.46 24 8.5 24 8.5s0-3.96-.5-5.85z"/><path fill="#fff" d="M9.6 12.14 15.86 8.5 9.6 4.86z"/></svg><span>Ver el video: qué distingue a cada nivel</span><span class="sr"> (transmisión en vivo «Cómo aumentar la seniority en diseño UX/UI», en YouTube, se abre en otra pestaña)</span></a></p>
+</div></dialog>
 <dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg">
 <div class="dlg-h"><h2 id="dlg-t">Fuentes y supuestos</h2><button class="close" type="button" id="dlg-x">Cerrar</button></div>
 <h3>Datos de mercado</h3><ol id="src-mk"></ol>
@@ -545,9 +611,13 @@ const MK=[
  {c:'CO',l:'junior',v:51.9e6,lo:42.2e6,hi:61.6e6,per:'y',s:UB},{c:'CO',l:'mid',v:74.45e6,lo:61.6e6,hi:87.3e6,per:'y',s:UB},{c:'CO',l:'senior',v:103.15e6,lo:87.3e6,hi:119e6,per:'y',s:UB},{c:'CO',l:'lead',v:119e6,from:1,per:'y',s:UB},
  {c:'CL',l:'junior',v:14.0e6,lo:11.4e6,hi:16.6e6,per:'y',s:UB},{c:'CL',l:'mid',v:20.05e6,lo:16.6e6,hi:23.5e6,per:'y',s:UB},{c:'CL',l:'senior',v:27.8e6,lo:23.5e6,hi:32.1e6,per:'y',s:UB},{c:'CL',l:'lead',v:32.1e6,from:1,per:'y',s:UB},
  {c:'PE',l:'junior',v:29500,lo:24000,hi:35000,per:'y',s:UB},{c:'PE',l:'mid',v:42350,lo:35000,hi:49700,per:'y',s:UB},{c:'PE',l:'senior',v:58750,lo:49700,hi:67800,per:'y',s:UB},{c:'PE',l:'lead',v:67800,from:1,per:'y',s:UB},
- {c:'MX',l:'junior',v:34500,lo:27000,hi:38000,per:'m',s:'Talentosy, diciembre de 2026'},{c:'MX',l:'mid',v:63500,lo:49500,hi:73500,per:'m',s:'Talentosy, diciembre de 2026'},
+ {c:'MX',l:'junior',v:205500,lo:167000,hi:244000,per:'y',s:UB},{c:'MX',l:'mid',v:294500,lo:244000,hi:345000,per:'y',s:UB},{c:'MX',l:'senior',v:408500,lo:345000,hi:472000,per:'y',s:UB},{c:'MX',l:'lead',v:472000,from:1,per:'y',s:UB},
+ {c:'MX',l:'junior',v:34500,lo:27000,hi:38000,per:'m',alt:1,s:'Talentosy, diciembre de 2026. Empresas grandes o con reclutadora'},{c:'MX',l:'mid',v:63500,lo:49500,hi:73500,per:'m',alt:1,s:'Talentosy, diciembre de 2026. Empresas grandes o con reclutadora'},
+ {c:'UY',l:'junior',v:641000,lo:521000,hi:761000,per:'y',s:UB},{c:'UY',l:'mid',v:920500,lo:761000,hi:1080000,per:'y',s:UB},{c:'UY',l:'senior',v:1275000,lo:1080000,hi:1470000,per:'y',s:UB},{c:'UY',l:'lead',v:1470000,from:1,per:'y',s:UB},
+ {c:'PY',l:'junior',v:48.15e6,lo:40e6,hi:56.3e6,per:'y',s:UB},{c:'PY',l:'mid',v:68.05e6,lo:56.3e6,hi:79.8e6,per:'y',s:UB},{c:'PY',l:'senior',v:94.4e6,lo:79.8e6,hi:109e6,per:'y',s:UB},{c:'PY',l:'lead',v:109e6,from:1,per:'y',s:UB},
+ {c:'EC',l:'junior',v:13500,lo:11000,hi:16000,per:'y',s:UB},{c:'EC',l:'mid',v:19300,lo:16000,hi:22600,per:'y',s:UB},{c:'EC',l:'senior',v:26800,lo:22600,hi:31000,per:'y',s:UB},{c:'EC',l:'lead',v:31000,from:1,per:'y',s:UB},
  {c:'ES',l:'junior',v:24000,per:'y',s:'Encuesta uiFromMars 2026, UX/UI'},{c:'ES',l:'mid',v:29000,per:'y',s:'Encuesta uiFromMars 2026, UX/UI'},{c:'ES',l:'senior',v:36625,per:'y',s:'Encuesta uiFromMars 2026, UX/UI'},
- {c:'ES',l:'junior',v:28000,per:'y',s:'Encuesta uiFromMars 2026, Product Design'},{c:'ES',l:'mid',v:37000,per:'y',s:'Encuesta uiFromMars 2026, Product Design'},{c:'ES',l:'senior',v:45000,per:'y',s:'Encuesta uiFromMars 2026, Product Design'},
+ {c:'ES',l:'junior',v:28000,per:'y',alt:1,s:'Encuesta uiFromMars 2026, puestos de Product Design'},{c:'ES',l:'mid',v:37000,per:'y',alt:1,s:'Encuesta uiFromMars 2026, puestos de Product Design'},{c:'ES',l:'senior',v:45000,per:'y',alt:1,s:'Encuesta uiFromMars 2026, puestos de Product Design'},
  {c:'ES',l:'junior',v:23850,lo:18700,hi:29000,per:'y',s:UB},{c:'ES',l:'mid',v:34950,lo:29000,hi:40900,per:'y',s:UB},{c:'ES',l:'senior',v:47650,lo:40900,hi:54400,per:'y',s:UB},{c:'ES',l:'lead',v:54400,from:1,per:'y',s:UB}
 ];
 const FR={
@@ -555,6 +625,14 @@ const FR={
  CO:{s:UB,v:{junior:[44500,58400],mid:[58400,82100],senior:[82100,109000]}},
  ES:{s:UB+', a partir de Malt y otras',v:{junior:[22,27],mid:[27,32],senior:[32,40]}}
 };
+/* Según quién contrata. No entran en el número principal: se muestran aparte, con su fuente.
+   lv: rango para un nivel; sin lv, el rango es para todos los niveles (la fuente no separa). Montos en la moneda indicada (cu), por mes o por año (per). */
+const WHO={
+ MX:[{k:'big',lv:{junior:[27000,38000],mid:[49500,73500]},per:'m',cu:'MXN',s:'Talentosy, diciembre de 2026'},{k:'big',all:[40000,110000],per:'m',cu:'MXN',s:'Michael Page, Guía Salarial 2027, «Diseñador de Experiencia e Interfaz de usuario»'}],
+ CO:[{k:'big',all:[7e6,16e6],per:'m',cu:'COP',s:'Michael Page, Guía Salarial 2027, «Digital Design UX»'},{k:'big',all:[6e6,13e6],per:'m',cu:'COP',s:'Michael Page, Guía Salarial 2027, «Digital Design UI»'}]
+};
+/* Empresas del exterior: encuesta de Adrián Solca, 44 respuestas de quienes trabajan para empleadores de afuera. Solo se publica la franja de la mediana. */
+const ABROAD={all:[3000,3999],per:'m',cu:'USD',s:'Encuesta de Adrián Solca, noviembre de 2026, 44 respuestas de Latinoamérica'};
 const LV={junior:'Junior',mid:'Mid',senior:'Senior',lead:'Lead'};
 const LVS=['junior','mid','senior','lead'];
 const LAT=['AR','CO','CL','PE','MX'];
@@ -562,13 +640,16 @@ const NET=0.8;
 const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):NaN};
 const monthly=r=>r.per==='y'?r.v/12:r.v;
 const REG={};
-for(const l of LVS)REG[l]=med(MK.filter(r=>r.l===l&&LAT.includes(r.c)).map(r=>monthly(r)/C[r.c].r));
+for(const l of LVS)REG[l]=med(MK.filter(r=>r.l===l&&!r.alt&&LAT.includes(r.c)).map(r=>monthly(r)/C[r.c].r));
 
 const SRC_MK=[
- ['UI UX Jobs Board, sueldos y tarifas de UX designer en Argentina, Colombia, Chile, Perú y España, datos de noviembre de 2026. Cada país lista sus fuentes: Sysarmy, INDEC, INE, INEI, Glassdoor, Indeed, Workana, Malt y otras. Para Lead da solo el piso del rango.','https://uiuxjobsboard.com/salary/ux-designer/argentina'],
- ['uiFromMars (Cris Busquets), encuesta de salarios de diseño en España 2026: 606 respuestas válidas entre abril y noviembre, publicada el 18 de diciembre de 2026.','https://uifrommars.com/salarios-diseno-espana-2026/'],
- ['Talentosy, sueldos de UX/UI en México, actualizado el 22 de diciembre de 2026.','https://talentosy.com/en/data/ux-ui-design-salary-in-mexico/'],
- ['Para países o niveles sin dato propio: mediana en dólares de Argentina, Colombia, Chile, Perú y México, o la relación entre niveles de esa mediana aplicada al dato propio del país.',''],
+ ['UI UX Jobs Board, sueldos y tarifas de UX designer en Argentina, Chile, Colombia, Ecuador, España, México, Paraguay, Perú y Uruguay, datos de noviembre de 2026. Es el número principal. Cada país lista sus fuentes: Sysarmy, INDEC, INE, INEI, Glassdoor, Indeed, Workana, Malt y otras. Para Lead da solo el piso del rango. No aclara si el monto anual incluye aguinaldo, pagas extra o bonos: si los incluye, el mensual de la calculadora queda algo alto.','https://uiuxjobsboard.com/salary/ux-designer/argentina'],
+ ['uiFromMars (Cris Busquets), encuesta de salarios de diseño en España 2026: 606 respuestas válidas entre abril y noviembre, publicada el 18 de diciembre de 2026. UX/UI entra en el número principal; Product Design se muestra aparte.','https://uifrommars.com/salarios-diseno-espana-2026/'],
+ ['Talentosy, sueldos de UX/UI en México, actualizado el 22 de diciembre de 2026. Se muestra como empresas grandes o con reclutadora.','https://talentosy.com/en/data/ux-ui-design-salary-in-mexico/'],
+ ['Michael Page, Guía Salarial 2027, con datos de 2026: diseño UX/UI en Colombia y México. Da un rango para todos los niveles; se muestra como empresas grandes o con reclutadora.','https://www.michaelpage.com.mx/guia-salarial'],
+ ['Adrián Solca, «El trabajo de Diseño en LATAM 2026»: 207 diseñadores de 13 países, encuestados entre el 30 de octubre y el 5 de noviembre de 2026. Se usa para empresas del exterior y para comprobar la mediana de Latinoamérica. Datos abiertos con licencia CC BY 4.0.','https://adriansolca.substack.com/p/el-trabajo-de-diseno-en-latam-2026'],
+ ['Para comparar, sin entrar en el cálculo: UX Argentina, Mapa Laboral UX 2025 (926 respuestas, sueldo neto en dólares). Sus medianas por nivel coinciden con lo que la calculadora da para Argentina.','https://www.uxargentina.com.ar/mapa-2025'],
+ ['Para países o niveles sin dato propio: mediana en dólares de Argentina, Colombia, Chile, Perú y México (UI UX Jobs Board), o la relación entre niveles de esa mediana aplicada al dato propio del país.',''],
  ['El monto neto de arranque en la tarifa freelance es el sueldo bruto de mercado menos 20 %, como estimado de lo que queda neto.','']
 ];
 const SRC_M=[
@@ -576,11 +657,12 @@ const SRC_M=[
  ['Galinsky (Harvard, 2004): el primer número ancla el acuerdo, salvo cuando la otra parte sabe mucho más del mercado.','https://hbswk.hbs.edu/archive/when-to-make-the-first-offer-in-negotiations'],
  ['Ames y Mason (Journal of Personality and Social Psychology, 2015): un rango que empieza en tu objetivo y sube de 5 a 20 % logra mejores acuerdos que un número solo. La calculadora usa 10 %.','https://www.pon.harvard.edu/daily/negotiation-skills-daily/anchoring-bias-negotiation-get-ahead-range-offer/'],
  ['Mason, Lee, Wiley y Ames (Journal of Experimental Social Psychology, 2013): las cifras concretas se perciben mejor informadas y reciben contraofertas más altas.','https://business.columbia.edu/press-release/cbs-press-releases/new-research-shows-asking-precise-not-round-number-during'],
+ ['Directiva (UE) 2023/970 de transparencia retributiva, texto oficial en EUR-Lex.','https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32023L0970'],
  ['El Español, 21 de julio de 2026, sobre la Directiva (UE) 2023/970 de transparencia salarial.','https://www.elespanol.com/aragon/vivir/20260721/abogados-coinciden-junio-empresas-publiquen-oferta-empleo-poner-salario-trt/1003744327963_0.html']
 ];
 const NO=[
  ['Talently y Revelo (Latinoamérica): no dicen el mes de actualización.','https://talently.tech/en/ux-designer-salary'],
- ['Payscale y Guía Salarial Adecco (España): datos de 2025.','https://www.payscale.com/research/ES/Job=Senior_UX_Designer/Salary'],
+ ['Payscale y Guía Salarial Adecco (España): datos de 2025.',''],
  ['IT Workers (Chile): datos de abril de 2026.','https://www.itworkers.cl/sueldos/sueldo-ux-designer-chile-2026.html'],
  ['Vacantes Digitales (Latinoamérica): no explica de dónde salen sus rangos.','https://vacantesdigitales.com/salarios/diseno'],
  ['Coderhouse (Colombia y España): no dice período ni fecha.','https://www.coderhouse.com/co/sueldos/sueldo-disenador-ux-ui-colombia-2025'],
@@ -600,7 +682,7 @@ const NB='\u00A0';
 const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString(lc(),{maximumFractionDigits:d,useGrouping:'always'}):'—';
 /* Lee números escritos con punto o coma, en el formato del país o en el de EE. UU.
    Si un separador aparece más de una vez, o una sola vez seguido de exactamente tres cifras, es de miles. */
-const parse=s=>{s=String(s).replace(/[\s\u00A0]/g,'');if(!s||!/\d/.test(s)||!/^-?[\d.,]+$/.test(s))return NaN;
+const parse=s=>{s=String(s).replace(/[\s\u00A0]/g,'').replace(/^(US\$|S\/\.?|[A-Za-z]{3}\$?|\$|€)|(US\$|[A-Za-z]{3}|\$|€)$/g,'');if(!s||!/\d/.test(s)||!/^-?[\d.,]+$/.test(s))return NaN;
  const neg=s[0]==='-';if(neg)s=s.slice(1);if(s.includes('-'))return NaN;
  const nd=(s.match(/\./g)||[]).length,nc=(s.match(/,/g)||[]).length;let dec='';
  if(nd&&nc){dec=s.lastIndexOf('.')>s.lastIndexOf(',')?'.':',';if((dec==='.'?nd:nc)>1)return NaN}
@@ -631,20 +713,23 @@ const L=n=>isFinite(n)&&n>0?fmt(n)+NB+cur():'—';
 const U=n=>isFinite(n)&&n>0?fmt(n/rate())+NB+'USD':'';
 const lvl=()=>$('x-lvl').value;
 const radio=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
-const exact=v=>{if(!(v>0))return 0;const e=Math.floor(Math.log10(v))-2,p=Math.pow(10,Math.max(0,e));let m=Math.round(v/p);if(m>=100&&m%5===0)m+=1;return m*p};
+const exact=(v,up)=>{if(!(v>0))return 0;const e=Math.floor(Math.log10(v))-2,p=Math.pow(10,Math.max(0,e));let m=up?Math.ceil(v/p-1e-9):Math.round(v/p);if(m>=100&&m%5===0)m+=1;return m*p};
 const spokenRange=(lo,hi,code)=>{const nm=NAMES[code]||code,mm=v=>(v/1e6).toLocaleString(lc(),{maximumFractionDigits:2});return lo>=1e6?`${mm(lo)} y ${mm(hi)} millones de ${nm}`:`${fmt(lo)} y ${fmt(hi)} ${nm}`};
 const lab=id=>($(id).labels?.[0]?.textContent||'').replace(/\s*\(opcional\)\s*/,'').trim();
+const IVA=()=>({PE:'IGV',DO:'ITBIS',PA:'ITBMS'})[cc]||'IVA';
 const srcLink='<button class="link" type="button" data-src>Fuentes y supuestos</button>';
 
 /* Datos de mercado */
+/* Las filas alt (Product Design en España, Talentosy en México) se pueden elegir, pero no entran en la mediana */
 const ownRows=l=>MK.filter(r=>r.c===cc&&r.l===l);
-const rowsFor=l=>{const own=ownRows(l);if(own.length)return own;
- const base=['mid','senior','junior','lead'].find(x=>ownRows(x).length);
- if(!base)return [{c:'REG',l,v:REG[l],per:'m',usd:true,s:'Mediana de Latinoamérica, '+UB.replace('UI UX Jobs Board, ','')}];
- const bv=med(ownRows(base).map(monthly));
+const mainOf=rows=>rows.filter(r=>!r.alt);
+const rowsFor=l=>{const own=ownRows(l);if(mainOf(own).length)return own;
+ const base=['mid','senior','junior','lead'].find(x=>mainOf(ownRows(x)).length);
+ if(!base)return [{c:'REG',l,v:REG[l],per:'m',usd:true,s:'Mediana de Latinoamérica, '+UB}];
+ const bv=med(mainOf(ownRows(base)).map(monthly));
  return [{c:cc,l,v:bv*REG[l]/REG[base],per:'m',est:base,s:`Estimado a partir del sueldo ${LV[base]} de ${K().n}`}]};
 const local=r=>r.usd?r.v*rate():monthly(r)*fac();
-const mktFor=l=>med(rowsFor(l).map(local));
+const mktFor=l=>med(mainOf(rowsFor(l)).map(local));
 
 /* Validación */
 let BAD=[];
@@ -705,11 +790,11 @@ function applyCountry(first){
  const k=K();
  if(!cxUser){setCurs(k.cur);if(!first)moveTyped(oldRate)}
  $('tip-eu').hidden=cc!=='ES';
- $('f-tax-h').textContent=k.th||TAXHINT;
+ $('f-tax-h').textContent=k.th?(k.tax==null?k.th+` Si no lo sabes, deja 15${NB}%.`:k.th):TAXHINT;
  if(!$('f-tax').dataset.u)$('f-tax').value=fmt(k.tax??15);
  if(!$('f-off').dataset.u)$('f-off').value=fmt(k.off??5);
  $('f-off-h').textContent=cc==='ES'?'Vacaciones, festivos y enfermedad.':'Vacaciones, feriados y enfermedad.';
- $(k.yr?'s-per-y':'s-per-m').checked=true;
+ $(k.yr?'s-per-y':'s-per-m').checked=true;if(typeof perMove==='function')perMove();
  defaults();
  refresh();
 }
@@ -724,6 +809,8 @@ function refresh(){
  const badCur=other()&&$('x-cur').value.trim()!==''&&!okCode();$('x-cur-e').hidden=!badCur;mark('x-cur',badCur);
  const c=cur();
  $('src-fx').textContent=other()?'Usa el tipo de cambio que escribes.':c==='USD'?'Los montos están en dólares.':`1 USD = ${rate().toLocaleString(lc(),{maximumFractionDigits:6})} ${c}. ${CUR[c].s} Si eliges otra moneda, los datos de mercado se convierten con estos tipos de cambio.`;
+ if(!other()&&c!=='USD'&&/ExchangeRate-API/.test(CUR[c].s))$('src-fx').insertAdjacentHTML('beforeend',' <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API<span class="sr"> (se abre en otra pestaña)</span></a>');
+ document.querySelectorAll('.iva').forEach(e=>e.textContent=IVA());
  fxLine();renderMk();calcF();calcS();
  lastRate=fxPend()?lastRate:rate();
 }
@@ -745,21 +832,21 @@ function calcF(){
  const big=$('o-rate');big.classList.toggle('pend',!ok);
  big.innerHTML=ok?`<span class="nb">${esc(fmt(r)+NB+cur())}</span>`:esc(pend||'—');
  $('o-rateu').textContent=ok&&u?U(r):'';
- $('o-orig').innerHTML=ok?($('f-inc').dataset.u?'Con clientes de otro país puedes cobrar más. ':`Con un ingreso típico de ${esc(LV[lvl()])} en ${esc(K().n)}: cámbialo por el tuyo. `)+srcLink:'';
+ $('o-orig').innerHTML=ok?($('f-inc').dataset.u?'Con clientes de otro país puedes cobrar más. ':`${mainOf(ownRows(lvl())).length||mainOf(ownRows('mid')).length?`Con un ingreso típico de ${esc(LV[lvl()])} en ${esc(K().n)}`:`Con un ingreso estimado para ${esc(LV[lvl()])} (mediana de Latinoamérica)`}: cámbialo por el tuyo. `+srcLink):'';
  $('o-floor').innerHTML=ok?`Tarifa mínima: <b>${esc(L(floor))}</b>${u?' ('+esc(U(floor))+')':''}. Por debajo no cubres lo que quieres ganar.`:'';
  document.querySelector('#o-card .mini').hidden=!ok;$('o-day').textContent=ok?L(r*8):'—';$('o-dayu').textContent=ok&&u?U(r*8):'';
  $('o-month').textContent=ok?L(gross/12):'—';$('o-monthu').textContent=ok&&u?U(gross/12):'';
  $('o-ins').innerHTML=ok&&naive<r?`Si dividieras ${esc(L(inc))} entre 160 horas, cobrarías ${esc(L(naive))} por hora: <b>${fmt((1-naive/r)*100)}${NB}% menos</b> de lo que necesitas.`:'';
  const ph=proj>0?proj:0;
  $('f-proj-h').hidden=ok&&ph>0;
- $('o-proj').textContent=ok&&ph>0?`${L(r*ph)}${u?' ('+U(r*ph)+')':''}, sin IVA`:'';
+ $('o-proj').textContent=ok&&ph>0?`${L(r*ph)}${u?' ('+U(r*ph)+')':''}, sin ${IVA()}`:'';
  const fr=FR[cc],ff=fac();$('o-ref').hidden=!fr||!ok;
- if(fr&&ok)$('o-ref').innerHTML=`<h3 class="q">Tarifas publicadas en ${esc(K().n)}, por hora</h3><ul>${['junior','mid','senior'].map(l=>{const t=`${LV[l]}: ${fmt(fr.v[l][0]*ff)} a ${fmt(fr.v[l][1]*ff)}${NB}${cur()}`;return `<li>${l===lvl()?'<b>'+esc(t)+'</b> (tu nivel)':esc(t)}</li>`}).join('')}</ul><p class="hint">${esc(fr.s)}.${ff!==1?` Convertidas a ${esc(cur())}.`:''}${lvl()==='lead'?' No hay tarifas publicadas para Lead.':''}</p>`;
+ if(fr&&ok)$('o-ref').innerHTML=`<h3 class="q">Tarifas publicadas en ${esc(K().n)}, por hora</h3><ul>${['junior','mid','senior'].map(l=>{const t=`${LV[l]}: ${fmt(fr.v[l][0]*ff)} a ${fmt(fr.v[l][1]*ff)}${NB}${cur()}`;return `<li>${l===lvl()?'<b>'+esc(t)+'</b> (tu nivel)':esc(t)}</li>`}).join('')}</ul><p class="hint">${esc(fr.s)}.${ff!==1?` Convertidas a ${esc(cur())}.`:''}${lvl()==='lead'?' No hay tarifas publicadas para Lead.':''} Si tu tarifa queda más alta, es porque suma tus vacaciones, tus costos, tu margen y las horas que no facturas.</p>`;
  $('o-steps').innerHTML=ok?[
   [`${fmt(hours)} horas facturables al año.`,`(52 − ${fmt(off)} semanas) × ${fmt(hw)}${NB}h × ${fmt(bill*100)}${NB}%.`],
   [`${L(need)} a cubrir al año.`,`${fmt(inc)} × ${fmt(pay)} + costos × 12. Como freelance nadie te paga vacaciones ni equipo.`],
   [`${L(withMar)} con ${fmt(mar*100)}${NB}% de margen.`,``],
-  [`${L(gross)} a facturar antes de impuestos.`,`Se divide por (1 − ${fmt(tax*100)}${NB}%). Sin IVA.`],
+  [`${L(gross)} a facturar antes de impuestos.`,`Se divide por (1 − ${fmt(tax*100)}${NB}%). Sin ${IVA()}.`],
   [`÷ ${fmt(hours)} horas = ${L(r)} por hora.`,`La tarifa mínima es el mismo cálculo sin margen.${u?' Los dólares usan el tipo de cambio de tu país.':''}`]
  ].map(([a,b])=>`<li><b>${esc(a)}</b>${b?' '+esc(b):''}</li>`).join(''):`<li>${esc(pend)}</li>`;
  $('c-make').disabled=!ok;
@@ -770,18 +857,39 @@ function calcF(){
 let S={};
 let mkI=null;
 const mkBase=()=>{const rows=rowsFor(lvl());return mkI!=null&&rows[mkI]?local(rows[mkI]):mktFor(lvl())};
-const typedMk=()=>{const v=parse($('s-mkt').value);return v>0?($('s-mkt-cur').value==='USD'&&!isUSD()?v*rate():v):0};
+const typedMk=()=>{const v=parse($('s-mkt').value)/(radio('s-per')==='y'?12:1);return v>0?($('s-mkt-cur').value==='USD'&&!isUSD()?v*rate():v):0};
 const mktIn=()=>{const v=mv('s-mkt');if(!isFinite(v))return NaN;return v>0?typedMk():mkBase()};
 function renderMk(){
  const l=lvl(),rows=rowsFor(l),typed=typedMk(),cv=typed||mkBase();
- $('mk').innerHTML=rows.map((r,i)=>{const v=local(r);const rg=r.from?'Solo se publica el piso · ':(r.lo!=null?`Rango ${fmt(r.per==='y'?r.lo/12:r.lo)} a ${fmt(r.per==='y'?r.hi/12:r.hi)} · `:'');
-  const on=!typed&&(mkI===i||(mkI==null&&rows.length===1));return `<button type="button" role="radio" data-i="${i}" aria-checked="${on}" tabindex="${on?0:-1}"><b>${r.from?'Desde ':''}${esc(L(v))}</b><span class="hint">${esc(isUSD()?'':U(v))}</span><small>${esc(rg+r.s)}</small></button>`}).join('');
+ const p=radio('s-per')==='y'?12:1,P=p>1?'al año':'por mes',r3=v=>{if(!(v>0))return v;const q=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-2));return Math.round(v/q)*q};
+ $('mk').innerHTML=rows.map((r,i)=>{const v=r3(local(r)*p);const k=fac()*p/(r.per==='y'?12:1);const rg=r.from?'Solo se publica el piso · ':(r.lo!=null?`Rango ${fmt(r3(r.lo*k))} a ${fmt(r3(r.hi*k))}${NB}${cur()} ${P} · `:`${P} · `);
+  const on=!typed&&(mkI===i||(mkI==null&&!r.alt&&mainOf(rows).length===1));return `<button type="button" role="radio" data-i="${i}" aria-checked="${on}" tabindex="${on?0:-1}"><b>${r.from?'Desde ':''}${esc(L(v))}</b><span class="hint">${esc(isUSD()?'':fmt(r3(v/rate()))+NB+'USD')}</span><small>${esc(rg+r.s)}</small></button>`}).join('');
  const pick=i=>{mkI=i;$('s-mkt').value='';$('s-mkt-cur').value='loc';delete $('s-mkt').dataset.u;mark('s-mkt',false);$('s-mkt-e').hidden=true;renderMk();calcS();};
  const bs=[...$('mk').querySelectorAll('button')];if(bs.length&&!bs.some(b=>b.tabIndex===0))bs[0].tabIndex=0;
  $('mk').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);$('mk').querySelector(`[data-i="${b.dataset.i}"]`)?.focus()};
  $('mk').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(+e.target.dataset.i+d+rows.length)%rows.length;pick(i);$('mk').querySelector(`[data-i="${i}"]`)?.focus()};
  const def=mktFor(l);
- $('s-mk-s').textContent=cv>0?(typed?`Escribiste ${L(cv)} por mes`:`${LV[l]}: ${L(cv)} por mes${mkI==null&&rows.length>1?' (mediana de '+rows.length+' datos)':''}`)+' · Cámbialo si postulas a otro país':'Sin dato';
+ $('s-mk-s').textContent=cv>0?(typed?`Escribiste ${L(r3(cv*p))} ${P}`:`${LV[l]}: ${L(r3(cv*p))} ${P}${mkI==null&&mainOf(rows).length>1?' (mediana de '+mainOf(rows).length+' datos)':''}`)+' · Cámbialo si buscas trabajo en otro país':'Sin dato';
+}
+/* Según quién contrata: rangos que no entran en el número principal, cada uno con su fuente.
+   Se convierten a la moneda elegida y al período elegido. */
+function renderWho(ok,yr){
+ /* Los rangos para todos los niveles no se muestran a Junior: le marcan dos o tres veces su mercado */
+ const box=$('r-who'),l=lvl(),jr=l==='junior',lat=cc!=='ES'&&cc!=='XX'&&!jr;
+ const big=(WHO[cc]||[]).filter(w=>w.lv?w.lv[l]:w.all&&!jr);
+ if(!ok||(!big.length&&!lat)){box.hidden=true;box.innerHTML='';return}
+ const per=yr?'al año':'por mes';
+ const conv=(v,w)=>{const m=w.per==='y'?v/12:v,usd=w.cu==='USD'?m:m/(CUR[w.cu]?.r||K().r);return (isUSD()?usd:usd*rate())*(yr?12:1)};
+ const same=w=>w.cu===cur();
+ /* Convertido, se redondea a tres cifras: el tipo de cambio no da más precisión */
+ const r3=v=>{const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-2));return Math.round(v/p)*p};
+ const rg=(w,y='a')=>{const [a,b]=w.lv?w.lv[l]:w.all,f=v=>fmt(same(w)?conv(v,w):r3(conv(v,w)));return `${f(a)} ${y} ${f(b)}${NB}${cur()}`};
+ const conv1=w=>same(w)?'':` Convertido de ${w.cu}.`;
+ const it=[];
+ for(const w of big)it.push(`<li><b>Empresas grandes o con reclutadora:</b> ${esc(rg(w))} ${per} ${w.lv?'para '+esc(LV[l]):'para todos los niveles'} (${esc(w.s)}).${esc(conv1(w))}</li>`);
+ if(lat)it.push(`<li><b>Empresa del exterior, trabajo remoto:</b> la mediana está entre ${esc(rg(ABROAD,'y'))} ${per}, para todos los niveles (${esc(ABROAD.s)}).${esc(conv1(ABROAD))}</li>`);
+ box.innerHTML=`<h3 class="q">Según quién contrata</h3><p class="hint">Tu rango sale del mercado general: pymes, agencias y ofertas publicadas. Estos empleadores pagan distinto.${big.length?' Empresas grandes son, por ejemplo, bancos, corporativos y multinacionales.':''}</p><ul>${it.join('')}</ul>${big.some(w=>w.lv)?'<p class="hint">Si te presentas a una de ellas, elige su fila en «Sueldo de mercado que usamos».</p>':''}`;
+ box.hidden=false;
 }
 /* De dónde sale el rango, dicho junto al número. */
 function origS(fromFloor){
@@ -789,42 +897,55 @@ function origS(fromFloor){
  const l=lvl(),rows=rowsFor(l),cv=mktIn(),def=mktFor(l);
  const same=(a,b)=>Math.round(a)===Math.round(b);
  if(typedMk())return 'Con el sueldo de mercado que escribiste. ';
- if(mkI==null&&rows.length>1)return `Mediana de ${rows.length} datos para ${LV[l]} en ${K().n}, publicados en noviembre y diciembre de 2026. `;
- const hit=mkI!=null&&rows[mkI]?rows[mkI]:rows.find(r=>same(local(r),cv));
- if(!hit)return same(cv,def)?`Mediana de ${rows.length} datos para ${LV[l]} en ${K().n}, publicados en noviembre y diciembre de 2026. `:'Con el sueldo de mercado que escribiste. ';
- if(hit.c==='REG')return `Es una estimación: ${cc==='XX'?'para países sin datos propios':'no hay datos publicados de '+K().n+', así que'} usamos la mediana de Latinoamérica para ${LV[l]}, con datos publicados en noviembre y diciembre de 2026. `;
+ const n=mainOf(rows).length;
+ if(mkI==null&&n>1)return `Mediana de ${n} datos para ${LV[l]} en ${K().n}, publicados en noviembre y diciembre de 2026. `;
+ const hit=mkI!=null&&rows[mkI]?rows[mkI]:mainOf(rows).find(r=>same(local(r),cv));
+ if(!hit)return same(cv,def)?`Mediana de ${n} datos para ${LV[l]} en ${K().n}, publicados en noviembre y diciembre de 2026. `:'Con el sueldo de mercado que escribiste. ';
+ if(hit.c==='REG')return `Es una estimación: ${cc==='XX'?'para países sin datos propios':'no hay datos publicados de '+K().n+', así que'} usamos la mediana de Latinoamérica para ${LV[l]}, con datos de noviembre de 2026. `;
  if(hit.est)return `Es una estimación: no hay datos publicados de ${LV[l]} en ${K().n}, así que partimos del sueldo ${LV[hit.est]} y de la diferencia entre niveles en Latinoamérica. `;
- if(hit.from)return `Solo se publica el piso del rango para ${LV[l]} en ${K().n} (${hit.s}): tómalo como lo mínimo, no como tu objetivo. `;
+ if(hit.from)return `Solo se publica el piso del rango para ${LV[l]} en ${K().n} (${hit.s}): tu rango parte de ese piso, no de un promedio. `;
  return `Datos de ${hit.s}. `;
 }
 function calcS(){
  BAD=[];
- const mkt=mktIn(),flo=mv('s-floor'),adj=0,wid=0.1;
+ const perK=radio('s-per')==='y'?12:1;
+ $('s-floor-h').textContent=perK>1?'Bruto al año.':'Bruto por mes.';
+ $('s-mkt-h').textContent=(perK>1?'Bruto al año.':'Bruto por mes.')+' Si está en dólares, elige USD.';
+ const mkt=mktIn(),flo=mv('s-floor')/perK,adj=0,wid=0.1;
+ const floorRow=(()=>{if(typedMk())return false;const rows=rowsFor(lvl()),m=mainOf(rows);const r=mkI!=null?rows[mkI]:(m.length===1?m[0]:null);return !!(r&&r.from)})();
  const pend=fxPend()||(BAD.length?`Corrige «${lab(BAD[0])}» para armar tu respuesta.`:'');
  const yr=radio('s-per')==='y',k=yr?12:1,inU=false;
  const fl=flo>0?flo:0,adjM=mkt*(1+adj),floor10=fl*1.1,tgt=Math.max(adjM,floor10);
  const conv=v=>inU?v/rate():v,code=inU?'USD':cur();
  /* El anual es el mensual redondeado × 12, para que las dos vistas digan lo mismo */
- const lo=pend?0:exact(conv(tgt))*k,hi=pend?0:exact(conv(tgt*(1+wid)))*k;
+ const lo=pend?0:exact(conv(tgt),floorRow&&tgt===adjM)*k,hi=pend?0:exact(conv(tgt*(1+wid)))*k;
  const ok=lo>0,fromFloor=ok&&fl>0&&adjM<floor10;
  const big=$('r-range');big.classList.toggle('pend',!ok);
  big.innerHTML=ok?`<span class="nb">${esc(fmt(lo))}</span> <span class="nb">a ${esc(fmt(hi)+NB+code)}</span>`:esc(pend||'—');
  $('r-rangeu').textContent=ok&&!isUSD()?(inU?`${fmt(exact(tgt)*k)} a ${fmt(exact(tgt*(1+wid))*k)}${NB}${cur()}`:`${fmt(exact(tgt/rate())*k)} a ${fmt(exact(tgt*(1+wid)/rate())*k)}${NB}USD`):'';
  $('r-orig').innerHTML=ok?esc(origS(fromFloor))+srcLink:'';
  $('r-warn').hidden=!fromFloor;
+ renderWho(ok,yr);
  const per=yr?'al año':'por mes';
- if(fromFloor)$('r-warn').textContent=`Para tu nivel, el mercado paga ${fmt(conv(adjM*k))}${NB}${code} ${per}, menos de lo mínimo que aceptarías. Si no te pagan tu rango, busca puestos o mercados que paguen más.`;
- $('r-script').textContent=ok?`«${fromFloor?'Para este rol busco':'Por lo que investigué del mercado para este rol, busco'} entre ${spokenRange(lo,hi,code)} brutos ${per}. ¿Está dentro del rango que tienen previsto?»`:'—';
+ if(fromFloor)$('r-warn').textContent=`Para tu nivel, el mercado paga ${fmt(conv(adjM*k))}${NB}${code} ${per}, menos de lo mínimo que aceptarías. ${$('r-who').hidden?'Si no te pagan tu rango, busca puestos o mercados que paguen más.':'Abajo ves qué pagan otros empleadores.'}`;
+ $('r-script').textContent=ok?`«${fromFloor?'Para este rol busco':'Según los datos del mercado para este rol, busco'} entre ${spokenRange(lo,hi,code)} brutos ${per}. ¿Está dentro del rango que tienen previsto?»`:'—';
  $('r-copy').disabled=!ok;
  $('r-copied').textContent='';$('r-copied').parentElement.querySelectorAll('.copybox').forEach(e=>e.remove());
  $('r-steps').innerHTML=ok?[
   [`Sueldo de mercado: ${L(mkt)} por mes.`,`Bruto, para tu nivel y país.`],
   [`Objetivo: ${L(tgt)} por mes.`,fl>0?`Al menos 10${NB}% sobre lo mínimo que aceptarías.`:''],
   [`Techo: objetivo + 10${NB}%.`,`Tu objetivo va al principio del rango, no en el medio: el primer número ancla la negociación.`],
-  [`El rango parte del objetivo, redondeado a tres cifras que no terminan en 0 ni en 5.`,`Por ejemplo ${(3.21).toLocaleString(lc())} millones y no ${(3.2).toLocaleString(lc())}: las cifras concretas se toman como mejor informadas.${yr?' Al año es el mensual × 12.':''}`]
+  [`El rango parte del objetivo, redondeado a tres cifras significativas que no terminan en 0 ni en 5.`,`Por ejemplo ${(3.21).toLocaleString(lc())} millones y no ${(3.2).toLocaleString(lc())}: las cifras concretas se toman como mejor informadas.${yr?' Al año es el mensual × 12.':''}`]
  ].map(([a,b])=>`<li><b>${esc(a)}</b>${b?' '+esc(b):''}</li>`).join(''):`<li>${esc(pend)}</li>`;
  S={lo,hi,code,ok};mbar();
 }
+
+try{$('anio').textContent=new Date().getFullYear()}catch(e){}
+
+/* Escritorio: la columna más corta acompaña el scroll, para que no quede un hueco al lado de la otra */
+function pinCols(){document.querySelectorAll('.grid').forEach(g=>{const c=[...g.children];c.forEach(e=>{e.classList.remove('pin');e.style.top=''});if(c.length!==2||innerWidth<=720||!g.offsetParent)return;const[a,b]=c.map(e=>e.getBoundingClientRect().height),s=a<b?c[0]:c[1],m=Math.min(a,b);if(Math.abs(a-b)<=48)return;s.classList.add('pin');/* si es más alta que la pantalla, se queda pegada por abajo */s.style.top=Math.min(24,innerHeight-m-24)+'px'})}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(pinCols));document.querySelectorAll('.grid>*').forEach(e=>ro.observe(e))}
+addEventListener('resize',pinCols);
 
 /* Tarjeta de tarifas */
 async function drawCard(){
@@ -847,15 +968,15 @@ async function drawCard(){
  let y=top+110;
  g.fillStyle='#4F4B45';g.font=`700 30px ${sans}`;g.fillText('Por hora',M,y);
  g.fillStyle='#D81B60';const big=`${fmt(r)} ${cur()}`;fit(big,`700 SZ ${serif}`,W-2*M,120);g.fillText(big,M,y+120);
- if(u){g.fillStyle='#161513';g.font=`700 36px ${sans}`;g.fillText(`≈ ${fmt(r/rate())} USD por hora`,M,y+185)}
+ if(u){g.fillStyle='#161513';g.font=`700 36px ${serif}`;g.fillText(`≈ ${fmt(r/rate())} USD por hora`,M,y+185)}
  y+=u?260:200;
  for(const [a,v] of rows){g.strokeStyle='#DAD6CE';g.lineWidth=3;g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();
   g.fillStyle='#4F4B45';g.font=`500 30px ${sans}`;g.fillText(a,M,y+68);
-  const t=`${fmt(v)} ${cur()}`+(u?` · ${fmt(v/rate())} USD`:'');g.fillStyle='#161513';g.textAlign='right';fit(t,`700 SZ ${sans}`,520,32);g.fillText(t,W-M,y+68);g.textAlign='left';y+=110}
+  const t=`${fmt(v)} ${cur()}`+(u?` · ${fmt(v/rate())} USD`:'');g.fillStyle='#161513';g.textAlign='right';fit(t,`700 SZ ${serif}`,520,32);g.fillText(t,W-M,y+68);g.textAlign='left';y+=110}
  g.strokeStyle='#DAD6CE';g.lineWidth=3;g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();
- g.fillStyle='#4F4B45';g.font=`500 26px ${sans}`;g.fillText('Precios sin IVA.',M,y+60);
+ g.fillStyle='#4F4B45';g.font=`500 26px ${sans}`;g.fillText(`Precios sin ${IVA()}.`,M,y+60);
  if(link){const fy=H-150;g.fillStyle='#161513';g.fillRect(0,fy,W,150);g.fillStyle='#F2EEE6';fit(link,`700 SZ ${sans}`,W-2*M,34);g.fillText(link,M,fy+88)}
- const alt=`Tarjeta de tarifas${name?' de '+name:''}, ${role}. Por hora: ${fmt(r)} ${cur()}${u?' (≈ '+fmt(r/rate())+' USD)':''}. `+rows.map(([a,v])=>`${a}: ${fmt(v)} ${cur()}${u?' ('+fmt(v/rate())+' USD)':''}`).join('. ')+`. Precios sin IVA.${link?' Contacto: '+link+'.':''}`;
+ const alt=`Tarjeta de tarifas${name?' de '+name:''}, ${role}. Por hora: ${fmt(r)} ${cur()}${u?' (≈ '+fmt(r/rate())+' USD)':''}. `+rows.map(([a,v])=>`${a}: ${fmt(v)} ${cur()}${u?' ('+fmt(v/rate())+' USD)':''}`).join('. ')+`. Precios sin ${IVA()}.${link?' Contacto: '+link+'.':''}`;
  return {cv,alt};
 }
 const cardFile=()=>{const n=$('c-name').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);return 'tarifas'+(n?'-'+n:'')+'.png'};
@@ -910,7 +1031,9 @@ function mbar(){
  $('mb-l').textContent=fr?'Tu tarifa por hora':'Pide entre';
  $('mb-v').textContent=ok?(fr?L(F.r):`${fmt(S.lo)} a${NB}${fmt(S.hi)}${NB}${S.code}`):'Faltan datos';
  if(!touched)return;
- clearTimeout(liveT);liveT=setTimeout(()=>{const p=$(fr?'o-rate':'r-range');$('live').textContent=ok?(fr?'Tarifa: ':'Rango: ')+$('mb-v').textContent:p.textContent},1200);
+ clearTimeout(liveT);liveT=setTimeout(()=>{const p=$(fr?'o-rate':'r-range');$('live').textContent=ok?(fr?'Tarifa: ':'Rango: ')+$('mb-v').textContent:p.textContent;
+  /* Tarea completa: la persona cambió algo y hay resultado. Solo pestaña, país y nivel, sin montos. Una vez por pestaña y visita */
+  if(ok){const d=`calc-ok-${fr?'t':'s'}-${cc}-${lvl()}`.slice(0,20);let s=[];try{s=JSON.parse(sessionStorage.getItem('calc_ok')||'[]')}catch(e){}if(!s.includes(fr?'t':'s')){s.push(fr?'t':'s');try{sessionStorage.setItem('calc_ok',JSON.stringify(s))}catch(e){}registrar('clic_boton',d)}}},1200);
 }
 $('mb-go').addEventListener('click',()=>$(tab==='tarifa'?'o-card':'r-card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
 if('IntersectionObserver' in window){let inRes=false,past=false;const upd=()=>$('mbar').classList.toggle('off',inRes||past);
@@ -939,7 +1062,12 @@ $('ff').addEventListener('input',calcF);
 $('f-proj').addEventListener('input',calcF);
 $('fs').addEventListener('input',()=>{renderMk();calcS()});$('fs').addEventListener('change',()=>{renderMk();calcS()});
 $('s-mkt-cur').addEventListener('change',()=>{$('s-mkt').dataset.u='1'});
-document.querySelectorAll('input[name=s-per]').forEach(e=>e.addEventListener('change',calcS));
+/* Al cambiar de período, lo escrito se convierte para que siga diciendo lo mismo */
+let perNow=radio('s-per');
+function perMove(){const n=radio('s-per');if(n===perNow)return;const f=n==='y'?12:1/12;for(const id of ['s-floor','s-mkt']){const e=$(id),v=parse(e.value);if(!(v>0))continue;
+ /* Se guarda el valor exacto para que ida y vuelta no cambie lo que escribió la persona */
+ const prev=+e.dataset.ex,nv=prev>0&&Math.round(prev)===v?+e.dataset.ex2:v*f;e.dataset.ex2=v;e.dataset.ex=nv;e.value=fmt(Math.round(nv))}perNow=n}
+document.querySelectorAll('input[name=s-per]').forEach(e=>e.addEventListener('change',()=>{perMove();renderMk();calcS()}));
 for(const f of [$('ff'),$('fs')])f.addEventListener('submit',e=>e.preventDefault());
 
 $('r-copy').addEventListener('click',()=>copyText($('r-script').textContent.replace(/^«|»$/g,''),$('r-copied'),'Copiado.'));
@@ -948,9 +1076,19 @@ const dlg=$('dlg');let dlgFrom=null;
 const openSrc=from=>{dlgFrom=from;document.documentElement.classList.add('lock');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
 $('open-src').addEventListener('click',e=>openSrc(e.currentTarget));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)openSrc(b)});
+/* El enlace a la tabla la abre */
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#sueldos"]'))$('sueldos').querySelector('details').open=true});
 $('dlg-x').addEventListener('click',()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')});
 dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.close)dlg.close()});
 dlg.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(dlgFrom&&document.contains(dlgFrom))dlgFrom.focus();else $('open-src').focus()});
+
+/* Ayuda de nivel: se lee y se elige en el mismo lugar */
+const dlgL=$('dlg-lvl');let lvlBack=null;
+$('open-lvl').addEventListener('click',()=>{dlgL.querySelectorAll('.lvl-opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lvl===lvl()));document.documentElement.classList.add('lock');if(dlgL.showModal)dlgL.showModal();else dlgL.setAttribute('open','')});
+const closeL=()=>{if(dlgL.close)dlgL.close();else{dlgL.removeAttribute('open');dlgL.dispatchEvent(new Event('close'))}};
+$('dlg-lvl-x').addEventListener('click',closeL);
+dlgL.addEventListener('click',e=>{if(e.target===dlgL)return closeL();const b=e.target.closest('.lvl-opt');if(!b)return;if(b.dataset.lvl!==lvl()){touched=true;$('x-lvl').value=b.dataset.lvl;$('x-lvl').dispatchEvent(new Event('change',{bubbles:true}))}lvlBack=$('x-lvl');closeL()});
+dlgL.addEventListener('close',()=>{document.documentElement.classList.remove('lock');(lvlBack||$('open-lvl')).focus();lvlBack=null});
 
 const tabs=[['t-free','p-free','tarifa'],['t-sal','p-sal','salario']];
 function show(k,focus){tab=k;tabs.forEach(([t,p,h])=>{const on=h===k;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on;if(on&&focus)$(t).focus()});$('mbar').classList.remove('off');mbar();placeFx();}
@@ -1007,7 +1145,7 @@ if(UTM_SRC==='miembros'){var cta=document.getElementById('cta');if(cta)cta.hidde
  /* Hotjar (grabaciones y mapas de calor), mismo sitio que Mirada de auditor. A diferencia de la medición propia, usa cookies.
     No carga con zona horaria europea (ahí la ley pide permiso antes y la página no tiene aviso de cookies), ni en local, ni con ?vista.
     Los resultados llevan data-hj-suppress: los montos no se graban. Cada clic medido también va a Hotjar como evento. */
- var EN_EUROPA=(function(){try{return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Africa\/Ceuta|Arctic\/)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return true}})();
+ var EN_EUROPA=(function(){try{return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Africa\/Ceuta|Arctic\/|Asia\/(Nicosia|Famagusta)|Indian\/(Reunion|Mayotte)|America\/(Guadeloupe|Martinique|Cayenne|Marigot|St_Barthelemy))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return true}})();
  if(!EN_EUROPA&&!/[?&]vista/.test(location.search)){(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:2609082,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r)})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   var propio=registrar;registrar=function(ev,det){propio(ev,det);try{if(ev==='clic_boton'&&det)window.hj('event',det)}catch(e){}};
   var paso=function(k){try{window.hj('stateChange',location.pathname.replace(/\/$/,'')+'/'+k)}catch(e){}};
@@ -1019,11 +1157,11 @@ if(UTM_SRC==='miembros'){var cta=document.getElementById('cta');if(cta)cta.hidde
   if(b.dataset.boton)return registrar('clic_boton',b.dataset.boton);
   if(b.id==='c-make')return registrar('clic_boton','calc-tarjeta');
   if(b.id==='r-copy')return registrar('clic_boton','calc-copiar-frase');
-  if(!b.closest('.shp'))return;
+  if(!b.closest('.share'))return;
   registrar('clic_boton','calc-sh-'+b.dataset.net);
  },true);
 })();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
 </body>
 </html>
